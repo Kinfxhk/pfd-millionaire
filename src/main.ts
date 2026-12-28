@@ -93,6 +93,7 @@ class MillionaireApp {
   private tiersCleared = 0;
   private missedReason = '';
   private missedId = '';
+  private mobileLadderOpen = false;
 
   constructor() {
     // URL query ?lang=en / zh-CN / zh-HK support for propfirmsdrama.com deep links!
@@ -664,9 +665,16 @@ class MillionaireApp {
         <div class="brand-cluster">
           <a class="brand-pill" href="https://propfirmsdrama.com/?utm_source=millionaire3d&utm_medium=header" target="_blank" rel="noopener">
             <span class="live-dot"></span>
-            <span class="brand-title">PROPFIRMS <span>DRAMA</span> · MILLIONAIRE 3D</span>
+            <span class="brand-title brand-title-full">PROPFIRMS <span>DRAMA</span> · MILLIONAIRE 3D</span>
+            <span class="brand-title brand-title-short">PFD <span>$1M</span> 3D</span>
           </a>
           <span class="bank-badge">${ui.bankCounter(this.deck.getTotalCount(), this.deck.getUnseenCount())}</span>
+          ${
+            this.phase !== 'title'
+              ? `<button class="icon-btn mobile-only-btn ${this.mobileLadderOpen ? 'active' : ''}" data-action="toggle-ladder">🪜 Q${this.currentTier} · $${(currentStep.prizeUsd / 1000).toFixed(0)}K</button>`
+              : ''
+          }
+          <button class="icon-btn mobile-only-btn" data-action="cycle-cam">🎥 ${this.studio.director.autoMode ? 'AUTO' : this.studio.director.currentPreset.replace('_', ' ').slice(0, 6)}</button>
         </div>
 
         <div class="cam-bar">
@@ -682,12 +690,14 @@ class MillionaireApp {
             <button class="seg-btn ${this.lang === 'zh-CN' ? 'active' : ''}" data-lang="zh-CN">普通话</button>
             <button class="seg-btn ${this.lang === 'en' ? 'active' : ''}" data-lang="en">EN</button>
           </div>
-          <button class="icon-btn ${this.audio.readQuestionAloud ? 'active' : ''}" data-action="toggle-tts">
-            ${this.audio.readQuestionAloud ? ui.readQOn : ui.readQOff}
-          </button>
-          <button class="icon-btn ${!this.audio.muted ? 'active' : ''}" data-action="toggle-mute">
-            ${this.audio.muted ? ui.soundOff : ui.soundOn}
-          </button>
+          <div style="display:flex;gap:5px">
+            <button class="icon-btn ${this.audio.readQuestionAloud ? 'active' : ''}" data-action="toggle-tts">
+              ${this.audio.readQuestionAloud ? ui.readQOn : ui.readQOff}
+            </button>
+            <button class="icon-btn ${!this.audio.muted ? 'active' : ''}" data-action="toggle-mute">
+              ${this.audio.muted ? ui.soundOff : ui.soundOn}
+            </button>
+          </div>
         </div>
       </header>
     `;
@@ -695,7 +705,7 @@ class MillionaireApp {
     const ladderHtml =
       this.phase !== 'title'
         ? `
-      <aside class="ladder-panel">
+      <aside class="ladder-panel ${this.mobileLadderOpen ? 'mobile-open' : ''}">
         <div class="ladder-head">
           <span>${ui.ladderTitle}</span>
           <span>${this.riskMode === 'intraday_gambler' ? 'GAMBLER' : 'EOD'}</span>
@@ -800,6 +810,7 @@ class MillionaireApp {
           : '';
 
       bottomDeck = `
+        <div class="bottom-scrim">
         <section class="bottom-deck">
           <div class="meta-strip">
             <div class="lifelines-row">
@@ -855,6 +866,7 @@ class MillionaireApp {
               .join('')}
           </div>
         </section>
+        </div>
       `;
     }
 
@@ -981,6 +993,31 @@ class MillionaireApp {
     if (camAuto) {
       camAuto.onclick = () => {
         this.studio.director.autoMode = true;
+        this.render();
+      };
+    }
+
+    const ladderBtn = this.hudRoot.querySelector<HTMLElement>('[data-action="toggle-ladder"]');
+    if (ladderBtn) {
+      ladderBtn.onclick = () => {
+        this.mobileLadderOpen = !this.mobileLadderOpen;
+        this.render();
+      };
+    }
+
+    const cycleCamBtn = this.hudRoot.querySelector<HTMLElement>('[data-action="cycle-cam"]');
+    if (cycleCamBtn) {
+      cycleCamBtn.onclick = () => {
+        const order: (CameraPreset | 'AUTO')[] = ['AUTO', 'TWO_SHOT', 'HOST_CU', 'CONTESTANT_CU', 'OTS_DESK', 'CRANE_ORBIT'];
+        const curKey = this.studio.director.autoMode ? 'AUTO' : this.studio.director.currentPreset;
+        const nextIdx = (order.indexOf(curKey as CameraPreset | 'AUTO') + 1) % order.length;
+        const next = order[nextIdx];
+        if (next === 'AUTO') {
+          this.studio.director.autoMode = true;
+        } else {
+          this.studio.director.autoMode = false;
+          this.studio.setCamera(next, true);
+        }
         this.render();
       };
     }

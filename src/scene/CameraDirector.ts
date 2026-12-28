@@ -5,6 +5,10 @@ interface CamShot {
   pos: THREE.Vector3;
   look: THREE.Vector3;
   fov: number;
+  // Portrait mobile overrides so Host & Contestant stay framed in the upper 45% clear viewport above the HUD!
+  mobilePos?: THREE.Vector3;
+  mobileLook?: THREE.Vector3;
+  mobileFov?: number;
   orbitSpeed?: number;
   orbitRadius?: number;
   orbitY?: number;
@@ -12,54 +16,76 @@ interface CamShot {
 }
 
 const SHOTS: Record<CameraPreset, CamShot> = {
-  // Dramatic sweeping crane shot circling the entire 3D studio & 12 K-line pillars
+  // Dramatic sweeping crane shot circling the entire 3D studio & K-line pillars
   CRANE_ORBIT: {
-    pos: new THREE.Vector3(0, 6.2, 11.5),
-    look: new THREE.Vector3(0, 1.5, 0),
-    fov: 46,
-    orbitSpeed: 0.22,
-    orbitRadius: 11.2,
-    orbitY: 5.8,
+    pos: new THREE.Vector3(0, 5.6, 10.6),
+    look: new THREE.Vector3(0, 1.35, 0),
+    fov: 45,
+    mobilePos: new THREE.Vector3(0, 5.4, 12.2),
+    mobileLook: new THREE.Vector3(0, 0.3, 0),
+    mobileFov: 56,
+    orbitSpeed: 0.2,
+    orbitRadius: 10.4,
+    orbitY: 5.2,
   },
-  // Classic broadcast two-shot: Host on left (-1.78), Contestant on right (+1.78), Desk center
+  // Classic broadcast two-shot: Host on left (-1.62), Contestant on right (+1.62), Desk center
   TWO_SHOT: {
-    pos: new THREE.Vector3(0, 2.15, 5.9),
-    look: new THREE.Vector3(0, 1.26, 0),
+    pos: new THREE.Vector3(0, 2.05, 5.8),
+    look: new THREE.Vector3(0, 1.22, 0),
     fov: 40,
+    // Trig-calibrated for 9:19.5 iPhone portrait: full 4.78m width shows BOTH Host & Contestant + chairs cleanly in upper 42% clear window!
+    mobilePos: new THREE.Vector3(0, 2.55, 8.9),
+    mobileLook: new THREE.Vector3(0, -1.05, 0),
+    mobileFov: 60,
   },
   // Tight close-up on the Host (for reading, heckling, gaslighting!)
   HOST_CU: {
-    pos: new THREE.Vector3(0.05, 1.66, 2.25),
-    look: new THREE.Vector3(-1.74, 1.44, -0.1),
+    pos: new THREE.Vector3(-0.05, 1.64, 2.2),
+    look: new THREE.Vector3(-1.62, 1.42, -0.08),
     fov: 31,
+    mobilePos: new THREE.Vector3(-0.55, 1.72, 3.35),
+    mobileLook: new THREE.Vector3(-1.62, 0.72, -0.08),
+    mobileFov: 46,
   },
   // Tight close-up on the Contestant (for sweating, scratching head, thinking under clock!)
   CONTESTANT_CU: {
-    pos: new THREE.Vector3(-0.05, 1.66, 2.25),
-    look: new THREE.Vector3(1.74, 1.44, -0.1),
+    pos: new THREE.Vector3(0.05, 1.64, 2.2),
+    look: new THREE.Vector3(1.62, 1.42, -0.08),
     fov: 31,
+    mobilePos: new THREE.Vector3(0.55, 1.72, 3.35),
+    mobileLook: new THREE.Vector3(1.62, 0.72, -0.08),
+    mobileFov: 46,
   },
   // Over-the-shoulder from behind Contestant looking across the terminal toward the Host
   OTS_DESK: {
-    pos: new THREE.Vector3(3.15, 1.98, 1.65),
-    look: new THREE.Vector3(-1.42, 1.38, -0.12),
+    pos: new THREE.Vector3(3.05, 1.95, 1.65),
+    look: new THREE.Vector3(-1.35, 1.36, -0.1),
     fov: 38,
+    mobilePos: new THREE.Vector3(3.25, 2.15, 2.85),
+    mobileLook: new THREE.Vector3(-1.35, 0.25, -0.1),
+    mobileFov: 54,
   },
   // Tense slow dolly-in onto Contestant + Desk during Final Answer heartbeat!
   FINAL_DOLLY: {
-    pos: new THREE.Vector3(0.2, 1.78, 4.1),
-    look: new THREE.Vector3(1.15, 1.42, -0.1),
+    pos: new THREE.Vector3(0.25, 1.72, 3.85),
+    look: new THREE.Vector3(1.18, 1.38, -0.08),
     fov: 33,
-    dollySpeed: 0.42,
+    mobilePos: new THREE.Vector3(0.45, 1.85, 4.9),
+    mobileLook: new THREE.Vector3(1.25, 0.35, -0.08),
+    mobileFov: 48,
+    dollySpeed: 0.36,
   },
   // Sweeping audience & stage celebration / reaction camera
   CROWD_SWEEP: {
-    pos: new THREE.Vector3(-4.8, 3.6, 8.8),
-    look: new THREE.Vector3(0, 1.45, -1.2),
-    fov: 48,
-    orbitSpeed: 0.32,
-    orbitRadius: 9.8,
-    orbitY: 3.5,
+    pos: new THREE.Vector3(-4.5, 3.4, 8.4),
+    look: new THREE.Vector3(0, 1.35, -1.0),
+    fov: 46,
+    mobilePos: new THREE.Vector3(-4.5, 3.8, 10.2),
+    mobileLook: new THREE.Vector3(0, 0.25, -0.8),
+    mobileFov: 56,
+    orbitSpeed: 0.28,
+    orbitRadius: 9.4,
+    orbitY: 3.4,
   },
 };
 
@@ -68,6 +94,7 @@ export class CameraDirector {
   public currentPreset: CameraPreset = 'CRANE_ORBIT';
   public autoMode = true;
 
+  private isPortrait = false;
   private targetPos = new THREE.Vector3().copy(SHOTS.CRANE_ORBIT.pos);
   private targetLook = new THREE.Vector3().copy(SHOTS.CRANE_ORBIT.look);
   private currentLook = new THREE.Vector3().copy(SHOTS.CRANE_ORBIT.look);
@@ -78,9 +105,36 @@ export class CameraDirector {
   private shakeIntensity = 0;
 
   constructor(aspect: number) {
-    this.camera = new THREE.PerspectiveCamera(46, aspect, 0.1, 120);
-    this.camera.position.copy(SHOTS.CRANE_ORBIT.pos);
-    this.camera.lookAt(SHOTS.CRANE_ORBIT.look);
+    this.isPortrait = aspect < 0.95;
+    const initShot = SHOTS.CRANE_ORBIT;
+    const initFov = this.isPortrait && initShot.mobileFov ? initShot.mobileFov : initShot.fov;
+    this.camera = new THREE.PerspectiveCamera(initFov, aspect, 0.1, 120);
+    this.applyShotTargets(initShot, true);
+    this.camera.position.copy(this.targetPos);
+    this.currentLook.copy(this.targetLook);
+    this.camera.lookAt(this.currentLook);
+  }
+
+  private getShotPos(s: CamShot): THREE.Vector3 {
+    return this.isPortrait && s.mobilePos ? s.mobilePos : s.pos;
+  }
+
+  private getShotLook(s: CamShot): THREE.Vector3 {
+    return this.isPortrait && s.mobileLook ? s.mobileLook : s.look;
+  }
+
+  private getShotFov(s: CamShot): number {
+    return this.isPortrait && s.mobileFov ? s.mobileFov : s.fov;
+  }
+
+  private applyShotTargets(s: CamShot, snap = false): void {
+    this.targetPos.copy(this.getShotPos(s));
+    this.targetLook.copy(this.getShotLook(s));
+    this.targetFov = this.getShotFov(s);
+    if (snap) {
+      this.camera.fov = this.targetFov;
+      this.camera.updateProjectionMatrix();
+    }
   }
 
   public setPreset(preset: CameraPreset, force = false): void {
@@ -88,10 +142,7 @@ export class CameraDirector {
     if (this.currentPreset === preset && !force) return;
     this.currentPreset = preset;
     this.shotTime = 0;
-    const s = SHOTS[preset];
-    this.targetPos.copy(s.pos);
-    this.targetLook.copy(s.look);
-    this.targetFov = s.fov;
+    this.applyShotTargets(SHOTS[preset]);
   }
 
   public triggerShake(intensity = 0.24): void {
@@ -99,7 +150,12 @@ export class CameraDirector {
   }
 
   public resize(aspect: number): void {
+    const nowPortrait = aspect < 0.95;
     this.camera.aspect = aspect;
+    if (nowPortrait !== this.isPortrait) {
+      this.isPortrait = nowPortrait;
+      this.applyShotTargets(SHOTS[this.currentPreset]);
+    }
     this.camera.updateProjectionMatrix();
   }
 
@@ -107,30 +163,36 @@ export class CameraDirector {
     this.elapsed += dt;
     this.shotTime += dt;
     const s = SHOTS[this.currentPreset];
+    const basePos = this.getShotPos(s);
+    const baseLook = this.getShotLook(s);
+    const baseFov = this.getShotFov(s);
 
     if (s.orbitSpeed && s.orbitRadius) {
       const ang = this.elapsed * s.orbitSpeed;
+      const rad = this.isPortrait ? s.orbitRadius * 1.15 : s.orbitRadius;
       this.targetPos.set(
-        Math.sin(ang) * s.orbitRadius,
-        (s.orbitY ?? 5.5) + Math.sin(this.elapsed * 0.45) * 0.35,
-        Math.cos(ang) * s.orbitRadius
+        Math.sin(ang) * rad,
+        (s.orbitY ?? 5.2) + Math.sin(this.elapsed * 0.45) * 0.28,
+        Math.cos(ang) * rad
       );
-      this.targetLook.copy(s.look);
+      this.targetLook.copy(baseLook);
+      this.targetFov = baseFov;
     } else if (s.dollySpeed) {
-      const push = Math.min(this.shotTime * s.dollySpeed, 1.4);
-      this.targetPos.set(s.pos.x + push * 0.25, s.pos.y - push * 0.06, s.pos.z - push);
-      this.targetFov = Math.max(25, s.fov - push * 3.8);
+      const push = Math.min(this.shotTime * s.dollySpeed, 1.2);
+      this.targetPos.set(basePos.x + push * 0.2, basePos.y - push * 0.04, basePos.z - push);
+      this.targetLook.copy(baseLook);
+      this.targetFov = Math.max(this.isPortrait ? 34 : 25, baseFov - push * 3.2);
     } else {
-      // Subtle cinematic broadcast camera float
       this.targetPos.set(
-        s.pos.x + Math.sin(this.elapsed * 0.55) * 0.08,
-        s.pos.y + Math.cos(this.elapsed * 0.42) * 0.04,
-        s.pos.z
+        basePos.x + Math.sin(this.elapsed * 0.55) * 0.06,
+        basePos.y + Math.cos(this.elapsed * 0.42) * 0.03,
+        basePos.z
       );
-      this.targetLook.copy(s.look);
+      this.targetLook.copy(baseLook);
+      this.targetFov = baseFov;
     }
 
-    const damp = 1 - Math.exp(-3.4 * dt);
+    const damp = 1 - Math.exp(-3.8 * dt);
     this.camera.position.lerp(this.targetPos, damp);
     this.currentLook.lerp(this.targetLook, damp);
 

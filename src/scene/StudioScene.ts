@@ -47,8 +47,8 @@ export class StudioScene {
   private animFrameId = 0;
 
   constructor(container: HTMLElement) {
-    this.scene.background = new THREE.Color(0x06080c);
-    this.scene.fog = new THREE.FogExp2(0x06080c, 0.032);
+    this.scene.background = new THREE.Color(0x06080d);
+    this.scene.fog = new THREE.FogExp2(0x06080d, 0.017);
 
     const w = container.clientWidth || window.innerWidth;
     const h = container.clientHeight || window.innerHeight;
@@ -61,13 +61,13 @@ export class StudioScene {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.15;
+    this.renderer.toneMappingExposure = 1.06;
     container.appendChild(this.renderer.domElement);
 
-    // Subtle restrained UnrealBloom for obsidian + warm gold lights (never harsh neon)
+    // Subtle crisp bloom only on true metallic highlights (no muddy haze or white flares)
     this.composer = new EffectComposer(this.renderer);
     this.composer.addPass(new RenderPass(this.scene, this.director.camera));
-    const bloom = new UnrealBloomPass(new THREE.Vector2(w, h), 0.34, 0.55, 0.72);
+    const bloom = new UnrealBloomPass(new THREE.Vector2(w, h), 0.16, 0.4, 0.88);
     this.composer.addPass(bloom);
 
     this.buildLighting();
@@ -75,15 +75,15 @@ export class StudioScene {
     this.buildKlinePillars();
     this.buildParticles();
 
-    // Instantiate Hero Actors inside unified seat groups so character & chair stay 100% coaxially aligned
+    // Instantiate Hero Actors closer together (±1.62) inside unified seat groups for tighter TV framing on mobile & desktop
     this.host = new AnimatedActor(0x232833, 1.82);
-    this.host.root.position.set(-1.78, 0.28, -0.1);
-    this.host.root.rotation.y = 0.56; // facing inward toward contestant & camera
+    this.host.root.position.set(-1.62, 0.28, -0.08);
+    this.host.root.rotation.y = 0.48; // facing inward toward contestant & camera
     this.scene.add(this.host.root);
 
     this.contestant = new AnimatedActor(0x161c24, 1.78);
-    this.contestant.root.position.set(1.78, 0.28, -0.1);
-    this.contestant.root.rotation.y = -0.56; // facing inward toward host & camera
+    this.contestant.root.position.set(1.62, 0.28, -0.08);
+    this.contestant.root.rotation.y = -0.48; // facing inward toward host & camera
     this.scene.add(this.contestant.root);
 
     window.addEventListener('resize', () => this.onResize(container));
@@ -97,48 +97,54 @@ export class StudioScene {
   }
 
   private buildLighting(): void {
-    const hemi = new THREE.HemisphereLight(0x9ab4d6, 0x0b0e14, 0.85);
+    // Crisp prime-time studio lighting: deep navy-obsidian shadows + clean white face keys + subtle gold accents
+    const hemi = new THREE.HemisphereLight(0x8bb4e0, 0x090d14, 0.72);
     this.scene.add(hemi);
 
-    const key = new THREE.DirectionalLight(0xfff1d6, 1.45);
-    key.position.set(4, 11, 7);
+    const key = new THREE.DirectionalLight(0xfff6e8, 1.5);
+    key.position.set(3.5, 10, 7.5);
     key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024);
     key.shadow.camera.near = 1;
     key.shadow.camera.far = 30;
     this.scene.add(key);
 
-    // Dedicated warm spotlight on Host
-    const hostSpot = new THREE.SpotLight(0xf6b93b, 18, 18, Math.PI / 5.5, 0.65, 1.2);
-    hostSpot.position.set(-2.2, 7.2, 2.2);
-    hostSpot.target.position.set(-1.72, 1.2, -0.15);
+    // Front studio fill so Host & Contestant faces look crisp on mobile screens
+    const faceFill = new THREE.DirectionalLight(0xdce8ff, 0.75);
+    faceFill.position.set(-2.5, 4.2, 7.5);
+    this.scene.add(faceFill);
+
+    // Dedicated spotlight on Host
+    const hostSpot = new THREE.SpotLight(0xffe7bd, 15, 18, Math.PI / 5.5, 0.6, 1.2);
+    hostSpot.position.set(-2.0, 6.8, 2.4);
+    hostSpot.target.position.set(-1.62, 1.25, -0.08);
     this.scene.add(hostSpot, hostSpot.target);
     this.spotLights.push(hostSpot);
 
-    // Dedicated crisp spotlight on Contestant
-    const contSpot = new THREE.SpotLight(0xdcebff, 22, 18, Math.PI / 5.5, 0.65, 1.2);
-    contSpot.position.set(2.2, 7.2, 2.2);
-    contSpot.target.position.set(1.72, 1.2, -0.15);
+    // Dedicated spotlight on Contestant
+    const contSpot = new THREE.SpotLight(0xe0efff, 17, 18, Math.PI / 5.5, 0.6, 1.2);
+    contSpot.position.set(2.0, 6.8, 2.4);
+    contSpot.target.position.set(1.62, 1.25, -0.08);
     this.scene.add(contSpot, contSpot.target);
     this.spotLights.push(contSpot);
 
-    // Back rim mood light
-    this.rimLight = new THREE.PointLight(0xf6b93b, 20, 22, 1.3);
-    this.rimLight.position.set(0, 4.5, -5.5);
+    // Restrained studio mood rim light (never washes scene yellow)
+    this.rimLight = new THREE.PointLight(0x4a7fb5, 8.5, 22, 1.4);
+    this.rimLight.position.set(0, 4.4, -5.8);
     this.scene.add(this.rimLight);
 
-    // Volumetric center light cone
-    const coneGeo = new THREE.CylinderGeometry(1.1, 3.6, 8.5, 32, 1, true);
+    // Subtle volumetric overhead spotlight cone
+    const coneGeo = new THREE.CylinderGeometry(0.95, 3.4, 8.2, 32, 1, true);
     this.centerBeamMat = new THREE.MeshBasicMaterial({
-      color: 0xf6b93b,
+      color: 0x63a4cf,
       transparent: true,
-      opacity: 0.045,
+      opacity: 0.025,
       side: THREE.DoubleSide,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
     this.centerBeam = new THREE.Mesh(coneGeo, this.centerBeamMat);
-    this.centerBeam.position.set(0, 4.3, 0);
+    this.centerBeam.position.set(0, 4.2, 0);
     this.scene.add(this.centerBeam);
   }
 
@@ -179,29 +185,35 @@ export class StudioScene {
       this.scene.add(ring);
     }
 
-    // 360-degree curved tiered audience amphitheater (2 concentric rings behind stage)
-    const tierMat = new THREE.MeshStandardMaterial({ color: 0x0d1118, roughness: 0.6, metalness: 0.35 });
-    for (let t = 0; t < 2; t++) {
-      const rInner = 6.9 + t * 2.1;
-      const rOuter = rInner + 1.85;
-      const h = 0.55 + t * 0.75;
-      const arc = new THREE.CylinderGeometry(rOuter, rOuter, h, 48, 1, false, Math.PI * 0.12, Math.PI * 1.76);
-      const step = new THREE.Mesh(arc, tierMat);
-      step.position.y = h / 2;
-      step.receiveShadow = true;
-      this.scene.add(step);
-      void rInner;
-    }
+    // 360-degree stepped audience amphitheater (true hollow concentric decks so row 0 & row 1 never overlap!)
+    const tierMat = new THREE.MeshStandardMaterial({ color: 0x0b1018, roughness: 0.55, metalness: 0.4 });
+    const row0Ring = new THREE.Mesh(new THREE.RingGeometry(6.8, 8.7, 56), tierMat);
+    row0Ring.rotation.x = -Math.PI / 2;
+    row0Ring.position.y = 0.36;
+    this.scene.add(row0Ring);
 
-    // Center trophy pedestal (behind the desk)
+    const row0Wall = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 6.8, 0.36, 56, 1, true), tierMat);
+    row0Wall.position.y = 0.18;
+    this.scene.add(row0Wall);
+
+    const row1Ring = new THREE.Mesh(new THREE.RingGeometry(8.7, 11.4, 56), tierMat);
+    row1Ring.rotation.x = -Math.PI / 2;
+    row1Ring.position.y = 0.96;
+    this.scene.add(row1Ring);
+
+    const row1Wall = new THREE.Mesh(new THREE.CylinderGeometry(8.7, 8.7, 0.6, 56, 1, true), tierMat);
+    row1Wall.position.y = 0.66;
+    this.scene.add(row1Wall);
+
+    // Center trophy pedestal (sleek, pushed back so it complements rather than blocks Host & Contestant)
     const ped = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.42, 0.52, 0.95, 8),
+      new THREE.CylinderGeometry(0.36, 0.44, 0.85, 8),
       new THREE.MeshStandardMaterial({ color: 0x0f131a, roughness: 0.3, metalness: 0.8 })
     );
-    ped.position.set(0, 0.75, -2.55);
+    ped.position.set(0, 0.70, -2.35);
     this.scene.add(ped);
 
-    this.trophyGroup.position.set(0, 1.25, -2.55);
+    this.trophyGroup.position.set(0, 1.14, -2.35);
     this.scene.add(this.trophyGroup);
 
     // Overhead circular truss ring
@@ -237,13 +249,13 @@ export class StudioScene {
       pillar.lookAt(0, 4.6, 0);
       this.scene.add(pillar);
 
-      // Live glowing 3D candlestick inside each pillar
+      // Live glowing 3D candlestick inside each pillar (restrained emissive so bloom stays clean!)
       const isBull = i % 2 === 0;
       const cMat = new THREE.MeshStandardMaterial({
-        color: isBull ? 0x36d896 : 0xf6b93b,
-        emissive: isBull ? 0x126645 : 0x6b4b0a,
-        emissiveIntensity: 1.3,
-        roughness: 0.25,
+        color: isBull ? 0x36d896 : 0x5893c4,
+        emissive: isBull ? 0x0c4a31 : 0x163654,
+        emissiveIntensity: 0.65,
+        roughness: 0.32,
       });
       const body = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.8, 0.24), cMat);
       const wick = new THREE.Mesh(new THREE.BoxGeometry(0.04, 3.4, 0.04), cMat);
@@ -315,9 +327,9 @@ export class StudioScene {
     const base = import.meta.env.BASE_URL || './';
     // Load rigged characters + props in parallel
     const [chairObj, deskObj, trophyObj] = await Promise.all([
-      this.loadStaticProp(`${base}models/chair.glb`, 1.14),
-      this.loadStaticProp(`${base}models/desk.glb`, 0.90),
-      this.loadStaticProp(`${base}models/trophy.glb`, 0.90),
+      this.loadStaticProp(`${base}models/chair.glb`, 1.12),
+      this.loadStaticProp(`${base}models/desk.glb`, 0.86),
+      this.loadStaticProp(`${base}models/trophy.glb`, 0.64),
       this.host.loadFromGLB(this.loader, `${base}models/host.glb`, 'ChairSitIdle'),
       this.contestant.loadFromGLB(this.loader, `${base}models/contestant.glb`, 'ChairSitIdle'),
     ]);
@@ -356,16 +368,23 @@ export class StudioScene {
       const palette = [0x1c2536, 0x2b2233, 0x1b2d2a, 0x33291e, 0x202733, 0x2d1f26];
       const seats = 18;
       for (let i = 0; i < seats; i++) {
-        // Place along rear 210° arc behind stage so camera front stays unobstructed
+        // Place along rear arc cleanly seated on row 0 (y=0.36) and row 1 (y=0.96)
         const t = i / (seats - 1);
-        const angle = Math.PI * 0.65 + t * Math.PI * 1.7;
+        const angle = Math.PI * 0.68 + t * Math.PI * 1.64;
         const row = i % 2;
-        const radius = row === 0 ? 7.6 : 9.6;
-        const seatY = row === 0 ? 0.56 : 1.32;
+        const radius = row === 0 ? 7.65 : 9.65;
+        const seatY = row === 0 ? 0.36 : 0.96;
         const spec = new AnimatedActor(palette[i % palette.length], 1.72);
         spec.attachClonedGLTF(audGltf.scene, audGltf.animations, 'ChairSitIdle', palette[i % palette.length]);
         spec.root.position.set(Math.sin(angle) * radius, seatY, Math.cos(angle) * radius);
-        spec.root.lookAt(0, seatY + 0.6, 0);
+        spec.root.lookAt(0, seatY, 0);
+        // Add sleek dark studio seat block directly beneath each spectator so nobody ever floats!
+        const bench = new THREE.Mesh(
+          new THREE.BoxGeometry(0.56, 0.44, 0.5),
+          new THREE.MeshStandardMaterial({ color: 0x141923, roughness: 0.7 })
+        );
+        bench.position.set(0, 0.22, -0.06);
+        spec.root.add(bench);
         spec.randomizeTime();
         this.scene.add(spec.root);
         this.audienceActors.push(spec);
@@ -392,16 +411,16 @@ export class StudioScene {
     switch (mood) {
       case 'idle':
       case 'phase1':
-        this.targetMoodColor.setHex(0xf6b93b);
+        this.targetMoodColor.setHex(0x5288bd); // deep broadcast steel-navy contrasting with warm gold props
         break;
       case 'phase2':
-        this.targetMoodColor.setHex(0x63a4cf);
+        this.targetMoodColor.setHex(0x3f6fa6);
         break;
       case 'phase3':
-        this.targetMoodColor.setHex(0xf2a24a);
+        this.targetMoodColor.setHex(0xd4943a);
         break;
       case 'final_lock':
-        this.targetMoodColor.setHex(0xffc95c);
+        this.targetMoodColor.setHex(0xf6b93b);
         break;
       case 'correct':
         this.targetMoodColor.setHex(0x36d896);
@@ -447,7 +466,7 @@ export class StudioScene {
     this.moodColor.lerp(this.targetMoodColor, 1 - Math.exp(-3.2 * dt));
     this.rimLight.color.copy(this.moodColor);
     this.centerBeamMat.color.copy(this.moodColor);
-    this.centerBeamMat.opacity = this.mood === 'final_lock' ? 0.095 : this.mood === 'breach' ? 0.08 : 0.045;
+    this.centerBeamMat.opacity = this.mood === 'final_lock' ? 0.045 : this.mood === 'breach' ? 0.04 : 0.022;
 
     // Spotlights tighten slightly on Final Lock
     const targetSpotInt = this.mood === 'final_lock' ? 30 : this.mood === 'breach' ? 14 : 20;
