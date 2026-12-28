@@ -244,7 +244,7 @@ class MillionaireApp {
       this.triggerRedFolderNews();
     } else {
       const qTxt = this.currentQ.i18n[this.lang].question;
-      this.audio.speakQuestion(qTxt, this.lang);
+      this.audio.speakQuestion(qTxt, this.lang, this.currentQ.i18n['zh-CN'].question);
     }
 
     this.startQuestionTimer();
@@ -272,7 +272,7 @@ class MillionaireApp {
       this.displayOrder = arr;
       this.newsBlurActive = false;
       this.studio.setMood(this.currentTier <= 10 ? 'phase2' : 'phase3');
-      if (this.currentQ) this.audio.speakQuestion(this.currentQ.i18n[this.lang].question, this.lang);
+      if (this.currentQ) this.audio.speakQuestion(this.currentQ.i18n[this.lang].question, this.lang, this.currentQ.i18n['zh-CN'].question);
       this.render();
     }, 1800);
   }
@@ -617,7 +617,7 @@ class MillionaireApp {
         this.timeLeft = LADDER[this.currentTier - 1].timeLimitSec;
         this.switchRevealNotice = UI_STRINGS[this.lang].switchedReveal(skippedAns);
         this.showBanner('life_switch', 'host');
-        this.audio.speakQuestion(nextQ.i18n[this.lang].question, this.lang);
+        this.audio.speakQuestion(nextQ.i18n[this.lang].question, this.lang, nextQ.i18n['zh-CN'].question);
         break;
       }
       case 'risk_manager': {
@@ -975,8 +975,19 @@ class MillionaireApp {
   private bindEvents(): void {
     this.hudRoot.querySelectorAll<HTMLElement>('[data-lang]').forEach((btn) => {
       btn.onclick = () => {
-        this.lang = btn.dataset.lang as LangCode;
+        const nextLang = btn.dataset.lang as LangCode;
+        if (nextLang === this.lang) return;
+        this.lang = nextLang;
         document.documentElement.lang = this.lang;
+        // Stop old-language voice immediately & re-read active question in matching script + voice!
+        this.audio.stopVoice();
+        if (this.phase === 'playing' && this.currentQ && !this.newsBlurActive && this.audio.readQuestionAloud) {
+          this.audio.speakQuestion(
+            this.currentQ.i18n[this.lang].question,
+            this.lang,
+            this.currentQ.i18n['zh-CN'].question
+          );
+        }
         this.render();
       };
     });
@@ -1034,6 +1045,15 @@ class MillionaireApp {
     if (ttsBtn) {
       ttsBtn.onclick = () => {
         this.audio.readQuestionAloud = !this.audio.readQuestionAloud;
+        if (!this.audio.readQuestionAloud) {
+          this.audio.stopVoice();
+        } else if (this.phase === 'playing' && this.currentQ && !this.newsBlurActive) {
+          this.audio.speakQuestion(
+            this.currentQ.i18n[this.lang].question,
+            this.lang,
+            this.currentQ.i18n['zh-CN'].question
+          );
+        }
         this.render();
       };
     }

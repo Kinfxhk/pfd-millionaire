@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
@@ -26,6 +27,10 @@ export class StudioScene {
 
   public host: AnimatedActor;
   public contestant: AnimatedActor;
+  private hostSeat = new THREE.Group();
+  private contestantSeat = new THREE.Group();
+  private hostTargetLocalZ = 0;
+  private contestantTargetLocalZ = 0;
   private audienceActors: AnimatedActor[] = [];
 
   private loader = new GLTFLoader();
@@ -61,8 +66,14 @@ export class StudioScene {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.06;
+    this.renderer.toneMappingExposure = 1.08;
     container.appendChild(this.renderer.domElement);
+
+    // Studio IBL Environment Map so PBR metallic gold, obsidian floors, leather chairs & desk reflect light realistically!
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    this.scene.environmentIntensity = 0.55;
+    pmrem.dispose();
 
     // Subtle crisp bloom only on true metallic highlights (no muddy haze or white flares)
     this.composer = new EffectComposer(this.renderer);
@@ -75,16 +86,20 @@ export class StudioScene {
     this.buildKlinePillars();
     this.buildParticles();
 
-    // Instantiate Hero Actors closer together (±1.62) inside unified seat groups for tighter TV framing on mobile & desktop
+    // Instantiate Hero Seat Groups (proven millimeter alignment: chair fixed at z=-0.06, actor sits at z=0 or steps forward to z=+0.54 when standing!)
+    this.hostSeat.position.set(-1.62, 0.28, -0.08);
+    this.hostSeat.rotation.y = 0.49;
+    this.scene.add(this.hostSeat);
+
     this.host = new AnimatedActor(0x232833, 1.82);
-    this.host.root.position.set(-1.62, 0.28, -0.08);
-    this.host.root.rotation.y = 0.48; // facing inward toward contestant & camera
-    this.scene.add(this.host.root);
+    this.hostSeat.add(this.host.root);
+
+    this.contestantSeat.position.set(1.62, 0.28, -0.08);
+    this.contestantSeat.rotation.y = -0.49;
+    this.scene.add(this.contestantSeat);
 
     this.contestant = new AnimatedActor(0x161c24, 1.78);
-    this.contestant.root.position.set(1.62, 0.28, -0.08);
-    this.contestant.root.rotation.y = -0.48; // facing inward toward host & camera
-    this.scene.add(this.contestant.root);
+    this.contestantSeat.add(this.contestant.root);
 
     window.addEventListener('resize', () => this.onResize(container));
     this.loadAssetsAsync();
@@ -148,25 +163,98 @@ export class StudioScene {
     this.scene.add(this.centerBeam);
   }
 
+  private buildStudioFloorTexture(): THREE.CanvasTexture {
+    const size = 1024;
+    const c = document.createElement('canvas');
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext('2d')!;
+    const cx = size / 2;
+    const cy = size / 2;
+
+    // Deep slate-obsidian radial broadcast floor with unmistakable architectural geometry
+    const bg = ctx.createRadialGradient(cx, cy, 40, cx, cy, cx);
+    bg.addColorStop(0, '#1e2838');
+    bg.addColorStop(0.32, '#151d2b');
+    bg.addColorStop(0.68, '#101622');
+    bg.addColorStop(1, '#090d14');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, size, size);
+
+    // Crisp radial structural floor panel seams (24 studio wedges)
+    ctx.strokeStyle = 'rgba(130, 165, 210, 0.16)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * 90, cy + Math.sin(a) * 90);
+      ctx.lineTo(cx + Math.cos(a) * cx, cy + Math.sin(a) * cx);
+      ctx.stroke();
+    }
+
+    // Concentric glowing studio tracks & fine gold financial dial ticks
+    const rings = [
+      { r: 130, col: 'rgba(246, 185, 59, 0.55)', w: 3 },
+      { r: 215, col: 'rgba(110, 165, 225, 0.35)', w: 2 },
+      { r: 300, col: 'rgba(246, 185, 59, 0.4)', w: 2.5 },
+      { r: 410, col: 'rgba(110, 165, 225, 0.25)', w: 2 },
+    ];
+    for (const rg of rings) {
+      ctx.strokeStyle = rg.col;
+      ctx.lineWidth = rg.w;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rg.r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Subtle financial compass ticks around central stage zone
+    ctx.strokeStyle = 'rgba(246, 185, 59, 0.32)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 72; i++) {
+      const a = (i / 72) * Math.PI * 2;
+      const r0 = i % 6 === 0 ? 185 : 196;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+      ctx.lineTo(cx + Math.cos(a) * 208, cy + Math.sin(a) * 208);
+      ctx.stroke();
+    }
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 8;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
   private buildArchitecture(): void {
-    // Obsidian polished circular broadcast floor
+    const floorTex = this.buildStudioFloorTexture();
+
+    // Main gleaming architectural studio arena floor (clearly visible seams, rings & reflections!)
     const floorMat = new THREE.MeshStandardMaterial({
-      color: 0x0a0d13,
-      roughness: 0.22,
-      metalness: 0.72,
+      map: floorTex,
+      roughness: 0.34,
+      metalness: 0.28,
     });
     const floor = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 0.2, 64), floorMat);
     floor.position.y = -0.1;
     floor.receiveShadow = true;
     this.scene.add(floor);
 
-    // Central raised Hot Seat circular podium
-    const podiumMat = new THREE.MeshStandardMaterial({
-      color: 0x11161f,
+    // Central raised Hot Seat circular podium with crisp slate top + brushed gold side bevel!
+    const podiumTopMat = new THREE.MeshStandardMaterial({
+      map: floorTex,
+      color: 0xdce6f5,
       roughness: 0.28,
+      metalness: 0.32,
+    });
+    const podiumSideMat = new THREE.MeshStandardMaterial({
+      color: 0x1b2330,
+      roughness: 0.35,
       metalness: 0.65,
     });
-    const podium = new THREE.Mesh(new THREE.CylinderGeometry(3.85, 4.15, 0.28, 48), podiumMat);
+    const podium = new THREE.Mesh(
+      new THREE.CylinderGeometry(3.85, 4.15, 0.28, 64),
+      [podiumSideMat, podiumTopMat, podiumSideMat]
+    );
     podium.position.y = 0.14;
     podium.receiveShadow = true;
     this.scene.add(podium);
@@ -174,34 +262,38 @@ export class StudioScene {
     // Gold hairline trim rings on podium & arena floor
     const goldMat = new THREE.MeshStandardMaterial({
       color: 0xf6b93b,
-      emissive: 0x5c3e06,
+      emissive: 0x6e4b08,
+      emissiveIntensity: 0.7,
       roughness: 0.25,
       metalness: 0.9,
     });
-    for (const [r, y] of [[3.88, 0.29], [4.18, 0.02], [7.2, 0.02], [11.6, 0.02]]) {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.035, 12, 96), goldMat);
+    for (const [r, y] of [[3.88, 0.285], [4.18, 0.02], [6.8, 0.365], [8.7, 0.965]]) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.032, 12, 96), goldMat);
       ring.rotation.x = Math.PI / 2;
       ring.position.y = y;
       this.scene.add(ring);
     }
 
-    // 360-degree stepped audience amphitheater (true hollow concentric decks so row 0 & row 1 never overlap!)
-    const tierMat = new THREE.MeshStandardMaterial({ color: 0x0b1018, roughness: 0.55, metalness: 0.4 });
-    const row0Ring = new THREE.Mesh(new THREE.RingGeometry(6.8, 8.7, 56), tierMat);
+    // 360-degree stepped audience amphitheater (true hollow concentric decks with clear visible riser walls!)
+    const deckMat = new THREE.MeshStandardMaterial({ color: 0x161f2e, roughness: 0.45, metalness: 0.28 });
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x0f1520, roughness: 0.5, metalness: 0.45 });
+    const row0Ring = new THREE.Mesh(new THREE.RingGeometry(6.8, 8.7, 64), deckMat);
     row0Ring.rotation.x = -Math.PI / 2;
     row0Ring.position.y = 0.36;
+    row0Ring.receiveShadow = true;
     this.scene.add(row0Ring);
 
-    const row0Wall = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 6.8, 0.36, 56, 1, true), tierMat);
+    const row0Wall = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 6.8, 0.36, 64, 1, true), wallMat);
     row0Wall.position.y = 0.18;
     this.scene.add(row0Wall);
 
-    const row1Ring = new THREE.Mesh(new THREE.RingGeometry(8.7, 11.4, 56), tierMat);
+    const row1Ring = new THREE.Mesh(new THREE.RingGeometry(8.7, 11.4, 64), deckMat);
     row1Ring.rotation.x = -Math.PI / 2;
     row1Ring.position.y = 0.96;
+    row1Ring.receiveShadow = true;
     this.scene.add(row1Ring);
 
-    const row1Wall = new THREE.Mesh(new THREE.CylinderGeometry(8.7, 8.7, 0.6, 56, 1, true), tierMat);
+    const row1Wall = new THREE.Mesh(new THREE.CylinderGeometry(8.7, 8.7, 0.6, 64, 1, true), wallMat);
     row1Wall.position.y = 0.66;
     this.scene.add(row1Wall);
 
@@ -335,14 +427,15 @@ export class StudioScene {
     ]);
 
     if (chairObj) {
-      // Attach directly inside host/contestant local groups at coaxial seat offset (zero lateral clipping!)
+      // Chairs stay fixed in seat groups at exact Blender-verified offset z=-0.06;
+      // actors sit squarely at z=0 (centered Hips 0, 0.61, -0.02) and step smoothly to z=+0.54 for standing clips!
       const hostChair = chairObj.clone();
-      hostChair.position.set(0, 0, -0.1);
-      this.host.root.add(hostChair);
+      hostChair.position.set(0, 0, -0.06);
+      this.hostSeat.add(hostChair);
 
       const contChair = chairObj.clone();
-      contChair.position.set(0, 0, -0.1);
-      this.contestant.root.add(contChair);
+      contChair.position.set(0, 0, -0.06);
+      this.contestantSeat.add(contChair);
     }
 
     if (deskObj) {
@@ -437,10 +530,14 @@ export class StudioScene {
   }
 
   public actHost(clip: 'ChairSitIdle' | 'TalkPassionately' | 'TalkHandsOpen' | 'SittingClap' | 'StandAngry'): void {
+    const isStanding = clip === 'TalkPassionately' || clip === 'TalkHandsOpen' || clip === 'StandAngry';
+    this.hostTargetLocalZ = isStanding ? 0.54 : 0;
     this.host.play(clip, 0.35);
   }
 
   public actContestant(clip: 'ChairSitIdle' | 'ConfusedScratch' | 'SitCheer' | 'VictoryCheer' | 'TantrumSit'): void {
+    const isStanding = clip === 'ConfusedScratch' || clip === 'VictoryCheer';
+    this.contestantTargetLocalZ = isStanding ? 0.52 : 0;
     this.contestant.play(clip, 0.35);
   }
 
@@ -494,6 +591,11 @@ export class StudioScene {
     // Slowly rotate the $1M Golden Bull trophy
     this.trophyGroup.rotation.y = this.elapsed * 0.35;
     this.dustPoints.rotation.y = this.elapsed * 0.025;
+
+    // Smoothly slide actors between seated cushion (z=0) and standing clear in front of chair (z=+0.54)
+    const slideDamp = 1 - Math.exp(-7.5 * dt);
+    this.host.root.position.z += (this.hostTargetLocalZ - this.host.root.position.z) * slideDamp;
+    this.contestant.root.position.z += (this.contestantTargetLocalZ - this.contestant.root.position.z) * slideDamp;
 
     // Update animated rigs + audio lip/head sync
     const voiceAmp = this.voiceAmpGetter();

@@ -42,6 +42,17 @@ export class AudioBroadcast {
   public readQuestionAloud = true;
   private base = import.meta.env.BASE_URL || './';
   private speakingFallback = false;
+  private cachedVoices: SpeechSynthesisVoice[] = [];
+
+  constructor() {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      const refresh = () => {
+        this.cachedVoices = window.speechSynthesis.getVoices() || [];
+      };
+      refresh();
+      window.speechSynthesis.addEventListener?.('voiceschanged', refresh);
+    }
+  }
 
   public unlock(): void {
     if (!this.ctx) {
@@ -204,35 +215,64 @@ export class AudioBroadcast {
     return text;
   }
 
-  public speakQuestion(text: string, lang: LangCode): void {
+  public speakQuestion(text: string, lang: LangCode, mandarinFallbackText?: string): void {
     if (this.muted || !this.readQuestionAloud) return;
     if (!('speechSynthesis' in window)) return;
+    const doSpeak = () => {
+      if (this.muted || !this.readQuestionAloud) return;
+      this.speakTextFallback(text, lang, 1.03, mandarinFallbackText);
+    };
     // Wait briefly so host voice line isn't cut off immediately if already playing
     if (this.currentVoiceEl && !this.currentVoiceEl.paused && !this.currentVoiceEl.ended) {
-      this.currentVoiceEl.addEventListener(
-        'ended',
-        () => {
-          if (!this.muted && this.readQuestionAloud) this.speakTextFallback(text, lang, 1.05);
-        },
-        { once: true }
-      );
+      this.currentVoiceEl.addEventListener('ended', doSpeak, { once: true });
       return;
     }
-    this.speakTextFallback(text, lang, 1.05);
+    doSpeak();
   }
 
-  private speakTextFallback(text: string, lang: LangCode, rate = 1.02): void {
+  private pickVoiceForLang(lang: LangCode): SpeechSynthesisVoice | undefined {
+    const voices = this.cachedVoices.length ? this.cachedVoices : window.speechSynthesis.getVoices();
+    if (!voices || voices.length === 0) return undefined;
+    if (lang === 'zh-HK') {
+      // Strictly match Cantonese ONLY — NEVER accidentally pick zh-CN Mandarin to read Cantonese colloquial text!
+      return (
+        voices.find((v) => /zh[-_](hk|hant[-_]hk)|yue/i.test(v.lang)) ||
+        voices.find((v) => /cantonese|sin-?ji|wanlung|hiumaan|hiugaai|香港|粵/i.test(v.name))
+      );
+    }
+    if (lang === 'zh-CN') {
+      return (
+        voices.find((v) => /zh[-_](cn|hans|sg)/i.test(v.lang)) ||
+        voices.find((v) => /zh[-_]tw/i.test(v.lang)) ||
+        voices.find((v) => /ting-?ting|meijia|yunjian|yunxi|mandarin|普通话|國語/i.test(v.name))
+      );
+    }
+    return (
+      voices.find((v) => /^en[-_]us/i.test(v.lang)) ||
+      voices.find((v) => /^en[-_]/i.test(v.lang))
+    );
+  }
+
+  private speakTextFallback(text: string, lang: LangCode, rate = 1.02, mandarinFallbackText?: string): void {
     if (!('speechSynthesis' in window) || this.muted) return;
     window.speechSynthesis.cancel();
-    const utt = new SpeechSynthesisUtterance(text);
-    const targetLocale = lang === 'zh-HK' ? 'zh-HK' : lang === 'zh-CN' ? 'zh-CN' : 'en-US';
-    utt.lang = targetLocale;
+    const match = this.pickVoiceForLang(lang);
+    // If zh-HK Cantonese TTS voice is unavailable on this browser, gracefully speak the written Mandarin version with zh-CN voice rather than mispronouncing Cantonese slang in Mandarin!
+    let effectiveLang = lang;
+    let effectiveText = text;
+    let voice = match;
+    if (lang === 'zh-HK' && !match && mandarinFallbackText) {
+      const mand = this.pickVoiceForLang('zh-CN');
+      if (mand) {
+        effectiveLang = 'zh-CN';
+        effectiveText = mandarinFallbackText;
+        voice = mand;
+      }
+    }
+    const utt = new SpeechSynthesisUtterance(effectiveText);
+    utt.lang = effectiveLang === 'zh-HK' ? 'zh-HK' : effectiveLang === 'zh-CN' ? 'zh-CN' : 'en-US';
     utt.rate = rate;
-    const voices = window.speechSynthesis.getVoices();
-    const match =
-      voices.find((v) => v.lang.toLowerCase().replace('_', '-') === targetLocale.toLowerCase()) ||
-      voices.find((v) => v.lang.toLowerCase().startsWith(targetLocale.slice(0, 2).toLowerCase()));
-    if (match) utt.voice = match;
+    if (voice) utt.voice = voice;
     utt.onstart = () => {
       this.speakingFallback = true;
     };
