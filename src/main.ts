@@ -34,7 +34,7 @@ const CAM_BUTTONS: { id: CameraPreset; label: string }[] = [
   { id: 'CROWD_SWEEP', label: 'CROWD' },
 ];
 
-type ScreenPhase = 'title' | 'playing' | 'confirm_window' | 'resolving' | 'explained' | 'risk_choice' | 'gameover';
+type ScreenPhase = 'title' | 'intro' | 'playing' | 'confirm_window' | 'resolving' | 'explained' | 'risk_choice' | 'gameover';
 
 class MillionaireApp {
   private hudRoot = document.getElementById('hud-root')!;
@@ -133,6 +133,34 @@ class MillionaireApp {
     }
   }
 
+  private patchHostBanner(): void {
+    const el = this.hudRoot.querySelector<HTMLElement>('.host-banner');
+    if (!el) return;
+    el.classList.toggle('visible', this.hostBanner.visible);
+    el.classList.toggle('alert', Boolean(this.hostBanner.alert));
+    const k = el.querySelector<HTMLElement>('.host-banner-kicker');
+    const t = el.querySelector<HTMLElement>('.host-banner-text');
+    if (k) k.textContent = this.hostBanner.speaker;
+    if (t) t.textContent = this.hostBanner.text;
+  }
+
+  private patchTimerPill(): void {
+    const pill = this.hudRoot.querySelector<HTMLElement>('.timer-pill');
+    if (!pill) return;
+    pill.textContent = `⏱ ${String(this.timeLeft).padStart(2, '0')}s`;
+    pill.classList.toggle('danger', this.timeLeft <= 6);
+    pill.classList.toggle('warn', this.timeLeft > 6 && this.timeLeft <= 12);
+  }
+
+  private patchConfirmCountdown(): void {
+    const el = this.hudRoot.querySelector<HTMLElement>('[data-confirm-clock]');
+    if (!el) return;
+    el.textContent =
+      this.lang === 'en'
+        ? `🔒 Auto-locking in ${this.confirmCountdown}s...`
+        : `🔒 ${this.confirmCountdown} 秒後自動鎖單成交...`;
+  }
+
   private showBanner(lineId: string, speakerType: 'host' | 'risk' = 'host', alert = false, customText?: string): void {
     const ui = UI_STRINGS[this.lang];
     const spoken = customText ? customText : this.audio.playVoiceLine(lineId, this.lang);
@@ -145,9 +173,13 @@ class MillionaireApp {
     if (this.bannerTimer) window.clearTimeout(this.bannerTimer);
     this.bannerTimer = window.setTimeout(() => {
       this.hostBanner.visible = false;
-      this.render();
+      this.patchHostBanner();
     }, 6200);
-    this.render();
+    if (this.hudRoot.querySelector('.host-banner')) {
+      this.patchHostBanner();
+    } else {
+      this.render();
+    }
   }
 
   private pushFlag(text: string, tone: 'warn' | 'red' | 'green'): void {
@@ -177,13 +209,16 @@ class MillionaireApp {
       this.activeLifelines.set(id, true);
     }
 
+    this.phase = 'intro';
     this.audio.playSfx('crowd_cheer_big', 0.72);
     this.studio.actCrowd('StandCheerSit');
     this.studio.actHost('TalkPassionately');
     this.studio.setCamera('CRANE_ORBIT');
+    this.render();
     this.showBanner('intro_welcome', 'host');
 
     window.setTimeout(() => {
+      if (this.phase !== 'intro') return;
       this.studio.actCrowd('ChairSitIdle');
       this.loadTier(1);
     }, 1800);
@@ -312,7 +347,7 @@ class MillionaireApp {
       if (this.timeLeft <= 0) {
         this.handleTimeoutBreach();
       } else {
-        this.render();
+        this.patchTimerPill();
       }
     }, 1000);
   }
@@ -363,7 +398,7 @@ class MillionaireApp {
       if (this.confirmCountdown <= 0) {
         this.lockFinalAnswer();
       } else {
-        this.render();
+        this.patchConfirmCountdown();
       }
     }, 1000);
 
@@ -785,7 +820,7 @@ class MillionaireApp {
         this.phase === 'confirm_window'
           ? `
         <div class="confirm-bar">
-          <div style="font-size:13px;font-weight:700">
+          <div style="font-size:13px;font-weight:700" data-confirm-clock>
             🔒 ${this.lang === 'en' ? `Auto-locking in ${this.confirmCountdown}s...` : `${this.confirmCountdown} 秒後自動鎖單成交...`}
           </div>
           <div style="display:flex;gap:8px">
