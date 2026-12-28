@@ -1,5 +1,6 @@
-import type { LangCode } from '../types';
+import type { ChineseScript, LangCode } from '../types';
 import { UI_STRINGS } from '../i18n/uiStrings';
+import { formatChinese } from '../i18n/chineseScript';
 
 export interface ResultSummary {
   outcome: 'legend' | 'walkaway' | 'breach';
@@ -10,6 +11,7 @@ export interface ResultSummary {
   breachReason?: string;
   missedQuestionId?: string;
   lang: LangCode;
+  script: ChineseScript;
 }
 
 /**
@@ -25,6 +27,7 @@ export function downloadResultCardPNG(summary: ResultSummary): void {
   if (!ctx) return;
 
   const ui = UI_STRINGS[summary.lang];
+  const tc = (s: string) => formatChinese(s, summary.lang, summary.script);
   const isBreach = summary.outcome === 'breach';
   const accent = isBreach ? '#ff6f6f' : summary.outcome === 'legend' ? '#f6b93b' : '#36d896';
 
@@ -57,12 +60,13 @@ export function downloadResultCardPNG(summary: ResultSummary): void {
   ctx.fillText('PROPFIRMS DRAMA · 3D RISK COMMITTEE BROADCAST', 92, 118);
 
   // Stamp Box
-  const stampText =
+  const stampText = tc(
     summary.outcome === 'legend'
       ? ui.legendStamp
       : summary.outcome === 'walkaway'
         ? ui.payoutStamp
-        : ui.breachStamp;
+        : ui.breachStamp
+  );
   ctx.strokeStyle = accent;
   ctx.lineWidth = 3;
   ctx.strokeRect(92, 152, W - 184, 72);
@@ -73,7 +77,7 @@ export function downloadResultCardPNG(summary: ResultSummary): void {
   // Big Allocation Figure
   ctx.fillStyle = '#8c97a8';
   ctx.font = '600 24px -apple-system, "PingFang HK", sans-serif';
-  ctx.fillText(ui.finalAllocation.toUpperCase(), 92, 294);
+  ctx.fillText(tc(ui.finalAllocation).toUpperCase(), 92, 294);
 
   ctx.fillStyle = '#f1f3f6';
   ctx.font = '700 118px "JetBrains Mono", monospace';
@@ -83,7 +87,7 @@ export function downloadResultCardPNG(summary: ResultSummary): void {
   const rankObj = ui.ranks.find((r) => summary.tiersCleared >= r.minTier) || ui.ranks[ui.ranks.length - 1];
   ctx.fillStyle = '#f6b93b';
   ctx.font = '700 42px -apple-system, "PingFang HK", sans-serif';
-  ctx.fillText(rankObj.title, 92, 492);
+  ctx.fillText(tc(rankObj.title), 92, 492);
 
   // Metric Boxes
   const drawBox = (x: number, y: number, w: number, h: number, label: string, val: string) => {
@@ -99,8 +103,8 @@ export function downloadResultCardPNG(summary: ResultSummary): void {
     ctx.font = '700 44px "JetBrains Mono", monospace';
     ctx.fillText(val, x + 24, y + 102);
   };
-  drawBox(92, 540, 428, 134, ui.tierReached, `${summary.tiersCleared} / 15`);
-  drawBox(560, 540, 428, 134, ui.shakenOutCount, `${summary.shakenOutCount}`);
+  drawBox(92, 540, 428, 134, tc(ui.tierReached), `${summary.tiersCleared} / 15`);
+  drawBox(560, 540, 428, 134, tc(ui.shakenOutCount), `${summary.shakenOutCount}`);
 
   // Compliance Breach Reason / Notes Card
   ctx.fillStyle = '#10141a';
@@ -113,19 +117,20 @@ export function downloadResultCardPNG(summary: ResultSummary): void {
   ctx.font = '700 22px "JetBrains Mono", monospace';
   ctx.fillText(
     isBreach
-      ? `${ui.breachClauseLabel} (${summary.missedQuestionId || 'RISK'})`
+      ? `${tc(ui.breachClauseLabel)} (${summary.missedQuestionId || 'RISK'})`
       : 'DESK PERFORMANCE SUMMARY',
     120,
     760
   );
 
-  const note =
+  const note = tc(
     summary.breachReason ||
-    (summary.lang === 'zh-HK'
-      ? '成功守住風控紀律，冇俾主持人同魔鬼條款陰到！'
-      : summary.lang === 'zh-CN'
-        ? '成功守住风控纪律，没有被主持人和魔鬼条款坑到！'
-        : 'Maintained strict institutional risk discipline across the Risk Committee hot seat.');
+      (summary.lang === 'zh-HK'
+        ? '成功守住風控紀律，冇俾主持人同魔鬼條款陰到！'
+        : summary.lang === 'zh-CN'
+          ? '成功守住风控纪律，没有被主持人和魔鬼条款坑到！'
+          : 'Maintained strict institutional risk discipline across the Risk Committee hot seat.')
+  );
   ctx.fillStyle = '#e2e8f0';
   ctx.font = '600 30px -apple-system, "PingFang HK", sans-serif';
   wrapText(ctx, note, 120, 816, W - 240, 44);
@@ -146,9 +151,13 @@ export function downloadResultCardPNG(summary: ResultSummary): void {
   ctx.fillStyle = '#b0bac7';
   ctx.font = '500 24px -apple-system, "PingFang HK", sans-serif';
   ctx.fillText(
-    summary.lang === 'en'
-      ? 'Can you survive 15 PropFirm & Trading traps? Compare verified rules & promos.'
-      : '你頂得住幾多關唔爆倉？即上 propfirmsdrama.com 查核實規則與專屬折扣碼',
+    tc(
+      summary.lang === 'en'
+        ? 'Can you survive 15 PropFirm & Trading traps? Compare verified rules & promos.'
+        : summary.lang === 'zh-CN'
+          ? '你扛得住几关不爆仓？即上 propfirmsdrama.com 查核实规则与专属折扣码'
+          : '你頂得住幾多關唔爆倉？即上 propfirmsdrama.com 查核實規則與專屬折扣碼'
+    ),
     92,
     H - 92
   );

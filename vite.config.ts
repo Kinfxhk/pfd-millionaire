@@ -10,6 +10,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules/three')) return 'three';
+          if (id.includes('node_modules/opencc-js')) return 'opencc';
           if (id.includes('/src/data/questions/')) return 'question-bank';
           return undefined;
         },

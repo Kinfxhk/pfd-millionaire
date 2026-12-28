@@ -10,6 +10,7 @@
     "validate:bank": "node scripts/validate_bank.mjs"
   },
   "dependencies": {
+    "opencc-js": "^1.4.2",
     "three": "^0.172.0"
   },
   "devDependencies": {

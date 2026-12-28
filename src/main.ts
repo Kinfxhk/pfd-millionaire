@@ -2,6 +2,7 @@ import './styles/main.css';
 import {
   LADDER,
   type CameraPreset,
+  type ChineseScript,
   type ChoiceKey,
   type LangCode,
   type LifelineId,
@@ -9,6 +10,7 @@ import {
   type RiskMode,
 } from './types';
 import { UI_STRINGS } from './i18n/uiStrings';
+import { formatChinese } from './i18n/chineseScript';
 import { StudioScene } from './scene/StudioScene';
 import { AudioBroadcast } from './engine/AudioBroadcast';
 import { QuestionDeck } from './engine/QuestionDeck';
@@ -43,6 +45,7 @@ class MillionaireApp {
   private deck = new QuestionDeck();
 
   private lang: LangCode = 'zh-HK';
+  private script: ChineseScript = 'hant';
   private phase: ScreenPhase = 'title';
   private selectedLoadout = new Set<LifelineId>(['fifty_fifty', 'freeze_time', 'retail_poll', 'risk_manager']);
   private activeLifelines = new Map<LifelineId, boolean>(); // true = available
@@ -65,7 +68,7 @@ class MillionaireApp {
   private keywordHighlight = false;
   private doubleDipActive = false;
   private doubleDipAttemptsLeft = 0;
-  private switchRevealNotice = '';
+  private skippedQuestion: QuestionItem | null = null;
 
   private newsEventActive = false;
   private newsBlurActive = false;
@@ -79,9 +82,15 @@ class MillionaireApp {
 
   private badges = new Set<string>();
   private complianceFlags: { text: string; tone: 'warn' | 'red' | 'green' }[] = [];
-  private hostBanner: { speaker: string; text: string; alert?: boolean; visible: boolean } = {
-    speaker: '',
-    text: '',
+  private hostBanner: {
+    lineId: string;
+    speakerType: 'host' | 'risk';
+    customText?: string;
+    alert?: boolean;
+    visible: boolean;
+  } = {
+    lineId: '',
+    speakerType: 'host',
     visible: false,
   };
   private bannerTimer: number | null = null;
@@ -91,17 +100,29 @@ class MillionaireApp {
   private lastPickedForDisplay: ChoiceKey | null = null;
   private finalPrizeUsd = 0;
   private tiersCleared = 0;
-  private missedReason = '';
+  private missedIsTimeout = false;
   private missedId = '';
   private mobileLadderOpen = false;
 
   constructor() {
-    // URL query ?lang=en / zh-CN / zh-HK support for propfirmsdrama.com deep links!
+    // URL query ?lang=en / zh-CN / zh-HK & ?script=hant / hans support for propfirmsdrama.com deep links!
     const params = new URLSearchParams(window.location.search);
     const qLang = params.get('lang');
     if (qLang === 'en' || qLang === 'zh-CN' || qLang === 'zh-HK') {
       this.lang = qLang;
     }
+    const qScript = params.get('script');
+    if (qScript === 'hant' || qScript === 'hans') {
+      this.script = qScript;
+    } else {
+      try {
+        const saved = window.localStorage.getItem('pfd_millionaire_script');
+        if (saved === 'hant' || saved === 'hans') this.script = saved;
+      } catch {
+        // ignore storage restrictions
+      }
+    }
+    this.syncHtmlLang();
 
     const canvasRoot = document.getElementById('canvas-root')!;
     this.studio = new StudioScene(canvasRoot);
@@ -133,15 +154,48 @@ class MillionaireApp {
     }
   }
 
+  private tc(text: string): string {
+    return formatChinese(text, this.lang, this.script);
+  }
+
+  private syncHtmlLang(): void {
+    if (this.lang === 'en') {
+      document.documentElement.lang = 'en';
+    } else if (this.script === 'hans') {
+      document.documentElement.lang = 'zh-Hans';
+    } else {
+      document.documentElement.lang = this.lang === 'zh-HK' ? 'zh-Hant-HK' : 'zh-Hant';
+    }
+  }
+
+  private getBannerDisplay(): { speaker: string; text: string } {
+    const ui = UI_STRINGS[this.lang];
+    const speaker = this.tc(this.hostBanner.speakerType === 'host' ? ui.hostSpeaker : ui.riskSpeaker);
+    const rawText =
+      this.hostBanner.customText ||
+      (this.hostBanner.lineId ? this.audio.getLineText(this.hostBanner.lineId, this.lang) : '');
+    return { speaker, text: this.tc(rawText) };
+  }
+
+  private getMissedReasonText(): string {
+    if (this.missedIsTimeout) {
+      if (this.lang === 'en') return 'Failed to execute before clock expiry — Auto Margin Call Liquidation.';
+      if (this.lang === 'zh-CN') return this.tc('超时未下单，触发系统自动 Margin Call 强制平仓。');
+      return this.tc('逾時未落單，觸發系統自動 Margin Call 強制平倉。');
+    }
+    return this.tc(this.currentQ?.i18n[this.lang].breachReason || '');
+  }
+
   private patchHostBanner(): void {
     const el = this.hudRoot.querySelector<HTMLElement>('.host-banner');
     if (!el) return;
     el.classList.toggle('visible', this.hostBanner.visible);
     el.classList.toggle('alert', Boolean(this.hostBanner.alert));
+    const { speaker, text } = this.getBannerDisplay();
     const k = el.querySelector<HTMLElement>('.host-banner-kicker');
     const t = el.querySelector<HTMLElement>('.host-banner-text');
-    if (k) k.textContent = this.hostBanner.speaker;
-    if (t) t.textContent = this.hostBanner.text;
+    if (k) k.textContent = speaker;
+    if (t) t.textContent = text;
   }
 
   private patchTimerPill(): void {
@@ -158,15 +212,21 @@ class MillionaireApp {
     el.textContent =
       this.lang === 'en'
         ? `🔒 Auto-locking in ${this.confirmCountdown}s...`
-        : `🔒 ${this.confirmCountdown} 秒後自動鎖單成交...`;
+        : this.tc(
+            this.lang === 'zh-CN'
+              ? `🔒 ${this.confirmCountdown} 秒后自动锁单成交...`
+              : `🔒 ${this.confirmCountdown} 秒後自動鎖單成交...`
+          );
   }
 
   private showBanner(lineId: string, speakerType: 'host' | 'risk' = 'host', alert = false, customText?: string): void {
-    const ui = UI_STRINGS[this.lang];
-    const spoken = customText ? customText : this.audio.playVoiceLine(lineId, this.lang);
+    if (!customText) {
+      this.audio.playVoiceLine(lineId, this.lang);
+    }
     this.hostBanner = {
-      speaker: speakerType === 'host' ? ui.hostSpeaker : ui.riskSpeaker,
-      text: spoken || this.audio.getLineText(lineId, this.lang),
+      lineId,
+      speakerType,
+      customText,
       alert,
       visible: true,
     };
@@ -236,7 +296,7 @@ class MillionaireApp {
     this.keywordHighlight = false;
     this.doubleDipActive = false;
     this.doubleDipAttemptsLeft = 0;
-    this.switchRevealNotice = '';
+    this.skippedQuestion = null;
     this.pendingChoice = null;
     this.firstPickedChoice = null;
     this.lastPickedForDisplay = null;
@@ -537,11 +597,7 @@ class MillionaireApp {
     }
 
     this.missedId = this.currentQ?.id || 'RISK';
-    this.missedReason = isTimeout
-      ? this.lang === 'en'
-        ? 'Failed to execute before clock expiry — Auto Margin Call Liquidation.'
-        : '逾時未落單，觸發系統自動 Margin Call 強制平倉。'
-      : this.currentQ?.i18n[this.lang].breachReason || '';
+    this.missedIsTimeout = isTimeout;
 
     this.showBanner(isTimeout ? 'wrong_timeout' : Math.random() < 0.5 ? 'wrong_1' : 'wrong_2', 'host', true);
     this.lastOutcome = 'breach';
@@ -639,7 +695,7 @@ class MillionaireApp {
         break;
       }
       case 'switch_q': {
-        const skippedAns = `${q.correct}: ${q.i18n[this.lang].options[q.correct]}`;
+        this.skippedQuestion = q;
         this.audio.playSfx('fifty_fifty', 0.75);
         const nextQ = this.deck.drawForTier(this.currentTier);
         this.currentQ = nextQ;
@@ -650,7 +706,6 @@ class MillionaireApp {
         this.xrayVisible = false;
         this.keywordHighlight = false;
         this.timeLeft = LADDER[this.currentTier - 1].timeLimitSec;
-        this.switchRevealNotice = UI_STRINGS[this.lang].switchedReveal(skippedAns);
         this.showBanner('life_switch', 'host');
         this.audio.speakQuestion(nextQ.i18n[this.lang].question, this.lang, nextQ.i18n['zh-CN'].question);
         break;
@@ -679,21 +734,29 @@ class MillionaireApp {
   }
 
   private highlightKeywords(text: string, keywords?: string[]): string {
-    let html = this.escapeHtml(text);
+    const converted = this.tc(text);
+    let html = this.escapeHtml(converted);
     if (!this.keywordHighlight || !keywords || keywords.length === 0) return html;
     for (const kw of keywords) {
       if (!kw || kw.length < 2) continue;
-      const safe = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      html = html.replace(new RegExp(safe, 'gi'), (m) => `<span class="kw-hl">${m}</span>`);
+      const convertedKw = this.tc(kw);
+      const variants = convertedKw === kw ? [kw] : [convertedKw, kw];
+      for (const v of variants) {
+        const safe = v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        html = html.replace(new RegExp(safe, 'gi'), (m) => `<span class="kw-hl">${m}</span>`);
+      }
     }
     return html;
   }
 
   private render(): void {
     const ui = UI_STRINGS[this.lang];
+    const tc = (s: string) => this.tc(s);
     const currentStep = LADDER[this.currentTier - 1];
     const qLoc = this.currentQ ? this.currentQ.i18n[this.lang] : null;
     const displayLabels: ChoiceKey[] = ['A', 'B', 'C', 'D'];
+    const cantoneseLabel = this.script === 'hans' ? '广东话' : '廣東話';
+    const mandarinLabel = this.script === 'hans' ? '普通话' : '普通話';
 
     const topBar = `
       <header class="top-bar">
@@ -703,7 +766,7 @@ class MillionaireApp {
             <span class="brand-title brand-title-full">PROPFIRMS <span>DRAMA</span> · MILLIONAIRE 3D</span>
             <span class="brand-title brand-title-short">PFD <span>$1M</span> 3D</span>
           </a>
-          <span class="bank-badge">${ui.bankCounter(this.deck.getTotalCount(), this.deck.getUnseenCount())}</span>
+          <span class="bank-badge">${tc(ui.bankCounter(this.deck.getTotalCount(), this.deck.getUnseenCount()))}</span>
           ${
             this.phase !== 'title'
               ? `<button class="icon-btn mobile-only-btn ${this.mobileLadderOpen ? 'active' : ''}" data-action="toggle-ladder">🪜 Q${this.currentTier} · $${(currentStep.prizeUsd / 1000).toFixed(0)}K</button>`
@@ -713,7 +776,7 @@ class MillionaireApp {
         </div>
 
         <div class="cam-bar">
-          <button class="cam-btn ${this.studio.director.autoMode ? 'active' : ''}" data-action="cam-auto">${ui.autoCam}</button>
+          <button class="cam-btn ${this.studio.director.autoMode ? 'active' : ''}" data-action="cam-auto">${tc(ui.autoCam)}</button>
           ${CAM_BUTTONS.map(
             (c) => `<button class="cam-btn ${!this.studio.director.autoMode && this.studio.director.currentPreset === c.id ? 'active' : ''}" data-cam="${c.id}">${c.label}</button>`
           ).join('')}
@@ -721,16 +784,24 @@ class MillionaireApp {
 
         <div class="top-controls">
           <div class="seg-group">
-            <button class="seg-btn ${this.lang === 'zh-HK' ? 'active' : ''}" data-lang="zh-HK">廣東話</button>
-            <button class="seg-btn ${this.lang === 'zh-CN' ? 'active' : ''}" data-lang="zh-CN">普通话</button>
+            <button class="seg-btn ${this.lang === 'zh-HK' ? 'active' : ''}" data-lang="zh-HK">${cantoneseLabel}</button>
+            <button class="seg-btn ${this.lang === 'zh-CN' ? 'active' : ''}" data-lang="zh-CN">${mandarinLabel}</button>
             <button class="seg-btn ${this.lang === 'en' ? 'active' : ''}" data-lang="en">EN</button>
           </div>
-          <div style="display:flex;gap:5px">
+          ${
+            this.lang !== 'en'
+              ? `<div class="seg-group script-group" title="繁體中文 / 简体中文">
+                  <button class="seg-btn ${this.script === 'hant' ? 'active' : ''}" data-script="hant">繁</button>
+                  <button class="seg-btn ${this.script === 'hans' ? 'active' : ''}" data-script="hans">简</button>
+                </div>`
+              : ''
+          }
+          <div style="display:flex;gap:4px">
             <button class="icon-btn ${this.audio.readQuestionAloud ? 'active' : ''}" data-action="toggle-tts">
-              ${this.audio.readQuestionAloud ? ui.readQOn : ui.readQOff}
+              ${tc(this.audio.readQuestionAloud ? ui.readQOn : ui.readQOff)}
             </button>
             <button class="icon-btn ${!this.audio.muted ? 'active' : ''}" data-action="toggle-mute">
-              ${this.audio.muted ? ui.soundOff : ui.soundOn}
+              ${tc(this.audio.muted ? ui.soundOff : ui.soundOn)}
             </button>
           </div>
         </div>
@@ -742,7 +813,7 @@ class MillionaireApp {
         ? `
       <aside class="ladder-panel ${this.mobileLadderOpen ? 'mobile-open' : ''}">
         <div class="ladder-head">
-          <span>${ui.ladderTitle}</span>
+          <span>${tc(ui.ladderTitle)}</span>
           <span>${this.riskMode === 'intraday_gambler' ? 'GAMBLER' : 'EOD'}</span>
         </div>
         <div class="ladder-list">
@@ -763,42 +834,45 @@ class MillionaireApp {
     `
         : '';
 
+    const bannerDisp = this.getBannerDisplay();
     const bannerHtml = `
       <div class="host-banner ${this.hostBanner.visible ? 'visible' : ''} ${this.hostBanner.alert ? 'alert' : ''}">
-        <div class="host-banner-kicker">${this.escapeHtml(this.hostBanner.speaker)}</div>
-        <div class="host-banner-text">${this.escapeHtml(this.hostBanner.text)}</div>
+        <div class="host-banner-kicker">${this.escapeHtml(bannerDisp.speaker)}</div>
+        <div class="host-banner-text">${this.escapeHtml(bannerDisp.text)}</div>
       </div>
     `;
 
     const flagsHtml = `
       <div class="flag-stack">
-        ${this.complianceFlags.map((f) => `<div class="flag-chip ${f.tone}">${this.escapeHtml(f.text)}</div>`).join('')}
+        ${this.complianceFlags.map((f) => `<div class="flag-chip ${f.tone}">${this.escapeHtml(tc(f.text))}</div>`).join('')}
       </div>
     `;
 
     let bottomDeck = '';
     if (this.currentQ && qLoc && (this.phase === 'playing' || this.phase === 'confirm_window' || this.phase === 'resolving' || this.phase === 'explained')) {
       const timerClass = this.timeLeft <= 6 ? 'danger' : this.timeLeft <= 12 ? 'warn' : '';
-      const catLabel = ui.categories[this.currentQ.category] || this.currentQ.category;
+      const catLabel = tc(ui.categories[this.currentQ.category] || this.currentQ.category);
       const lockedPrize = this.tiersCleared > 0 ? '$' + LADDER[this.tiersCleared - 1].prizeUsd.toLocaleString('en-US') : '$0';
 
       const drawers: string[] = [];
       if (this.doubleDipActive) {
-        drawers.push(`<div><strong>${ui.doubleDipActive}</strong></div>`);
+        drawers.push(`<div><strong>${tc(ui.doubleDipActive)}</strong></div>`);
       }
-      if (this.switchRevealNotice) {
-        drawers.push(`<div style="color:var(--warn)">${this.escapeHtml(this.switchRevealNotice)}</div>`);
+      if (this.skippedQuestion) {
+        const sq = this.skippedQuestion;
+        const skippedAns = `${sq.correct}: ${sq.i18n[this.lang].options[sq.correct]}`;
+        drawers.push(`<div style="color:var(--warn)">${this.escapeHtml(tc(ui.switchedReveal(skippedAns)))}</div>`);
       }
       if (this.riskHintVisible) {
-        drawers.push(`<div><strong>${ui.riskSpeaker}:</strong> ${this.escapeHtml(qLoc.riskManagerHint)}</div>`);
+        drawers.push(`<div><strong>${tc(ui.riskSpeaker)}:</strong> ${this.escapeHtml(tc(qLoc.riskManagerHint))}</div>`);
       }
       if (this.xrayVisible) {
-        drawers.push(`<div><strong>🔬 X-Ray:</strong> ${this.escapeHtml(qLoc.xrayTip)}</div>`);
+        drawers.push(`<div><strong>🔬 X-Ray:</strong> ${this.escapeHtml(tc(qLoc.xrayTip))}</div>`);
       }
       if (this.pollVisible) {
         drawers.push(`
           <div>
-            <div style="font-size:11.5px;color:var(--warn);margin-bottom:4px">${ui.pollDisclaimer}</div>
+            <div style="font-size:11.5px;color:var(--warn);margin-bottom:4px">${tc(ui.pollDisclaimer)}</div>
             <div class="poll-grid">
               ${this.displayOrder
                 .map((origKey, idx) => {
@@ -821,11 +895,19 @@ class MillionaireApp {
           ? `
         <div class="confirm-bar">
           <div style="font-size:13px;font-weight:700" data-confirm-clock>
-            🔒 ${this.lang === 'en' ? `Auto-locking in ${this.confirmCountdown}s...` : `${this.confirmCountdown} 秒後自動鎖單成交...`}
+            ${
+              this.lang === 'en'
+                ? `🔒 Auto-locking in ${this.confirmCountdown}s...`
+                : tc(
+                    this.lang === 'zh-CN'
+                      ? `🔒 ${this.confirmCountdown} 秒后自动锁单成交...`
+                      : `🔒 ${this.confirmCountdown} 秒後自動鎖單成交...`
+                  )
+            }
           </div>
           <div style="display:flex;gap:8px">
-            <button class="ghost-btn" data-action="cancel-confirm">${ui.changeOrder}</button>
-            <button class="primary-btn" data-action="lock-now">${ui.lockOrder}</button>
+            <button class="ghost-btn" data-action="cancel-confirm">${tc(ui.changeOrder)}</button>
+            <button class="primary-btn" data-action="lock-now">${tc(ui.lockOrder)}</button>
           </div>
         </div>
       `
@@ -836,10 +918,10 @@ class MillionaireApp {
           ? `
         <div class="q-card" style="border-color:var(--ok)">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-            <span class="stamp-badge pass" style="margin:0">${ui.correctStamp}</span>
-            <button class="primary-btn" data-action="next-tier">${ui.nextQuestion}</button>
+            <span class="stamp-badge pass" style="margin:0">${tc(ui.correctStamp)}</span>
+            <button class="primary-btn" data-action="next-tier">${tc(ui.nextQuestion)}</button>
           </div>
-          <div class="expl-box" style="margin-bottom:0">${this.escapeHtml(qLoc.explanation)}</div>
+          <div class="expl-box" style="margin-bottom:0">${this.escapeHtml(tc(qLoc.explanation))}</div>
         </div>
       `
           : '';
@@ -852,21 +934,21 @@ class MillionaireApp {
               ${Array.from(this.activeLifelines.entries())
                 .map(([id, avail]) => {
                   const disabled = !avail || this.phase !== 'playing' || this.doubleDipActive || this.newsBlurActive;
-                  return `<button class="life-btn" data-lifeline="${id}" ${disabled ? 'disabled' : ''}>${ui.lifelines[id].short}</button>`;
+                  return `<button class="life-btn" data-lifeline="${id}" ${disabled ? 'disabled' : ''}>${tc(ui.lifelines[id].short)}</button>`;
                 })
                 .join('')}
             </div>
             <div class="timer-cluster">
               <div class="timer-pill ${timerClass}">⏱ ${String(this.timeLeft).padStart(2, '0')}s</div>
               <button class="walk-btn" data-action="walk-away" ${this.phase !== 'playing' || this.doubleDipActive || this.tiersCleared === 0 ? 'disabled' : ''}>
-                ${ui.walkAway} (${lockedPrize})
+                ${tc(ui.walkAway)} (${lockedPrize})
               </button>
             </div>
           </div>
 
           <div class="q-card">
             <div class="q-meta">
-              <span class="q-tag">${ui.questionProgress(this.currentTier, '$' + currentStep.prizeUsd.toLocaleString('en-US'))} · ${catLabel}</span>
+              <span class="q-tag">${tc(ui.questionProgress(this.currentTier, '$' + currentStep.prizeUsd.toLocaleString('en-US')))} · ${catLabel}</span>
               <span>${this.currentQ.id}${this.newsEventActive ? ' · 🔴 NEWS' : ''}</span>
             </div>
             <div class="q-text">${this.highlightKeywords(qLoc.question, this.currentQ.keywords)}</div>
@@ -894,7 +976,7 @@ class MillionaireApp {
                 return `
                   <button class="${cls}" data-choice="${origKey}" ${dis ? 'disabled' : ''}>
                     <span class="opt-key">${visLabel}</span>
-                    <span class="opt-txt">${this.escapeHtml(qLoc.options[origKey])}</span>
+                    <span class="opt-txt">${this.escapeHtml(tc(qLoc.options[origKey]))}</span>
                   </button>
                 `;
               })
@@ -911,25 +993,25 @@ class MillionaireApp {
         <div class="modal-backdrop">
           <div class="modal-card">
             <div class="modal-kicker">PROPFIRMS DRAMA · 3D BROADCAST EDITION</div>
-            <h1 class="modal-title">${ui.showTitle}</h1>
-            <p class="modal-sub">${ui.subtitle}</p>
+            <h1 class="modal-title">${tc(ui.showTitle)}</h1>
+            <p class="modal-sub">${tc(ui.subtitle)}</p>
             <div style="font-size:12px;font-weight:700;color:var(--acc);margin-bottom:8px;font-family:var(--f-mono)">
-              ${ui.pickLoadout} (${this.selectedLoadout.size}/4)
+              ${tc(ui.pickLoadout)} (${this.selectedLoadout.size}/4)
             </div>
             <div class="loadout-grid">
               ${ALL_LIFELINES.map((id) => {
                 const picked = this.selectedLoadout.has(id);
                 return `
                   <button class="loadout-item ${picked ? 'picked' : ''}" data-loadout="${id}">
-                    <span class="loadout-name">${picked ? '✓ ' : ''}${ui.lifelines[id].name}</span>
-                    <span class="loadout-desc">${ui.lifelines[id].desc}</span>
+                    <span class="loadout-name">${picked ? '✓ ' : ''}${tc(ui.lifelines[id].name)}</span>
+                    <span class="loadout-desc">${tc(ui.lifelines[id].desc)}</span>
                   </button>
                 `;
               }).join('')}
             </div>
-            <div style="font-size:12px;color:var(--tx-3);margin-bottom:16px">${ui.loadoutHint}</div>
+            <div style="font-size:12px;color:var(--tx-3);margin-bottom:16px">${tc(ui.loadoutHint)}</div>
             <div class="actions-row" style="margin-top:0">
-              <button class="primary-btn" data-action="start-game" style="padding:12px 24px;font-size:15px">${ui.startBtn}</button>
+              <button class="primary-btn" data-action="start-game" style="padding:12px 24px;font-size:15px">${tc(ui.startBtn)}</button>
             </div>
           </div>
         </div>
@@ -939,16 +1021,16 @@ class MillionaireApp {
         <div class="modal-backdrop">
           <div class="modal-card">
             <div class="modal-kicker">MILESTONE 1 CLEARED · $50,000 LOCKED</div>
-            <h2 class="modal-title">${ui.riskModeTitle}</h2>
-            <p class="modal-sub">${ui.riskModeDesc}</p>
+            <h2 class="modal-title">${tc(ui.riskModeTitle)}</h2>
+            <p class="modal-sub">${tc(ui.riskModeDesc)}</p>
             <div class="risk-choice-grid">
               <button class="risk-card" data-risk="eod_safe">
-                <div style="font-weight:700;font-size:15px;color:var(--ok);margin-bottom:6px">${ui.eodTitle}</div>
-                <div style="font-size:13px;color:var(--tx-2);line-height:1.45">${ui.eodDesc}</div>
+                <div style="font-weight:700;font-size:15px;color:var(--ok);margin-bottom:6px">${tc(ui.eodTitle)}</div>
+                <div style="font-size:13px;color:var(--tx-2);line-height:1.45">${tc(ui.eodDesc)}</div>
               </button>
               <button class="risk-card danger" data-risk="intraday_gambler">
-                <div style="font-weight:700;font-size:15px;color:var(--warn);margin-bottom:6px">${ui.gamblerTitle}</div>
-                <div style="font-size:13px;color:var(--tx-2);line-height:1.45">${ui.gamblerDesc}</div>
+                <div style="font-weight:700;font-size:15px;color:var(--warn);margin-bottom:6px">${tc(ui.gamblerTitle)}</div>
+                <div style="font-size:13px;color:var(--tx-2);line-height:1.45">${tc(ui.gamblerDesc)}</div>
               </button>
             </div>
           </div>
@@ -958,14 +1040,16 @@ class MillionaireApp {
       const rankObj = ui.ranks.find((r) => this.tiersCleared >= r.minTier) || ui.ranks[ui.ranks.length - 1];
       const isBreach = this.lastOutcome === 'breach';
       const stampCls = isBreach ? 'breach' : 'pass';
-      const stampTxt =
-        this.lastOutcome === 'legend' ? ui.legendStamp : this.lastOutcome === 'walkaway' ? ui.payoutStamp : ui.breachStamp;
+      const stampTxt = tc(
+        this.lastOutcome === 'legend' ? ui.legendStamp : this.lastOutcome === 'walkaway' ? ui.payoutStamp : ui.breachStamp
+      );
+      const missedReasonText = this.getMissedReasonText();
       const correctReveal =
         isBreach && this.currentQ && qLoc
           ? `<div class="expl-box">
-               <div style="color:var(--neg);font-weight:700;margin-bottom:6px">${ui.breachClauseLabel}: ${this.escapeHtml(this.missedReason)}</div>
-               <div style="color:var(--ok);font-weight:700;margin-bottom:6px">✓ ${this.currentQ.correct}. ${this.escapeHtml(qLoc.options[this.currentQ.correct])}</div>
-               <div>${this.escapeHtml(qLoc.explanation)}</div>
+               <div style="color:var(--neg);font-weight:700;margin-bottom:6px">${tc(ui.breachClauseLabel)}: ${this.escapeHtml(missedReasonText)}</div>
+               <div style="color:var(--ok);font-weight:700;margin-bottom:6px">✓ ${this.currentQ.correct}. ${this.escapeHtml(tc(qLoc.options[this.currentQ.correct]))}</div>
+               <div>${this.escapeHtml(tc(qLoc.explanation))}</div>
              </div>`
           : '';
 
@@ -973,30 +1057,30 @@ class MillionaireApp {
         <div class="modal-backdrop">
           <div class="modal-card">
             <span class="stamp-badge ${stampCls}">${stampTxt}</span>
-            <h2 class="modal-title">${rankObj.title}</h2>
+            <h2 class="modal-title">${tc(rankObj.title)}</h2>
             <div class="stats-row">
               <div class="stat-box">
-                <div class="stat-lbl">${ui.finalAllocation}</div>
+                <div class="stat-lbl">${tc(ui.finalAllocation)}</div>
                 <div class="stat-val" style="color:${isBreach ? 'var(--neg)' : 'var(--ok)'}">$${this.finalPrizeUsd.toLocaleString('en-US')}</div>
               </div>
               <div class="stat-box">
-                <div class="stat-lbl">${ui.tierReached}</div>
+                <div class="stat-lbl">${tc(ui.tierReached)}</div>
                 <div class="stat-val">${this.tiersCleared} / 15</div>
               </div>
               <div class="stat-box">
-                <div class="stat-lbl">${ui.shakenOutCount}</div>
+                <div class="stat-lbl">${tc(ui.shakenOutCount)}</div>
                 <div class="stat-val" style="color:var(--warn)">${this.shakenOutCount}</div>
               </div>
             </div>
             ${this.badges.size > 0 ? `<div style="font-family:var(--f-mono);font-size:12px;color:var(--acc);margin-bottom:10px">${Array.from(this.badges).join('  •  ')}</div>` : ''}
             ${correctReveal}
             <div class="cta-strip">
-              <div style="font-size:13px;color:var(--tx-2);flex:1;min-width:220px">${ui.visitPfdSub}</div>
-              <a class="primary-btn" style="text-decoration:none" href="https://propfirmsdrama.com/?utm_source=millionaire3d&utm_medium=result_card" target="_blank" rel="noopener">${ui.visitPfd}</a>
+              <div style="font-size:13px;color:var(--tx-2);flex:1;min-width:220px">${tc(ui.visitPfdSub)}</div>
+              <a class="primary-btn" style="text-decoration:none" href="https://propfirmsdrama.com/?utm_source=millionaire3d&utm_medium=result_card" target="_blank" rel="noopener">${tc(ui.visitPfd)}</a>
             </div>
             <div class="actions-row">
-              <button class="primary-btn" data-action="restart">${ui.playAgain}</button>
-              <button class="ghost-btn" data-action="download-card">${ui.downloadCard}</button>
+              <button class="primary-btn" data-action="restart">${tc(ui.playAgain)}</button>
+              <button class="ghost-btn" data-action="download-card">${tc(ui.downloadCard)}</button>
             </div>
           </div>
         </div>
@@ -1013,8 +1097,8 @@ class MillionaireApp {
         const nextLang = btn.dataset.lang as LangCode;
         if (nextLang === this.lang) return;
         this.lang = nextLang;
-        document.documentElement.lang = this.lang;
-        // Stop old-language voice immediately & re-read active question in matching script + voice!
+        this.syncHtmlLang();
+        // Stop old-language voice immediately & re-read active question in matching voice!
         this.audio.stopVoice();
         if (this.phase === 'playing' && this.currentQ && !this.newsBlurActive && this.audio.readQuestionAloud) {
           this.audio.speakQuestion(
@@ -1023,6 +1107,21 @@ class MillionaireApp {
             this.currentQ.i18n['zh-CN'].question
           );
         }
+        this.render();
+      };
+    });
+
+    this.hudRoot.querySelectorAll<HTMLElement>('[data-script]').forEach((btn) => {
+      btn.onclick = () => {
+        const nextScript = btn.dataset.script as ChineseScript;
+        if (nextScript === this.script) return;
+        this.script = nextScript;
+        try {
+          window.localStorage.setItem('pfd_millionaire_script', nextScript);
+        } catch {
+          // ignore storage restrictions
+        }
+        this.syncHtmlLang();
         this.render();
       };
     });
@@ -1151,9 +1250,10 @@ class MillionaireApp {
           tiersCleared: this.tiersCleared,
           shakenOutCount: this.shakenOutCount,
           badges: Array.from(this.badges),
-          breachReason: this.missedReason,
+          breachReason: this.getMissedReasonText(),
           missedQuestionId: this.missedId,
           lang: this.lang,
+          script: this.script,
         });
     }
   }

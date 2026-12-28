@@ -1,4 +1,5 @@
 export type LangCode = 'zh-HK' | 'zh-CN' | 'en';
+export type ChineseScript = 'hant' | 'hans';
 export type ChoiceKey = 'A' | 'B' | 'C' | 'D';
 
 export type CategoryCode =
