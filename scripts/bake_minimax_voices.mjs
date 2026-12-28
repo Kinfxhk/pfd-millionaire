@@ -12,9 +12,11 @@ import { execFileSync } from 'node:child_process';
 const args = process.argv.slice(2);
 let keyFile = '';
 let model = 'speech-2.8-hd';
+let force = false;
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--key-file' && args[i + 1]) keyFile = args[++i];
   if (args[i] === '--model' && args[i + 1]) model = args[++i];
+  if (args[i] === '--force') force = true;
 }
 
 const apiKey = (keyFile ? fs.readFileSync(keyFile, 'utf8') : process.env.MINIMAX_API_KEY || '').trim();
@@ -99,7 +101,7 @@ for (const lang of langs) {
 
   for (const line of manifest.lines) {
     const outFile = path.join(outDir, `${line.id}.mp3`);
-    if (fs.existsSync(outFile) && fs.statSync(outFile).size > 2000) {
+    if (!force && fs.existsSync(outFile) && fs.statSync(outFile).size > 2000) {
       skipped++;
       continue;
     }
