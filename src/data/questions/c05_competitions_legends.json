@@ -1,0 +1,3503 @@
+[
+  {
+    "id": "C05-001",
+    "tier": 1,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "C"],
+    "retailPoll": { "A": 74, "B": 8, "C": 12, "D": 6 },
+    "keywords": ["Soros", "Black Wednesday", "GBP", "Bank of England"],
+    "i18n": {
+      "zh-HK": {
+        "question": "1992年9月16日「黑色星期三」，索羅斯同朱肯米勒掌舵嘅量子基金靠狙擊邊隻貨幣，一役勁賺約10億美元並被稱為「擊垮英倫銀行」？",
+        "options": {
+          "A": "英鎊（GBP）",
+          "B": "日圓（JPY）",
+          "C": "德國馬克（DEM）",
+          "D": "瑞士法郎（CHF）"
+        },
+        "riskManagerHint": "英倫銀行當日連環加息都守唔住匯率底線，主角就係英國本土法幣。",
+        "xrayTip": "量子基金嗰陣係大舉借入目標貨幣並換成德國馬克，迫使英國退出歐洲匯率機制。",
+        "breachReason": "外匯歷史常識缺失：未識別宏觀狙擊主角貨幣",
+        "explanation": "1992年9月16日「黑色星期三」，索羅斯與朱肯米勒透過量子基金大舉沽空約100億美元英鎊（GBP），迫使英國政府宣布英鎊退出歐洲匯率機制（ERM），單日獲利約10億美元。"
+      },
+      "zh-CN": {
+        "question": "1992年9月16日“黑色星期三”，索罗斯与德鲁肯米勒掌管的量子基金通过做空哪种货币，一战狂赚约10亿美元并被称为“击垮英格兰银行”？",
+        "options": {
+          "A": "英镑（GBP）",
+          "B": "日元（JPY）",
+          "C": "德国马克（DEM）",
+          "D": "瑞士法郎（CHF）"
+        },
+        "riskManagerHint": "英格兰银行当日连续大幅加息仍无法守住汇率下限，主角正是英国本币。",
+        "xrayTip": "量子基金当时大举借入该货币并换成德国马克，最终迫使英国退出欧洲汇率机制。",
+        "breachReason": "宏观外汇史基础缺失：错判经典货币狙击标的",
+        "explanation": "1992年9月16日“黑色星期三”，量子基金重仓做空约100亿美元英镑（GBP），迫使英国放弃死守汇率并退出欧洲汇率机制（ERM），索罗斯团队借此净赚约10亿美元。"
+      },
+      "en": {
+        "question": "On 'Black Wednesday' (September 16, 1992), which currency did George Soros and Stanley Druckenmiller's Quantum Fund famously short to 'break the Bank of England' for roughly $1 billion?",
+        "options": {
+          "A": "British Pound (GBP)",
+          "B": "Japanese Yen (JPY)",
+          "C": "Deutsche Mark (DEM)",
+          "D": "Swiss Franc (CHF)"
+        },
+        "riskManagerHint": "The Bank of England hiked interest rates twice in one day trying to defend its own domestic currency.",
+        "xrayTip": "Quantum Fund borrowed the British currency to buy Deutsche Marks until the UK exited the ERM.",
+        "breachReason": "Macro History Breach: Misidentified Black Wednesday target currency",
+        "explanation": "On September 16, 1992, the Quantum Fund shorted roughly $10 billion worth of British Pounds (GBP), forcing the UK out of the European Exchange Rate Mechanism (ERM) and generating about $1 billion in profit."
+      }
+    }
+  },
+  {
+    "id": "C05-002",
+    "tier": 1,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "A"],
+    "retailPoll": { "A": 13, "B": 9, "C": 71, "D": 7 },
+    "keywords": ["Barings Bank", "Nick Leeson", "Nikkei 225", "Rogue Trader"],
+    "i18n": {
+      "zh-HK": {
+        "question": "1995年，邊位「魔鬼交易員」喺新加坡違規炒作日經225期貨勁蝕8.27億英鎊，直接令擁有233年歷史嘅英國霸菱銀行（Barings Bank）爆倉倒閉？",
+        "options": {
+          "A": "謝洛姆・凱維埃爾（Jérôme Kerviel）",
+          "B": "布魯諾・伊克西爾（Bruno Iksil）",
+          "C": "尼克・李森（Nick Leeson）",
+          "D": "奎庫・阿多博利（Kweku Adoboli）"
+        },
+        "riskManagerHint": "佢嘅故事仲拍成同名電影《魔鬼交易員》（Rogue Trader），主角長期駐守新加坡SIMEX交易大堂。",
+        "xrayTip": "喺霸菱銀行新加坡分部，呢位交易員用「88888」錯誤帳戶隱藏巨額期貨虧損。",
+        "breachReason": "合規風控史盲點：未辨識霸菱銀行倒閉元兇",
+        "explanation": "尼克・李森（Nick Leeson）於霸菱銀行新加坡分部違規重倉做多日經225期貨及沽出跨式期權，最終造成8.27億英鎊巨虧，導致創立於1762年的霸菱銀行於1995年破產。"
+      },
+      "zh-CN": {
+        "question": "1995年，哪位“魔鬼交易员”在新加坡违规交易日经225期货巨亏8.27亿英镑，直接导致拥有233年历史的英国巴林银行（Barings Bank）破产倒闭？",
+        "options": {
+          "A": "杰罗姆·凯维埃尔（Jérôme Kerviel）",
+          "B": "布鲁诺·伊克西尔（Bruno Iksil）",
+          "C": "尼克·李森（Nick Leeson）",
+          "D": "奎库·阿多博利（Kweku Adoboli）"
+        },
+        "riskManagerHint": "他的经历被改编成经典电影《魔鬼交易员》（Rogue Trader），事发地为新加坡期货交易所。",
+        "xrayTip": "在巴林银行新加坡分部，此人通过“88888”错误账户掩盖了长达数年的未授权亏损。",
+        "breachReason": "风控历史盲区：未能识别巴林银行崩盘责任人",
+        "explanation": "尼克·李森（Nick Leeson）在巴林银行新加坡分部隐瞒日经225期货与期权巨额亏损，累计亏掉8.27亿英镑，导致成立于1762年的老牌英资投行巴林银行于1995年破产。"
+      },
+      "en": {
+        "question": "In 1995, which rogue trader's unauthorized Nikkei 225 futures bets racked up £827 million in losses, bankrupting the 233-year-old British institution Barings Bank?",
+        "options": {
+          "A": "Jérôme Kerviel",
+          "B": "Bruno Iksil",
+          "C": "Nick Leeson",
+          "D": "Kweku Adoboli"
+        },
+        "riskManagerHint": "His Singapore derivatives collapse inspired the 1999 biographical film 'Rogue Trader'.",
+        "xrayTip": "Operating on the SIMEX floor in Singapore, he hid losses inside Barings' infamous error account '88888'.",
+        "breachReason": "Operational Risk Breach: Failed to identify Barings rogue trader",
+        "explanation": "Nick Leeson accumulated £827 million in unauthorized Nikkei 225 futures and options losses in Singapore, wiping out Barings Bank's capital and collapsing the 233-year-old bank in February 1995."
+      }
+    }
+  },
+  {
+    "id": "C05-003",
+    "tier": 1,
+    "category": "C05",
+    "correct": "B",
+    "fiftyFiftyKeep": ["B", "A"],
+    "retailPoll": { "A": 14, "B": 72, "C": 8, "D": 6 },
+    "keywords": ["Jesse Livermore", "Edwin Lefèvre", "Larry Livingston"],
+    "i18n": {
+      "zh-HK": {
+        "question": "由愛德溫・勒菲弗（Edwin Lefèvre）喺1923年執筆、以化名「拉里・利文斯頓」記敘傳奇炒家傑西・利佛摩（Jesse Livermore）生平嘅經典名著係邊本？",
+        "options": {
+          "A": "《金融怪傑》",
+          "B": "《股票作手回憶錄》",
+          "C": "《笑傲股市》",
+          "D": "《金融煉金術》"
+        },
+        "riskManagerHint": "呢本書用第一人稱口吻寫對賭行、坐盤同人性弱點，幾乎係所有操盤手必讀聖經。",
+        "xrayTip": "書名直譯就係「股票作手嘅回憶錄」，主角Larry Livingston正係利佛摩化身。",
+        "breachReason": "交易經典認知不足：混淆華爾街名著作者",
+        "explanation": "《股票作手回憶錄》（Reminiscences of a Stock Operator）由愛德溫・勒菲弗於1923年出版，以化名拉里・利文斯頓完整刻畫了「大空頭小子」傑西・利佛摩的投機生涯與交易紀律教訓。"
+      },
+      "zh-CN": {
+        "question": "由埃德温·勒菲弗（Edwin Lefèvre）于1923年撰写、以化名“拉里·利文斯顿”讲述传奇交易员杰西·利弗莫尔（Jesse Livermore）生涯的经典著作是哪一部？",
+        "options": {
+          "A": "《金融怪杰》",
+          "B": "《股票大作手回忆录》",
+          "C": "《笑傲股市》",
+          "D": "《金融炼金术》"
+        },
+        "riskManagerHint": "该书以第一人称记录了早年对赌行经历与投机心理，被公认为华尔街百年交易圣经。",
+        "xrayTip": "书中主角Larry Livingston正是杰西·利弗莫尔的艺术化原型，成书于1929年大崩盘之前。",
+        "breachReason": "经典交易文献混淆：错配利弗莫尔传记书名",
+        "explanation": "1923年出版的《股票大作手回忆录》（Reminiscences of a Stock Operator）由埃德温·勒菲弗撰写，以拉里·利文斯顿为化名讲述了杰西·利弗莫尔的传奇投机史。"
+      },
+      "en": {
+        "question": "Which 1923 trading classic by Edwin Lefèvre chronicles the life and trading lessons of Jesse Livermore under the thinly veiled pseudonym 'Larry Livingston'?",
+        "options": {
+          "A": "The New Market Wizards",
+          "B": "Reminiscences of a Stock Operator",
+          "C": "How to Make Money in Stocks",
+          "D": "The Alchemy of Finance"
+        },
+        "riskManagerHint": "Written in the first person, it recounts bucket-shop tape reading and market psychology from the early 1900s.",
+        "xrayTip": "The other titles were authored decades later by Jack Schwager, William O'Neil, and George Soros.",
+        "breachReason": "Market Lore Deficit: Confused seminal Livermore biography",
+        "explanation": "Published in 1923 by Edwin Lefèvre, 'Reminiscences of a Stock Operator' is a roman à clef based on Jesse Livermore's career from teenage bucket-shop trader to Wall Street legend."
+      }
+    }
+  },
+  {
+    "id": "C05-004",
+    "tier": 1,
+    "category": "C05",
+    "correct": "D",
+    "fiftyFiftyKeep": ["D", "A"],
+    "retailPoll": { "A": 12, "B": 11, "C": 9, "D": 68 },
+    "keywords": ["Jim Simons", "Renaissance Technologies", "Medallion Fund"],
+    "i18n": {
+      "zh-HK": {
+        "question": "數學家吉姆・西蒙斯（Jim Simons）創立嘅文藝復興科技（Renaissance Technologies）旗下，自1993年起謝絕外部投資者、長期年化回報稱霸華爾街嘅王牌量化基金叫乜名？",
+        "options": {
+          "A": "量子基金（Quantum Fund）",
+          "B": "麥哲倫基金（Magellan Fund）",
+          "C": "純阿爾法基金（Pure Alpha）",
+          "D": "大獎章基金（Medallion Fund）"
+        },
+        "riskManagerHint": "基金名稱原意係致敬西蒙斯同創始團隊攞過嘅頂尖數學榮譽獎章。",
+        "xrayTip": "呢隻基金喺1988至2018年間稅費前年化回報高達約66%，淨回報約39%。",
+        "breachReason": "量化機構認知錯誤：未辨識文藝復興旗艦基金",
+        "explanation": "文藝復興科技旗下最著名的是大獎章基金（Medallion Fund），於1988年成立、1993年起停止接受外部資金，僅供內部員工投資，1988至2018年間年化毛回報約66%、淨回報約39%。"
+      },
+      "zh-CN": {
+        "question": "数学家詹姆斯·西蒙斯（Jim Simons）创办的文艺复兴科技（Renaissance Technologies）旗下，自1993年起对外部投资者关闭、长期年化收益冠绝华尔街的旗舰量化基金叫什么？",
+        "options": {
+          "A": "量子基金（Quantum Fund）",
+          "B": "麦哲伦基金（Magellan Fund）",
+          "C": "纯阿尔法基金（Pure Alpha）",
+          "D": "大奖章基金（Medallion Fund）"
+        },
+        "riskManagerHint": "该基金的名字源于西蒙斯与核心数学家们所获得的学术荣誉奖章。",
+        "xrayTip": "这只传奇基金在1988至2018年间创下约66%的年化费前收益与约39%的费后净收益。",
+        "breachReason": "量化对冲基金史混淆：错认文艺复兴王牌基金",
+        "explanation": "大奖章基金（Medallion Fund）是文艺复兴科技的王牌内部基金，1993年起不对外部资金开放，1988至2018年平均年化费前收益约66%、费后净收益约39%。"
+      },
+      "en": {
+        "question": "What is the name of Renaissance Technologies' legendary flagship quant fund founded by Jim Simons, closed to outside investors since 1993 with an unrivaled multi-decade return record?",
+        "options": {
+          "A": "Quantum Fund",
+          "B": "Magellan Fund",
+          "C": "Pure Alpha Fund",
+          "D": "Medallion Fund"
+        },
+        "riskManagerHint": "Its name honors the prestigious mathematical awards won by Jim Simons and his founding colleagues.",
+        "xrayTip": "Between 1988 and 2018, this employee-only fund averaged roughly 66% gross and 39% net annual returns.",
+        "breachReason": "Quant Industry Error: Misidentified Renaissance flagship fund",
+        "explanation": "The Medallion Fund is Renaissance Technologies' famed internal quant fund. Closed to outside capital in 1993, it averaged roughly 66% gross (39% net) annual returns from 1988 through 2018."
+      }
+    }
+  },
+  {
+    "id": "C05-005",
+    "tier": 1,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "B"],
+    "retailPoll": { "A": 76, "B": 11, "C": 7, "D": 6 },
+    "keywords": ["FTX", "Alameda Research", "FTT", "Bank Run"],
+    "i18n": {
+      "zh-HK": {
+        "question": "2022年11月，媒體踢爆Alameda Research資產負債表過度依賴FTX自家發行嘅邊隻平台代幣做抵押，隨即引爆擠提令FTX閃電破產？",
+        "options": {
+          "A": "FTT",
+          "B": "LUNA",
+          "C": "CRO",
+          "D": "BNB"
+        },
+        "riskManagerHint": "呢隻代幣正係以FTX交易所簡稱開頭，並由FTX生態自己發行。",
+        "xrayTip": "2022年11月2日CoinDesk披露Alameda持有數十億美元該代幣後，幣安宣布清倉引發連環擠提。",
+        "breachReason": "加密風險案例混淆：未能識別FTX核心抵押代幣",
+        "explanation": "2022年11月，CoinDesk披露Alameda Research資產負債表高度依賴流動性薄弱的FTX平台幣FTT作抵押，引發市場恐慌與大規模擠提，最終揭發FTX挪用客戶資金並迅速破產。"
+      },
+      "zh-CN": {
+        "question": "2022年11月，媒体曝光Alameda Research的资产负债表高度依赖FTX自行发行的哪种平台代币作为抵押，随即引发挤兑并导致FTX迅速破产？",
+        "options": {
+          "A": "FTT",
+          "B": "LUNA",
+          "C": "CRO",
+          "D": "BNB"
+        },
+        "riskManagerHint": "该代币名称直接对应FTX交易所的字母缩写，属于其原生平台币。",
+        "xrayTip": "2022年11月2日CoinDesk曝光该代币占Alameda巨额资产后，竞争对手宣布抛售引爆危机。",
+        "breachReason": "加密金融史错误：混淆2022年FTX崩盘导火索代币",
+        "explanation": "2022年11月，Alameda Research被曝光将大量流动性不足的FTX原生代币FTT作为抵押品，触发市场挤兑并最终暴露出FTX与Alameda挪用客户资金的巨大黑洞。"
+      },
+      "en": {
+        "question": "In November 2022, which native FTX exchange token made up a huge illiquid share of Alameda Research's leaked balance sheet, sparking the bank run that collapsed FTX?",
+        "options": {
+          "A": "FTT",
+          "B": "LUNA",
+          "C": "CRO",
+          "D": "BNB"
+        },
+        "riskManagerHint": "The three-letter ticker stands directly for FTX Token.",
+        "xrayTip": "After CoinDesk leaked Alameda's balance sheet on November 2, 2022, Binance moved to liquidate its holdings of this token.",
+        "breachReason": "Crypto Risk Oversight: Confused FTX collapse collateral token",
+        "explanation": "Alameda Research's balance sheet relied heavily on illiquid FTT (FTX's native token) as loan collateral. Once leaked in November 2022, the ensuing run exposed massive customer fund commingling and bankrupted FTX."
+      }
+    }
+  },
+  {
+    "id": "C05-006",
+    "tier": 2,
+    "category": "C05",
+    "correct": "B",
+    "fiftyFiftyKeep": ["B", "A"],
+    "retailPoll": { "A": 15, "B": 67, "C": 10, "D": 8 },
+    "keywords": ["Robbins World Cup", "Larry Williams", "11376%"],
+    "i18n": {
+      "zh-HK": {
+        "question": "喺1987年羅賓斯世界盃期貨交易大賽（Robbins World Cup）入面，邊位傳奇交易員喺12個月內將1萬美元實盤炒到超過110萬美元（回報率11,376%），創下至今無人打破嘅紀錄？",
+        "options": {
+          "A": "理查德・丹尼斯（Richard Dennis）",
+          "B": "拉里・威廉姆斯（Larry Williams）",
+          "C": "馬克・米勒維尼（Mark Minervini）",
+          "D": "保羅・都鐸・瓊斯（Paul Tudor Jones）"
+        },
+        "riskManagerHint": "佢亦係經典技術指標「威廉指標（Williams %R）」嘅發明人。",
+        "xrayTip": "佢個女Michelle Williams十年後喺同一項實盤大賽同樣奪冠，父女同登榜首。",
+        "breachReason": "交易大賽歷史錯誤：錯配羅賓斯最高紀錄保持者",
+        "explanation": "拉里・威廉姆斯（Larry Williams）於1987年羅賓斯世界盃期貨交易大賽中，以1萬美元實盤起步，12個月內翻至超過113萬美元，創下11,376%的歷史最高實盤年度紀錄。"
+      },
+      "zh-CN": {
+        "question": "在1987年罗宾斯世界杯期货交易大赛（Robbins World Cup）中，哪位传奇交易员在12个月内将1万美元实盘做到超过110万美元（收益率11,376%），创下至今无人打破的纪录？",
+        "options": {
+          "A": "理查德·丹尼斯（Richard Dennis）",
+          "B": "拉里·威廉姆斯（Larry Williams）",
+          "C": "马克·米勒维尼（Mark Minervini）",
+          "D": "保罗·都铎·琼斯（Paul Tudor Jones）"
+        },
+        "riskManagerHint": "他同时也是著名摆动技术指标“威廉指标（Williams %R）”的创始人。",
+        "xrayTip": "十年后的1997年，他的女儿米歇尔·威廉姆斯也在同一赛事中以超1,000%收益率夺冠。",
+        "breachReason": "实盘大赛史误判：未识别11,376%纪录创造者",
+        "explanation": "拉里·威廉姆斯（Larry Williams）在1987年罗宾斯世界杯期货大赛中将1万美元真实资金增值至逾113万美元，创下11,376%的最高年度实盘纪录。"
+      },
+      "en": {
+        "question": "In the 1987 Robbins World Cup Championship of Futures Trading, who turned a real-money $10,000 account into over $1.1 million (+11,376%) in 12 months, setting an unbroken all-time record?",
+        "options": {
+          "A": "Richard Dennis",
+          "B": "Larry Williams",
+          "C": "Mark Minervini",
+          "D": "Paul Tudor Jones"
+        },
+        "riskManagerHint": "He is also the creator of the widely used Williams %R momentum oscillator.",
+        "xrayTip": "Ten years later in 1997, his teenage daughter Michelle won the exact same futures championship.",
+        "breachReason": "Competition Record Error: Misidentified 1987 World Cup champion",
+        "explanation": "Larry Williams set the unbroken Robbins World Cup futures record in 1987, turning $10,000 into over $1.13 million (+11,376%) in audited real-money futures trading over 12 months."
+      }
+    }
+  },
+  {
+    "id": "C05-007",
+    "tier": 2,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "D"],
+    "retailPoll": { "A": 10, "B": 9, "C": 69, "D": 12 },
+    "keywords": ["Turtle Traders", "Richard Dennis", "William Eckhardt", "1983"],
+    "i18n": {
+      "zh-HK": {
+        "question": "1983年轟動華爾街嘅「海龜交易員實驗」（Turtle Traders），起因係理查德・丹尼斯同威廉・艾克哈特就邊個核心問題打賭而展開？",
+        "options": {
+          "A": "基本面分析定技術面圖表喺期貨市場更加準確",
+          "B": "股票長線持有定外匯短線剝頭皮較易長期獲利",
+          "C": "頂尖交易員係靠後天規則培訓出嚟定天生奇才",
+          "D": "順勢突破系統定均值回歸策略喺熊市回撤更細"
+        },
+        "riskManagerHint": "丹尼斯參觀完新加坡養龜場後話「我哋都可以好似養海龜咁培育交易員」。",
+        "xrayTip": "呢場「先天定後天（Nature vs Nurture）」嘅打賭，最後證明普通人嚴守機械規則都可以賺大錢。",
+        "breachReason": "交易實驗史錯誤：誤解海龜實驗最初賭約核心",
+        "explanation": "1983年，理查德・丹尼斯認為頂尖交易員可透過明確規則後天培訓，而拍檔威廉・艾克哈特認為需靠天賦，兩人因此登報招募新手並提供百萬美元帳戶驗證，孕育出柯蒂斯・費思、傑瑞・帕克等名將。"
+      },
+      "zh-CN": {
+        "question": "1983年轰动华尔街的“海龟交易员实验”（Turtle Traders），源于理查德·丹尼斯与威廉·艾克哈特围绕哪一核心命题打的赌？",
+        "options": {
+          "A": "基本面研究还是技术图表在期货市场更加准确",
+          "B": "股票长线持有还是外汇短线剥头皮更容易盈利",
+          "C": "伟大交易员可通过后天规则培养还是源于天赋",
+          "D": "趋势突破系统还是均值回归策略在熊市回撤更小"
+        },
+        "riskManagerHint": "丹尼斯在新加坡参观养龟场时提出“我们要像养海龟一样培养交易员”。",
+        "xrayTip": "这是一场经典的“先天与后天（Nature vs Nurture）”之争，最终以公开登报招人实盘验证收场。",
+        "breachReason": "交易史认知偏差：未掌握海龟实验原始赌约",
+        "explanation": "1983年，理查德·丹尼斯主张交易能力可通过系统规则传授，威廉·艾克哈特则认为取决于天赋，两人就此打赌并出资培训普通学员，造就了柯蒂斯·费思、杰瑞·帕克等传奇趋势交易员。"
+      },
+      "en": {
+        "question": "What fundamental debate sparked the 1983 bet between Richard Dennis and William Eckhardt that launched the legendary 'Turtle Traders' experiment?",
+        "options": {
+          "A": "Whether fundamental research outperforms chart analysis in futures",
+          "B": "Whether equity buy-and-hold beats short-term currency scalping",
+          "C": "Whether great traders are made through rules or born with talent",
+          "D": "Whether breakout trend models beat mean reversion in bear markets"
+        },
+        "riskManagerHint": "Dennis famously declared after visiting Singapore turtle farms that they could 'grow traders like turtles.'",
+        "xrayTip": "It was a classic nature-versus-nurture wager settled by recruiting novices via newspaper ads and funding them with real capital.",
+        "breachReason": "Systematic History Error: Misstated Turtle experiment premise",
+        "explanation": "Richard Dennis bet William Eckhardt that elite trading could be taught through strict mechanical rules (nurture), while Eckhardt argued it required innate talent (nature). The Turtles—including Curtis Faith and Jerry Parker—proved rules-based trading could be taught."
+      }
+    }
+  },
+  {
+    "id": "C05-008",
+    "tier": 2,
+    "category": "C05",
+    "correct": "D",
+    "fiftyFiftyKeep": ["D", "A"],
+    "retailPoll": { "A": 14, "B": 11, "C": 9, "D": 66 },
+    "keywords": ["Paul Tudor Jones", "Black Monday", "1987", "Dow Jones"],
+    "i18n": {
+      "zh-HK": {
+        "question": "對沖基金傳奇保羅・都鐸・瓊斯（Paul Tudor Jones）因為精準預警並提前部署沽空邊次單日暴瀉22.6%嘅股災而一戰封神？",
+        "options": {
+          "A": "1929年10月24日「黑色星期四」華爾街股災",
+          "B": "2010年5月6日美股「閃電崩盤」事件",
+          "C": "2000年3月納斯達克科網泡沫爆破見頂",
+          "D": "1987年10月19日「黑色星期一」股災"
+        },
+        "riskManagerHint": "嗰日道瓊斯工業平均指數單日狂瀉508點，創下史上最大單日百分比跌幅。",
+        "xrayTip": "PBS紀錄片《Trader》完整拍低咗佢同團隊喺1987年秋季提前預判大崩盤嘅過程。",
+        "breachReason": "股災編年史錯誤：混淆保羅・都鐸・瓊斯成名戰",
+        "explanation": "1987年10月19日「黑色星期一」，道指單日暴跌22.6%。保羅・都鐸・瓊斯提前重倉沽空股指並做多國債，該月基金大賺超過60%，一舉奠定華爾街宏觀交易大師地位。"
+      },
+      "zh-CN": {
+        "question": "对冲基金传奇保罗·都铎·琼斯（Paul Tudor Jones）因精准预判并提前重仓做空哪次道指单日暴跌22.6%的股灾而一战成名？",
+        "options": {
+          "A": "1929年10月24日“黑色星期四”华尔街股灾",
+          "B": "2010年5月6日美股“闪电崩盘”事件",
+          "C": "2000年3月纳斯达克互联网泡沫见顶",
+          "D": "1987年10月19日“黑色星期一”股灾"
+        },
+        "riskManagerHint": "当天道琼斯工业平均指数暴跌508点，创下历史最大单日百分比跌幅。",
+        "xrayTip": "1987年PBS纪录片《Trader》真实记录了他与研究团队提前看空这场大崩盘的全过程。",
+        "breachReason": "市场崩盘史错配：未识别都铎·琼斯代表战役",
+        "explanation": "保罗·都铎·琼斯成功预判了1987年10月19日道指单日重挫22.6%的“黑色星期一”股灾，凭精准做空大获全胜，成为全球最著名的宏观对冲基金经理之一。"
+      },
+      "en": {
+        "question": "Which historic market crash—featuring a single-day 22.6% plunge in the Dow Jones Industrial Average—did Paul Tudor Jones famously predict and profit massively from?",
+        "options": {
+          "A": "Black Thursday (October 24, 1929)",
+          "B": "The Flash Crash (May 6, 2010)",
+          "C": "The Dot-Com Peak (March 2000)",
+          "D": "Black Monday (October 19, 1987)"
+        },
+        "riskManagerHint": "The Dow fell 508 points in one session, still its largest single-day percentage drop ever.",
+        "xrayTip": "His advance warning and positioning were captured on camera in the rare 1987 PBS documentary 'Trader'.",
+        "breachReason": "Crash Timeline Error: Misidentified Tudor Jones's defining trade",
+        "explanation": "Paul Tudor Jones famously anticipated the October 19, 1987 'Black Monday' crash, when the Dow plunged 22.6% in a single day, delivering massive gains for Tudor Investment Corp."
+      }
+    }
+  },
+  {
+    "id": "C05-009",
+    "tier": 2,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "B"],
+    "retailPoll": { "A": 64, "B": 17, "C": 10, "D": 9 },
+    "keywords": ["William O'Neil", "CAN SLIM", "IBD"],
+    "i18n": {
+      "zh-HK": {
+        "question": "《投資者商業日報》（IBD）創辦人威廉・歐奈爾（William O'Neil）喺名著《笑傲股市》提出嘅經典成長股選股法則縮寫係乜嘢？",
+        "options": {
+          "A": "CAN SLIM 選股法則",
+          "B": "SEPA 與 VCP 交易模型",
+          "C": "威科夫供求累積週期",
+          "D": "達瓦斯箱體突破理論"
+        },
+        "riskManagerHint": "呢七個英文字母分別對應當季盈利、年度增長、新產品、供求、龍頭股、機構持倉同大市方向。",
+        "xrayTip": "佢同時發明咗著名嘅「杯柄形態（Cup and Handle）」，門徒大衛・瑞安正係靠呢套體系橫掃大賽。",
+        "breachReason": "流派歸屬混淆：錯認威廉・歐奈爾核心體系",
+        "explanation": "威廉・歐奈爾創立的 CAN SLIM 體系結合基本面爆發力與技術面突破（如杯柄形態），是美股動量成長派最重要的基石之一。"
+      },
+      "zh-CN": {
+        "question": "《投资者商业日报》（IBD）创始人威廉·欧奈尔（William O'Neil）在名著《笑傲股市》中创立的经典成长股选股法则缩写是什么？",
+        "options": {
+          "A": "CAN SLIM 选股法则",
+          "B": "SEPA 与 VCP 交易模型",
+          "C": "威科夫供求吸筹周期",
+          "D": "达瓦斯箱体突破理论"
+        },
+        "riskManagerHint": "七个字母依次代表当季盈利、年度业绩、新催化剂、供需、领涨股、机构认同与大盘趋势。",
+        "xrayTip": "他也是“杯柄形态（Cup and Handle）”的命名者，弟子大卫·瑞安借此称雄投资锦标赛。",
+        "breachReason": "交易派别混淆：错配威廉·欧奈尔核心方法论",
+        "explanation": "威廉·欧奈尔创立的 CAN SLIM 法则融合了高增长基本面筛选与强势形态突破，成为现代美股成长股交易的核心框架。"
+      },
+      "en": {
+        "question": "Which famous seven-letter growth-stock investing acronym and methodology did Investor's Business Daily founder William O'Neil create in 'How to Make Money in Stocks'?",
+        "options": {
+          "A": "CAN SLIM methodology",
+          "B": "SEPA & VCP framework",
+          "C": "Wyckoff Market Cycle",
+          "D": "Darvas Box Theory"
+        },
+        "riskManagerHint": "Each letter stands for a core driver: Current earnings, Annual growth, New catalysts, Supply, Leader, Institutional sponsorship, and Market direction.",
+        "xrayTip": "O'Neil also coined the 'Cup and Handle' chart base, while SEPA/VCP belongs to later champion Mark Minervini.",
+        "breachReason": "Methodology Mismatch: Misattributed O'Neil's signature system",
+        "explanation": "William O'Neil created CAN SLIM (Current earnings, Annual earnings, New products/highs, Supply/demand, Leader/laggard, Institutional sponsorship, Market direction) after studying decades of big winning stocks."
+      }
+    }
+  },
+  {
+    "id": "C05-010",
+    "tier": 2,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "A"],
+    "retailPoll": { "A": 15, "B": 9, "C": 65, "D": 11 },
+    "keywords": ["Topstep", "Michael Patak", "CBOT", "2012"],
+    "i18n": {
+      "zh-HK": {
+        "question": "開創期貨PropFirm「Trading Combine」考核模式嘅Topstep創辦人Michael Patak，2012年創業前係喺邊間交易所嘅場內叫價池（Trading Pit）做交易員出身？",
+        "options": {
+          "A": "紐約證券交易所（NYSE）",
+          "B": "倫敦金屬交易所（LME）",
+          "C": "芝加哥期貨交易所（CBOT）",
+          "D": "東京證券交易所（TSE）"
+        },
+        "riskManagerHint": "Topstep個名嘅靈感正係嚟自芝加哥期貨場內叫價池「最高一級台階（Top Step）」，以前只留俾最頂尖炒手站位。",
+        "xrayTip": "Michael Patak早年喺芝加哥道指期貨池打拼，2012年正式創立TopstepTrader。",
+        "breachReason": "自營交易史盲點：未掌握Topstep創始起源",
+        "explanation": "Michael Patak原為芝加哥期貨交易所（CBOT）道指期貨場內交易員，於2012年創立TopstepTrader（後改名Topstep）；品牌名稱取自場內叫價池最頂層的「Top Step」。"
+      },
+      "zh-CN": {
+        "question": "开创期货自营考核模式“Trading Combine”的Topstep创始人Michael Patak，2012年创业前出身于哪家交易所的场内公开喊价交易池（Trading Pit）？",
+        "options": {
+          "A": "纽约证券交易所（NYSE）",
+          "B": "伦敦金属交易所（LME）",
+          "C": "芝加哥期货交易所（CBOT）",
+          "D": "东京证券交易所（TSE）"
+        },
+        "riskManagerHint": "Topstep品牌名正是致敬芝加哥场内交易池中专供最顶尖交易员站立的“最高台阶（Top Step）”。",
+        "xrayTip": "Michael Patak早年在芝加哥道指期货交易池历练，于2012年正式创办TopstepTrader。",
+        "breachReason": "PropFirm起源认知偏差：错认Topstep创始背景",
+        "explanation": "Topstep创始人Michael Patak曾是芝加哥期货交易所（CBOT）场内交易员，于2012年创立TopstepTrader（现称Topstep），将期货实盘筛选机制普及给零售交易员。"
+      },
+      "en": {
+        "question": "Before launching Topstep (originally TopstepTrader) and its Trading Combine in 2012, which exchange's open-outcry trading pit did founder Michael Patak trade in?",
+        "options": {
+          "A": "New York Stock Exchange (NYSE)",
+          "B": "London Metal Exchange (LME)",
+          "C": "Chicago Board of Trade (CBOT)",
+          "D": "Tokyo Stock Exchange (TSE)"
+        },
+        "riskManagerHint": "The firm's name pays homage to the coveted 'top step' of a Chicago futures pit reserved for elite floor traders.",
+        "xrayTip": "Patak traded Dow futures on the Chicago floor before pioneering funded futures evaluations in 2012.",
+        "breachReason": "Prop Industry Lore Error: Misidentified Topstep's floor origins",
+        "explanation": "Michael Patak was a Chicago Board of Trade (CBOT) pit trader who founded TopstepTrader (rebranded to Topstep in 2020) in 2012, naming it after the top step of the trading pit."
+      }
+    }
+  },
+  {
+    "id": "C05-011",
+    "tier": 3,
+    "category": "C05",
+    "correct": "B",
+    "fiftyFiftyKeep": ["B", "A"],
+    "retailPoll": { "A": 14, "B": 68, "C": 10, "D": 8 },
+    "keywords": ["Barings Bank", "Nick Leeson", "88888", "Error Account"],
+    "i18n": {
+      "zh-HK": {
+        "question": "尼克・李森喺霸菱銀行新加坡分部違規炒作期間，用邊個帶有華人吉祥數字色彩嘅隱藏「錯誤帳戶」（Error Account）號碼，收埋高達8.27億英鎊嘅巨額虧損？",
+        "options": {
+          "A": "99999 號帳戶",
+          "B": "88888 號帳戶",
+          "C": "66666 號帳戶",
+          "D": "77777 號帳戶"
+        },
+        "riskManagerHint": "喺粵語同華人圈入面，呢個重複五次嘅數字象徵「發達」。",
+        "xrayTip": "帳戶名正係五個8，原本係用嚟暫記落單出錯嘅後台掛帳，後來卻變成虧損黑洞。",
+        "breachReason": "審計追蹤疏忽：遺漏霸菱案最著名錯誤帳戶編號",
+        "explanation": "尼克・李森利用編號「88888」（Five Eights）的隱藏錯誤帳戶承接所有虧損交易與保證金缺口，長期瞞過倫敦總部稽核，最終拖垮霸菱銀行。"
+      },
+      "zh-CN": {
+        "question": "尼克·李森在巴林银行新加坡分部违规交易期间，使用哪个带有吉祥数字色彩的隐藏“错误账户”（Error Account）编号，掩盖了高达8.27亿英镑的巨额亏损？",
+        "options": {
+          "A": "99999 号账户",
+          "B": "88888 号账户",
+          "C": "66666 号账户",
+          "D": "77777 号账户"
+        },
+        "riskManagerHint": "在华人文化中，这个连写五次的数字寓意“发财”，被李森用来图个吉利。",
+        "xrayTip": "该账户英文常被称为“Five Eights”，最初只是用于登记下单失误的后台错误户。",
+        "breachReason": "审计案例盲区：错记巴林银行隐藏错误账户号",
+        "explanation": "尼克·李森将巨额违规期货与期权亏损全部转入编号为“88888”的隐藏错误账户，导致巴林银行高层长达数年未能察觉真实风险敞口。"
+      },
+      "en": {
+        "question": "What infamous hidden error account number did Nick Leeson use at Barings Bank Singapore to conceal £827 million in unauthorized derivatives losses?",
+        "options": {
+          "A": "Account 99999",
+          "B": "Account 88888",
+          "C": "Account 66666",
+          "D": "Account 77777"
+        },
+        "riskManagerHint": "Leeson chose a five-digit repetition of the luckiest number in Chinese culture.",
+        "xrayTip": "Infamously dubbed 'Five Eights', this back-office error account absorbed mounting losses off London's radar.",
+        "breachReason": "Audit Trail Deficit: Misidentified Barings hidden error account",
+        "explanation": "Nick Leeson booked his unauthorized losing trades into secret error account '88888' ('Five Eights'), hiding £827 million in losses until Barings Bank collapsed in February 1995."
+      }
+    }
+  },
+  {
+    "id": "C05-012",
+    "tier": 3,
+    "category": "C05",
+    "correct": "D",
+    "fiftyFiftyKeep": ["D", "A"],
+    "retailPoll": { "A": 15, "B": 11, "C": 10, "D": 64 },
+    "keywords": ["Mark Minervini", "VCP", "SEPA", "USIC"],
+    "i18n": {
+      "zh-HK": {
+        "question": "兩屆全美投資大賽冠軍馬克・米勒維尼（Mark Minervini）喺佢嘅SEPA交易體系入面，最標誌性、專門捕捉籌碼收緊後向上爆發嘅價格形態叫乜嘢？",
+        "options": {
+          "A": "頭肩底反轉形態（IH&S）",
+          "B": "和諧加特利形態（Gartley）",
+          "C": "一目均衡雲層扭轉（Kumo）",
+          "D": "波動率收縮形態（VCP）"
+        },
+        "riskManagerHint": "形態由左至右每次回調幅度越縮越窄、成交量越縮越乾，代表市場浮籌被徹底洗走。",
+        "xrayTip": "英文全寫係 Volatility Contraction Pattern，正係米勒維尼系列暢銷書《超級績效》嘅精髓。",
+        "breachReason": "型態學歸屬錯誤：未識別米勒維尼核心突破模型",
+        "explanation": "波動率收縮形態（Volatility Contraction Pattern，簡稱VCP）是馬克・米勒維尼SEPA體系的核心，透過價格波動與成交量由左至右逐步收斂，鎖定低風險高盈虧比的突破買點。"
+      },
+      "zh-CN": {
+        "question": "两届全美投资锦标赛冠军马克·米勒维尼（Mark Minervini）在其SEPA交易体系中，最标志性、专门捕捉筹码锁定后向上爆发的价格形态叫什么？",
+        "options": {
+          "A": "头肩底反转形态（IH&S）",
+          "B": "谐波加特利形态（Gartley）",
+          "C": "一目均衡云层扭转（Kumo）",
+          "D": "波动率收缩形态（VCP）"
+        },
+        "riskManagerHint": "该形态从左到右回撤幅度递减、成交量萎缩，反映上方卖压逐步枯竭。",
+        "xrayTip": "英文全称 Volatility Contraction Pattern，是《股票魔法师》系列的核心入场结构。",
+        "breachReason": "技术流派错配：未掌握米勒维尼招牌突破形态",
+        "explanation": "马克·米勒维尼在SEPA体系中将波动率收缩形态（VCP）发扬光大，利用价格波幅与成交量的逐级收敛，寻找机构锁仓后的关键枢轴突破点。"
+      },
+      "en": {
+        "question": "What signature price structure lies at the core of two-time U.S. Investing Champion Mark Minervini's SEPA methodology for pinpointing tight breakout entries?",
+        "options": {
+          "A": "Inverse Head & Shoulders Base",
+          "B": "Harmonic Gartley Retracement",
+          "C": "Ichimoku Kumo Cloud Twist",
+          "D": "Volatility Contraction Pattern (VCP)"
+        },
+        "riskManagerHint": "From left to right, each pullback shrinks in depth and volume dries up as overhead supply gets absorbed.",
+        "xrayTip": "Popularized in Minervini's 'Trade Like a Stock Market Wizard', its three-letter acronym stands for Volatility Contraction Pattern.",
+        "breachReason": "Pattern Attribution Error: Misidentified Minervini's core setup",
+        "explanation": "Mark Minervini's Volatility Contraction Pattern (VCP) identifies progressive contractions in price volatility and volume from left to right, signaling institutional absorption before a low-risk breakout."
+      }
+    }
+  },
+  {
+    "id": "C05-013",
+    "tier": 3,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "C"],
+    "retailPoll": { "A": 63, "B": 13, "C": 14, "D": 10 },
+    "keywords": ["Nicolas Darvas", "Darvas Box", "Ballroom Dancer"],
+    "i18n": {
+      "zh-HK": {
+        "question": "創立「箱體理論」（Darvas Box）、喺1950年代靠電報遙控炒股將數萬美元炒成約200萬美元嘅尼古拉斯・達瓦斯（Nicolas Darvas），佢原本嘅本業竟然係乜嘢？",
+        "options": {
+          "A": "職業交際舞演員（全球巡演）",
+          "B": "商業民航機師（跨洋航線）",
+          "C": "古典交響樂團首席小提琴手",
+          "D": "遠洋貨輪船長（常駐海上）"
+        },
+        "riskManagerHint": "佢當年帶埋同父異母妹妹Julia周遊列國登台表演，全靠隔絕華爾街雜音先避開情緒化炒賣。",
+        "xrayTip": "佢第一隻大賺嘅股票Brilund礦業，正係因為多倫多一間夜總會唔夠現金出騷錢而送俾佢。",
+        "breachReason": "交易傳奇背景盲點：錯記達瓦斯原職身份",
+        "explanation": "尼古拉斯・達瓦斯原是享譽歐美的職業交際舞演員，全球巡演期間只能透過《巴倫周刊》報價與電報落單，反而造就他冷靜的「達瓦斯箱體突破」系統，在18個月內把約3.6萬美元滾至約200萬美元。"
+      },
+      "zh-CN": {
+        "question": "创立“箱体理论”（Darvas Box）、在20世纪50年代靠电报遥控下单将数万美元滚至约200万美元的尼古拉斯·达瓦斯（Nicolas Darvas），他的原本职业竟是什么？",
+        "options": {
+          "A": "职业交际舞演员（全球巡演）",
+          "B": "商业民航机长（跨洋航线）",
+          "C": "古典交响乐团首席小提琴手",
+          "D": "远洋货轮船长（常年出海）"
+        },
+        "riskManagerHint": "他当年携搭档在全球夜总会与剧院巡演，正是靠远离华尔街噪音才坚持了机械止损。",
+        "xrayTip": "他人生第一笔暴利交易Brilund矿业股，起因就是多伦多一家夜总会用股票抵付演出费。",
+        "breachReason": "交易人物史偏差：误记达瓦斯跨界背景",
+        "explanation": "尼古拉斯·达瓦斯原是全球巡演的职业交际舞演员，在1960年畅销书《我如何在股市赚了200万美元》中记录了他凭借电报报价与“达瓦斯箱体”将约3.6万美元滚动至约200万美元的传奇。"
+      },
+      "en": {
+        "question": "What unlikely profession did Nicolas Darvas—creator of the 'Darvas Box' who turned roughly $36,000 into $2 million via telegrams in the 1950s—hold while trading?",
+        "options": {
+          "A": "Professional ballroom dancer",
+          "B": "Commercial airline captain",
+          "C": "Classical symphony violinist",
+          "D": "Merchant marine cargo captain"
+        },
+        "riskManagerHint": "Touring international nightclubs and theaters forced him to trade via cable telegrams, insulating him from Wall Street noise.",
+        "xrayTip": "His first stock win came after a Toronto nightclub offered him shares of Brilund mining stock in lieu of performance pay.",
+        "breachReason": "Trading History Gap: Misidentified Nicolas Darvas's day job",
+        "explanation": "Nicolas Darvas was a world-touring professional ballroom dancer. Relying strictly on delayed weekly quotes and telegram stop-orders, he developed the Darvas Box breakout method and documented it in 'How I Made $2,000,000 in the Stock Market'."
+      }
+    }
+  },
+  {
+    "id": "C05-014",
+    "tier": 3,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "A"],
+    "retailPoll": { "A": 16, "B": 11, "C": 66, "D": 7 },
+    "keywords": ["Michael Burry", "Scion Capital", "CDS", "Subprime"],
+    "i18n": {
+      "zh-HK": {
+        "question": "電影《沽注一擲》原型人物、Scion Capital創辦人米高・貝瑞（Michael Burry）喺2005年主動說服高盛等大行度身訂造邊種衍生工具，嚟精準沽空美國次按樓市？",
+        "options": {
+          "A": "總回報互換合約（TRS）",
+          "B": "商品跨期價差合約（Spread）",
+          "C": "信用違約掉期合約（CDS）",
+          "D": "波動率方差互換（VarSwap）"
+        },
+        "riskManagerHint": "佢本質上等於幫次級按揭債券買「火災保險」，只要樓貸違約爆煲就獲賠巨額保費倍數。",
+        "xrayTip": "英文全寫係 Credit Default Swap，Burry當年忍受客戶反彈同持續繳交保費，最終於2008年大勝。",
+        "breachReason": "衍生品歷史混淆：錯認次按大空頭核心合約",
+        "explanation": "米高・貝瑞於2005年游說高盛、德意志銀行等投行為次級按揭證券（RMBS）創設信用違約掉期（CDS），在2007至2008年樓市崩潰時為Scion Capital斬獲約7億美元投資者回報及個人約1億美元利潤。"
+      },
+      "zh-CN": {
+        "question": "电影《大空头》原型人物、Scion Capital创始人迈克尔·伯里（Michael Burry）在2005年说服高盛等投行定制哪种衍生品合约，从而精准做空美国次贷市场？",
+        "options": {
+          "A": "总收益互换合约（TRS）",
+          "B": "商品跨期价差合约（Spread）",
+          "C": "信用违约互换合约（CDS）",
+          "D": "波动率方差互换（VarSwap）"
+        },
+        "riskManagerHint": "这种合约相当于给次级按揭债券买“违约保险”，一旦底层房贷大规模断供便产生暴利。",
+        "xrayTip": "英文缩写为 CDS（Credit Default Swap），伯里为此承受了数年的保费支出与投资人赎回压力。",
+        "breachReason": "衍生品工具错配：未识别2008年做空次贷的核心工具",
+        "explanation": "迈克尔·伯里说服华尔街投行针对次级抵押贷款债券推出信用违约互换（CDS），借此在2007至2008年次贷危机中实现近489%累计净收益，成为《大空头》的核心主角。"
+      },
+      "en": {
+        "question": "Which bespoke derivative contract did Scion Capital founder Michael Burry persuade Wall Street banks to create in 2005 so he could directly short U.S. subprime mortgages?",
+        "options": {
+          "A": "Total Return Swaps (TRS)",
+          "B": "Commodity Calendar Spreads",
+          "C": "Credit Default Swaps (CDS)",
+          "D": "Equity Variance Swaps"
+        },
+        "riskManagerHint": "It acted like an insurance policy on subprime mortgage bonds that paid out massively upon default.",
+        "xrayTip": "Burry endured steep ongoing premiums and investor revolts before these default-protection contracts soared in 2007–2008.",
+        "breachReason": "Crisis Instrument Error: Misidentified Burry's Big Short contract",
+        "explanation": "Michael Burry convinced banks including Goldman Sachs and Deutsche Bank to write Credit Default Swaps (CDS) on subprime mortgage bonds, earning ~$700M for Scion investors and ~$100M personally when housing collapsed."
+      }
+    }
+  },
+  {
+    "id": "C05-015",
+    "tier": 3,
+    "category": "C05",
+    "correct": "B",
+    "fiftyFiftyKeep": ["B", "A"],
+    "retailPoll": { "A": 17, "B": 65, "C": 10, "D": 8 },
+    "keywords": ["Hunt Brothers", "Silver Thursday", "1980", "COMEX"],
+    "i18n": {
+      "zh-HK": {
+        "question": "1979至1980年間，美國德州石油大亨亨特兄弟（Hunt Brothers）動用巨額槓桿企圖壟斷全球邊種大宗商品市場，最終喺1980年3月27日迎來崩盤？",
+        "options": {
+          "A": "黃金（Gold）",
+          "B": "白銀（Silver）",
+          "C": "精煉銅（Copper）",
+          "D": "原油（Crude Oil）"
+        },
+        "riskManagerHint": "嗰場崩盤喺金融史上直接以該金屬命名，叫做「XX星期四」。",
+        "xrayTip": "佢哋一度控制全球約三分之一可交割供應，將每盎司價格由唔夠10美元夾上近50美元。",
+        "breachReason": "大宗商品逼倉史盲點：混淆亨特兄弟壟斷標的",
+        "explanation": "亨特兄弟在1970年代末大舉囤積實物白銀與白銀期貨，將銀價推高至約每盎司50美元，但COMEX祭出「白銀規則7號」收緊槓桿後，銀價在1980年3月27日「白銀星期四」崩盤重挫。"
+      },
+      "zh-CN": {
+        "question": "1979至1980年间，美国德州石油大亨亨特兄弟（Hunt Brothers）动用巨额杠杆企图垄断全球哪种大宗商品市场，最终在1980年3月27日惨遭崩盘？",
+        "options": {
+          "A": "黄金（Gold）",
+          "B": "白银（Silver）",
+          "C": "精炼铜（Copper）",
+          "D": "原油（Crude Oil）"
+        },
+        "riskManagerHint": "那场著名的单日暴跌事件在金融史上直接以该贵金属命名，称为“XX星期四”。",
+        "xrayTip": "亨特兄弟一度控制全球约三分之一的可交割库存，将价格从不足10美元/盎司拉升至近50美元。",
+        "breachReason": "商品逼仓史错误：错认亨特兄弟逼仓品种",
+        "explanation": "亨特兄弟试图通过现货与期货杠杆垄断白银市场，一度将银价推至每盎司约50美元，但在交易所出台“白银规则7号”后触发1980年3月27日“白银星期四”大崩盘。"
+      },
+      "en": {
+        "question": "Which commodity market did Texas oil billionaires Nelson Bunker Hunt and William Herbert Hunt attempt to corner before collapsing on March 27, 1980?",
+        "options": {
+          "A": "Gold",
+          "B": "Silver",
+          "C": "Copper",
+          "D": "Crude Oil"
+        },
+        "riskManagerHint": "The ensuing March 27, 1980 crash bears this precious metal's name in financial history.",
+        "xrayTip": "They amassed roughly a third of the world's deliverable supply, driving prices near $50/oz before COMEX intervened.",
+        "breachReason": "Commodity History Error: Misidentified Hunt Brothers corner target",
+        "explanation": "The Hunt Brothers attempted to corner the global silver market using physical holdings and leveraged COMEX futures, driving silver near $50/oz before COMEX's 'Silver Rule 7' triggered the 'Silver Thursday' crash."
+      }
+    }
+  },
+  {
+    "id": "C05-016",
+    "tier": 4,
+    "category": "C05",
+    "correct": "D",
+    "fiftyFiftyKeep": ["D", "A"],
+    "retailPoll": { "A": 18, "B": 12, "C": 9, "D": 61 },
+    "keywords": ["LTCM", "Myron Scholes", "Robert Merton", "Nobel Prize"],
+    "i18n": {
+      "zh-HK": {
+        "question": "1998年爆倉並需由美聯儲牽頭華爾街注資36億美元拯救嘅長期資本管理公司（LTCM），董事局雲集邊兩位1997年諾貝爾經濟學獎得主？",
+        "options": {
+          "A": "馬科維茨（Markowitz）與夏普（Sharpe）",
+          "B": "法馬（Fama）與席勒（Shiller）",
+          "C": "卡尼曼（Kahneman）與塞勒（Thaler）",
+          "D": "斯科爾斯（Scholes）與默頓（Merton）"
+        },
+        "riskManagerHint": "佢哋兩位憑住衍生品定價核心公式（Black-Scholes-Merton期權模型）奪得1997年諾貝爾獎。",
+        "xrayTip": "LTCM由前所羅門兄弟債券之王梅里韋瑟（John Meriwether）創立，兩位期權定價泰斗正係核心合夥人。",
+        "breachReason": "金融史人物混淆：錯配LTCM諾獎得主組合",
+        "explanation": "長期資本管理公司（LTCM）由約翰・梅里韋瑟創立，並邀得憑期權定價理論榮獲1997年諾貝爾經濟學獎的邁倫・斯科爾斯（Myron Scholes）與羅伯特・默頓（Robert Merton）坐鎮，卻仍於1998年因高槓桿與俄羅斯違約而瀕臨崩盤。"
+      },
+      "zh-CN": {
+        "question": "1998年爆仓并由美联储协调华尔街注资36亿美元救助的长期资本管理公司（LTCM），其核心合伙人中包含哪两位1997年诺贝尔经济学奖得主？",
+        "options": {
+          "A": "马科维茨（Markowitz）与夏普（Sharpe）",
+          "B": "法马（Fama）与席勒（Shiller）",
+          "C": "卡尼曼（Kahneman）与塞勒（Thaler）",
+          "D": "斯科尔斯（Scholes）与默顿（Merton）"
+        },
+        "riskManagerHint": "这两位大师凭借著名的现代期权定价模型获得了1997年诺贝尔经济学奖。",
+        "xrayTip": "除了前所罗门兄弟债券交易传奇梅里韦瑟，LTCM的“梦之队”光环就来自这两位衍生品定价泰斗。",
+        "breachReason": "机构史认知错误：错配LTCM诺贝尔奖合伙人",
+        "explanation": "LTCM吸纳了因布莱克-斯科尔斯-默顿期权定价理论获得1997年诺贝尔经济学奖的迈伦·斯科尔斯与罗伯特·默顿，但超过25倍的高杠杆套利仍于1998年惨败。"
+      },
+      "en": {
+        "question": "Which two 1997 Nobel Prize laureates in Economics served as partners of Long-Term Capital Management (LTCM) before its catastrophic 1998 collapse?",
+        "options": {
+          "A": "Harry Markowitz and William Sharpe",
+          "B": "Eugene Fama and Robert Shiller",
+          "C": "Daniel Kahneman and Richard Thaler",
+          "D": "Myron Scholes and Robert Merton"
+        },
+        "riskManagerHint": "They won the 1997 Nobel Prize for developing the modern mathematical framework for pricing options.",
+        "xrayTip": "Founded by ex-Salomon bond legend John Meriwether, LTCM's 'dream team' was anchored by the two living pioneers of Black-Scholes-Merton pricing.",
+        "breachReason": "Institutional Lore Error: Confused LTCM's Nobel partners",
+        "explanation": "Myron Scholes and Robert Merton—co-recipients of the 1997 Nobel Prize in Economics for options valuation—were flagship partners at John Meriwether's LTCM, which still imploded in 1998 under 25:1+ leverage."
+      }
+    }
+  },
+  {
+    "id": "C05-017",
+    "tier": 4,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "B"],
+    "retailPoll": { "A": 59, "B": 16, "C": 14, "D": 11 },
+    "keywords": ["Michelle Williams", "Robbins World Cup", "1997", "1000%"],
+    "i18n": {
+      "zh-HK": {
+        "question": "1997年，年僅16歲嘅交易神童喺羅賓斯世界盃期貨大賽勁賺逾1,000%奪冠，長大後竟然成為多度獲提名奧斯卡嘅荷里活影星，佢係邊位？",
+        "options": {
+          "A": "米歇爾・威廉姆斯（Michelle Williams）",
+          "B": "娜塔莉・波特曼（Natalie Portman）",
+          "C": "瑪歌・羅比（Margot Robbie）",
+          "D": "施嘉莉・祖安遜（Scarlett Johansson）"
+        },
+        "riskManagerHint": "佢老豆正係1987年同場創下11,376%世界紀錄嘅期貨傳奇拉里・威廉姆斯！",
+        "xrayTip": "佢曾主演《斷背山》、《海邊的曼徹斯特》並多次入圍奧斯卡，至今仍係羅賓斯大賽最年輕冠軍之一。",
+        "breachReason": "交易奇聞失準：未認出羅賓斯1997年冠軍身份",
+        "explanation": "1997年，拉里・威廉姆斯當時年僅16歲的女兒米歇爾・威廉姆斯（Michelle Williams）運用父親傳授的系統在羅賓斯世界盃期貨大賽斬獲逾1,000%回報奪冠，後來成為享譽全球、五度獲奧斯卡提名的影星。"
+      },
+      "zh-CN": {
+        "question": "1997年，一位年仅16岁的少女在罗宾斯世界杯期货交易大赛中以超1,000%的收益率夺冠，日后竟成为多次获奥斯卡提名的好莱坞知名演员，她是谁？",
+        "options": {
+          "A": "米歇尔·威廉姆斯（Michelle Williams）",
+          "B": "娜塔莉·波特曼（Natalie Portman）",
+          "C": "玛格特·罗比（Margot Robbie）",
+          "D": "斯嘉丽·约翰逊（Scarlett Johansson）"
+        },
+        "riskManagerHint": "她的父亲正是十年前在同一赛事创下11,376%历史纪录的拉里·威廉姆斯。",
+        "xrayTip": "她因《断背山》《海边的曼彻斯特》等片多次入围奥斯卡，也是该项大赛史上最年轻的冠军之一。",
+        "breachReason": "大赛史趣闻误判：错认1997年罗宾斯少年冠军",
+        "explanation": "拉里·威廉姆斯的女儿米歇尔·威廉姆斯（Michelle Williams）于1997年16岁时以约1,001%的实盘收益赢得罗宾斯世界杯期货大赛冠军，随后走上演艺之路并五获奥斯卡提名。"
+      },
+      "en": {
+        "question": "Who won the 1997 Robbins World Cup Championship of Futures Trading at age 16 with a >1,000% return—and went on to become a five-time Oscar-nominated Hollywood actress?",
+        "options": {
+          "A": "Michelle Williams",
+          "B": "Natalie Portman",
+          "C": "Margot Robbie",
+          "D": "Scarlett Johansson"
+        },
+        "riskManagerHint": "She shares a surname with 1987 all-time Robbins World Cup record holder Larry Williams.",
+        "xrayTip": "Best known for 'Brokeback Mountain' and 'Manchester by the Sea', she turned a standard contest account into roughly $110,000.",
+        "breachReason": "Contest History Miss: Misidentified the 1997 teenage champion",
+        "explanation": "At age 16, Larry Williams's daughter Michelle Williams won the 1997 Robbins World Cup Futures Championship with a ~1,001% audited return before launching an acclaimed, five-time Oscar-nominated acting career."
+      }
+    }
+  },
+  {
+    "id": "C05-018",
+    "tier": 4,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "B"],
+    "retailPoll": { "A": 12, "B": 19, "C": 58, "D": 11 },
+    "keywords": ["Knight Capital", "2012", "440 Million", "45 Minutes"],
+    "i18n": {
+      "zh-HK": {
+        "question": "2012年8月1日，美國大型造市商騎士資本（Knight Capital Group）因新系統部署出錯激活廢棄測試代碼，短短45分鐘內就勁蝕咗大約幾多錢，幾乎即時破產？",
+        "options": {
+          "A": "約 4,400 萬美元",
+          "B": "約 14 億美元",
+          "C": "約 4.4 億美元",
+          "D": "約 23 億美元"
+        },
+        "riskManagerHint": "平均每分鐘蒸發接近1,000萬美元，45分鐘剛好就接近呢個數目。",
+        "xrayTip": "呢次「Power Peg」代碼事故橫掃154隻紐交所股票，損失相當於公司前一年淨利潤近4倍。",
+        "breachReason": "量化運維風控盲點：錯估騎士資本45分鐘虧損額",
+        "explanation": "2012年8月1日美股開盤後短短45分鐘內，騎士資本因部署疏漏觸發沉睡多年的「Power Peg」代碼，在154隻股票上瘋狂高買低賣，造成約4.4億美元稅前巨虧，被迫緊急引資收購。"
+      },
+      "zh-CN": {
+        "question": "2012年8月1日，美国大型做市商骑士资本（Knight Capital Group）因软件部署失误激活废弃代码，短短45分钟内巨亏了大约多少钱，导致公司濒临倒闭？",
+        "options": {
+          "A": "约 4,400 万美元",
+          "B": "约 14 亿美元",
+          "C": "约 4.4 亿美元",
+          "D": "约 23 亿美元"
+        },
+        "riskManagerHint": "按当时速度折算，差不多每分钟蒸发近1,000万美元，45分钟累计正好接近该数字。",
+        "xrayTip": "这起“Power Peg”代码事故波及154只纽交所股票，直接抹去了骑士资本近四年的盈利积累。",
+        "breachReason": "程序化交易事故盲区：错估骑士资本崩盘损失",
+        "explanation": "2012年8月1日开盘后45分钟内，骑士资本的故障路由算法在154只股票上疯狂错价成交，造成约4.4亿美元税前损失，最终被迫接受紧急救助与并购。"
+      },
+      "en": {
+        "question": "On August 1, 2012, roughly how much did market maker Knight Capital Group lose in just 45 minutes after a botched software rollout reactivated dead test code?",
+        "options": {
+          "A": "Roughly $44 million",
+          "B": "Roughly $1.4 billion",
+          "C": "Roughly $440 million",
+          "D": "Roughly $2.3 billion"
+        },
+        "riskManagerHint": "At nearly $10 million bleeding away per minute, 45 minutes of rogue routing adds right up to this figure.",
+        "xrayTip": "The dormant 'Power Peg' code flooded 154 NYSE stocks with erratic orders, wiping out nearly four times Knight's 2011 net income.",
+        "breachReason": "Algo Ops Risk Miss: Misstated Knight Capital's 45-minute loss",
+        "explanation": "Knight Capital lost roughly $440 million pre-tax (later finalized above $460M) in just 45 minutes on August 1, 2012, after a deployment mistake reactivated obsolete 2003 'Power Peg' code."
+      }
+    }
+  },
+  {
+    "id": "C05-019",
+    "tier": 4,
+    "category": "C05",
+    "correct": "B",
+    "fiftyFiftyKeep": ["B", "C"],
+    "retailPoll": { "A": 12, "B": 62, "C": 16, "D": 10 },
+    "keywords": ["Bruno Iksil", "London Whale", "JPMorgan", "6.2 Billion"],
+    "i18n": {
+      "zh-HK": {
+        "question": "2012年，摩根大通（JPMorgan）倫敦首席投資辦公室交易員布魯諾・伊克西爾（Bruno Iksil）因倉位龐大到扭曲整個信用衍生品市場並勁蝕約62億美元，被傳媒冠以邊個外號？",
+        "options": {
+          "A": "豪恩斯洛獵犬（The Hound of Hounslow）",
+          "B": "倫敦鯨（The London Whale）",
+          "C": "百分之五先生（Mr. Five Percent）",
+          "D": "華爾街大空頭小子（The Boy Plunger）"
+        },
+        "riskManagerHint": "佢嘅倉位大到好似一隻巨型海洋哺乳動物喺英國金融城池塘翻起巨浪。",
+        "xrayTip": "呢次「信用衍生品巨倉」令對沖基金聯手圍獵摩根大通，CEO戴蒙最終公開道歉。",
+        "breachReason": "華爾街事件綽號混淆：錯認布魯諾・伊克西爾外號",
+        "explanation": "布魯諾・伊克西爾因在摩根大通倫敦首席投資辦公室（CIO）建立異常龐大的信用違約掉期指數倉位，被市場稱為「倫敦鯨」（The London Whale），該案最終令摩根大通損失約62億美元。"
+      },
+      "zh-CN": {
+        "question": "2012年，摩根大通（JPMorgan）伦敦首席投资办公室交易员布鲁诺·伊克西尔（Bruno Iksil）因头寸大到足以扭曲信用衍生品市场并巨亏约62亿美元，被媒体称为？",
+        "options": {
+          "A": "豪恩斯洛猎犬（The Hound of Hounslow）",
+          "B": "伦敦鲸（The London Whale）",
+          "C": "百分之五先生（Mr. Five Percent）",
+          "D": "华尔街大空头小子（The Boy Plunger）"
+        },
+        "riskManagerHint": "因为仓位体量过于庞大，市场用“英国金融城+巨型海洋动物”来形容他的市场冲击力。",
+        "xrayTip": "其他三个外号分别属于纳温德·萨劳、滨中泰男与杰西·利弗莫尔。",
+        "breachReason": "机构丑闻代号错配：未识别摩根大通巨亏交易员外号",
+        "explanation": "布鲁诺·伊克西尔因在摩根大通伦敦部门囤积天量信用衍生品头寸而被冠以“伦敦鲸”（The London Whale）之名，最终导致银行蒙受约62亿美元交易亏损。"
+      },
+      "en": {
+        "question": "Under what infamous media nickname did JPMorgan Chief Investment Office trader Bruno Iksil become known in 2012 after massive credit derivatives bets cost the bank ~$6.2 billion?",
+        "options": {
+          "A": "The Hound of Hounslow",
+          "B": "The London Whale",
+          "C": "Mr. Five Percent",
+          "D": "The Boy Plunger"
+        },
+        "riskManagerHint": "His derivatives footprint was so gargantuan in the UK financial hub that rival funds compared him to a giant marine mammal.",
+        "xrayTip": "The other three monikers belong to Navinder Sarao, copper trader Yasuo Hamanaka, and Jesse Livermore.",
+        "breachReason": "Scandal Moniker Error: Confused JPMorgan CIO trader nickname",
+        "explanation": "Bruno Iksil earned the nickname 'The London Whale' because his massive positions in credit default swap indices distorted market pricing, ultimately causing ~$6.2 billion in losses at JPMorgan."
+      }
+    }
+  },
+  {
+    "id": "C05-020",
+    "tier": 4,
+    "category": "C05",
+    "correct": "D",
+    "fiftyFiftyKeep": ["D", "A"],
+    "retailPoll": { "A": 17, "B": 13, "C": 10, "D": 60 },
+    "keywords": ["Archegos", "Bill Hwang", "Total Return Swaps", "2021"],
+    "i18n": {
+      "zh-HK": {
+        "question": "2021年3月爆煲嘅Archegos家族辦公室創辦人Bill Hwang，靠邊種場外衍生工具喺多間頂級投行之間偷偷疊加超高槓桿，同時繞過SEC 13D/13F持股披露？",
+        "options": {
+          "A": "交易所上市指數認沽期權（Index Puts）",
+          "B": "芝商所微型股指期貨合約（Micro Futures）",
+          "C": "現金結算二元期權合約（Binary Options）",
+          "D": "總回報互換合約（Total Return Swaps / TRS）"
+        },
+        "riskManagerHint": "呢種合約由投行喺賬面代持正股，客戶只係互換股價升跌同股息回報，外界睇唔到真正持倉人。",
+        "xrayTip": "因為股票登記喺各間主經紀商名下，瑞信同野村根本唔知對方亦幫Bill Hwang重倉同一批股份。",
+        "breachReason": "主經紀商風控盲點：未識別Archegos隱形槓桿工具",
+        "explanation": "Bill Hwang透過總回報互換（TRS）由多間投行代持ViacomCBS、跟誰學、百度等正股，既無須向SEC公開申報大股東持股，又成功向多家主經紀商隱瞞整體重疊槓桿，最終引發逾100億美元銀行連環虧損。"
+      },
+      "zh-CN": {
+        "question": "2021年3月爆雷的Archegos家族办公室创始人Bill Hwang，利用哪种场外衍生工具在多家顶级投行间隐蔽叠加超高杠杆，并成功绕过SEC大股东持股披露？",
+        "options": {
+          "A": "场内上市股指看跌期权（Index Puts）",
+          "B": "芝商所微型股指期货合约（Micro Futures）",
+          "C": "现金结算二元期权合约（Binary Options）",
+          "D": "总收益互换合约（Total Return Swaps / TRS）"
+        },
+        "riskManagerHint": "在这种合约下，正股名义上由投行持有，客户只结算涨跌与股息差价，外界无从得知真实持仓。",
+        "xrayTip": "由于持仓登记在各自投行名下，瑞信、野村与高盛直到暴雷前都不知道彼此承接了高度重叠的仓位。",
+        "breachReason": "主经纪商风控疏漏：未识别Archegos隐形杠杆合约",
+        "explanation": "Archegos利用总收益互换（TRS）绕过了SEC的13D/13F公开持股披露义务，在多家投行同步叠加5倍以上隐蔽杠杆，最终因ViacomCBS暴跌引发世纪大爆仓。"
+      },
+      "en": {
+        "question": "Which over-the-counter derivative contract enabled Bill Hwang's Archegos Capital Management to amass massive hidden leverage across multiple prime brokers in 2021 without triggering SEC ownership disclosures?",
+        "options": {
+          "A": "Listed Equity Index Put Options",
+          "B": "Exchange-Traded Micro Futures",
+          "C": "Cash-Settled Binary Options",
+          "D": "Total Return Swaps (TRS)"
+        },
+        "riskManagerHint": "Under this swap, the prime broker holds legal title to the shares while passing price gains, losses, and dividends to the client.",
+        "xrayTip": "Because each bank appeared as the shareholder of record, Credit Suisse and Nomura couldn't see Archegos's duplicated bets elsewhere.",
+        "breachReason": "Prime Brokerage Oversight: Misidentified Archegos leverage vehicle",
+        "explanation": "Archegos used Total Return Swaps (TRS) to gain massive leveraged synthetic exposure to stocks like ViacomCBS, GSX, and Baidu without filing public 13D/13F disclosures, blinding prime brokers until the March 2021 margin-call cascade."
+      }
+    }
+  },
+  {
+    "id": "C05-021",
+    "tier": 5,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "B"],
+    "retailPoll": { "A": 57, "B": 21, "C": 13, "D": 9 },
+    "keywords": ["Barings Bank", "ING", "1 Pound", "1995"],
+    "i18n": {
+      "zh-HK": {
+        "question": "1995年英國霸菱銀行因尼克・李森爆倉而資不抵債後，荷蘭國際集團（ING）最終以邊個極具象徵意義嘅收購價接盤，並承擔其全部債務？",
+        "options": {
+          "A": "1 英鎊",
+          "B": "100 萬英鎊",
+          "C": "1 億英鎊",
+          "D": "8.27 億英鎊"
+        },
+        "riskManagerHint": "收購價幾乎等同免費送出，只係法律程序上嘅象徵性「一個硬幣」。",
+        "xrayTip": "擁有233年歷史、連英國皇室都用開嘅老牌投行，最後只值「一個大洋」就被荷蘭ING收歸旗下。",
+        "breachReason": "破產收購史記憶偏差：錯估ING收購霸菱作價",
+        "explanation": "1995年3月，荷蘭國際集團（ING）以象徵性的1英鎊收購破產的霸菱銀行，同時承擔其超過8億英鎊的債務窟窿，成為金融史上最震撼的「一鎊賣身」案例。"
+      },
+      "zh-CN": {
+        "question": "1995年英国巴林银行因尼克·李森违规交易资不抵债后，荷兰国际集团（ING）最终以哪个极具象征意义的收购价接盘并承接全部债务？",
+        "options": {
+          "A": "1 英镑",
+          "B": "100 万英镑",
+          "C": "1 亿英镑",
+          "D": "8.27 亿英镑"
+        },
+        "riskManagerHint": "这笔交易的账面收购价只是一个用于完成合同过户的最小整数单位。",
+        "xrayTip": "拥有233年历史、服务过英国王室的百年老行，最终仅以一枚硬币的象征价被ING收入囊中。",
+        "breachReason": "银行危机史误判：错记ING收购巴林银行价格",
+        "explanation": "1995年3月，荷兰ING集团以象征性的1英镑收购了濒临清算的巴林银行并全盘承接其巨额负债，结束了巴林银行233年的独立经营史。"
+      },
+      "en": {
+        "question": "After Nick Leeson's losses bankrupted the 233-year-old Barings Bank in 1995, for what symbolic purchase price did Dutch financial giant ING acquire the bank along with its liabilities?",
+        "options": {
+          "A": "£1",
+          "B": "£1 million",
+          "C": "£100 million",
+          "D": "£827 million"
+        },
+        "riskManagerHint": "Because liabilities dwarfed assets, the nominal equity price was literally a single British coin.",
+        "xrayTip": "ING assumed Barings' crushing debt load in exchange for a token single-unit payment.",
+        "breachReason": "Crisis Resolution Miss: Misstated ING's Barings buyout price",
+        "explanation": "In March 1995, Dutch banking group ING bought the insolvent Barings Bank for a symbolic £1 and assumed all of its liabilities—a stark reminder of how one rogue trader can erase centuries of equity."
+      }
+    }
+  },
+  {
+    "id": "C05-022",
+    "tier": 5,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "A"],
+    "retailPoll": { "A": 20, "B": 13, "C": 56, "D": 11 },
+    "keywords": ["Andrea Unger", "Robbins World Cup", "Four-Time", "Systematic"],
+    "i18n": {
+      "zh-HK": {
+        "question": "意大利程式交易大師安德烈・昂格爾（Andrea Unger）喺羅賓斯世界盃交易大賽（Robbins World Cup）創下邊項至今無人能及嘅歷史紀錄？",
+        "options": {
+          "A": "憑單年11,376%創下最高年度回報紀錄",
+          "B": "靠純主觀盤口直覺連奪兩屆股票組冠軍",
+          "C": "成為史上唯一四屆世界盃冠軍（含期貨三連霸）",
+          "D": "以16歲之齡成為賽事史上最年輕實盤冠軍"
+        },
+        "riskManagerHint": "佢喺2008、2009、2010年連續三年稱霸期貨組，2012年再奪第四座冠軍獎盃。",
+        "xrayTip": "佢係全機械式量化系統交易代表人物，並無靠單年神話，而係靠多次實盤奪冠稱王。",
+        "breachReason": "大賽名人堂混淆：誤將昂格爾與其他冠軍紀錄對調",
+        "explanation": "安德烈・昂格爾（Andrea Unger）是羅賓斯世界盃史上唯一的四屆總冠軍（2008、2009、2010年連續稱霸期貨組，並於2012年再添一冠），以純系統化、機械式算法交易聞名全球。"
+      },
+      "zh-CN": {
+        "question": "意大利系统化交易大师安德烈·昂格尔（Andrea Unger）在罗宾斯世界杯交易大赛（Robbins World Cup）创下了哪项至今无人打破的历史纪录？",
+        "options": {
+          "A": "以单年11,376%创下赛事最高年度收益率",
+          "B": "凭借纯主观盘感连夺两届美股组冠军",
+          "C": "成为史上唯一四届世界杯冠军（含期货三连冠）",
+          "D": "以16岁之龄成为赛事史上最年轻实盘冠军"
+        },
+        "riskManagerHint": "他在2008、2009、2010年实现期货组三连冠，并于2012年拿下个人第四座奖杯。",
+        "xrayTip": "昂格尔是纯粹的机械化量化系统交易员，其神话核心在于夺冠次数而非单年极限涨幅。",
+        "breachReason": "实盘赛事纪录混淆：未识别昂格尔四冠王成就",
+        "explanation": "安德烈·昂格尔凭借全自动量化策略，于2008、2009、2010年连续三次夺得罗宾斯世界杯期货冠军，并于2012年再夺一冠，是该赛事历史上唯一的四届冠军。"
+      },
+      "en": {
+        "question": "What unmatched milestone did Italian systematic trader Andrea Unger achieve in the Robbins World Cup Trading Championships?",
+        "options": {
+          "A": "Setting the all-time single-year record at +11,376%",
+          "B": "Winning back-to-back equity titles via tape reading",
+          "C": "Becoming the only four-time World Cup Champion",
+          "D": "Winning the futures division at age 16 with +1,001%"
+        },
+        "riskManagerHint": "He won three consecutive Futures titles in 2008, 2009, and 2010, then added a fourth title in 2012.",
+        "xrayTip": "Unlike Larry or Michelle Williams, Unger's legacy rests on systematic algo repeatability across four separate championship victories.",
+        "breachReason": "Championship Record Error: Confused Unger's four-title streak",
+        "explanation": "Andrea Unger is the only four-time Robbins World Cup Trading Champion (winning Futures three straight times in 2008, 2009, and 2010, plus a fourth title in 2012) using mechanical algorithmic systems."
+      }
+    }
+  },
+  {
+    "id": "C05-023",
+    "tier": 5,
+    "category": "C05",
+    "correct": "B",
+    "fiftyFiftyKeep": ["B", "C"],
+    "retailPoll": { "A": 12, "B": 56, "C": 22, "D": 10 },
+    "keywords": ["FTMO", "Free Trial", "14-Day", "Simulated"],
+    "firmRef": "ftmo",
+    "i18n": {
+      "zh-HK": {
+        "question": "根據FTMO官方規則，如果交易員免費開立「FTMO 14天免費試用帳戶」（Free Trial）並成功達標所有模擬盈利同風控要求，會獲得乜嘢結果？",
+        "options": {
+          "A": "自動免試升級做正式資助FTMO帳戶開始出金",
+          "B": "只作實戰演練同數據分析報告，唔會獲發資助帳戶或獎金",
+          "C": "可直接跳過第一階段考核並免費進入第二階段驗證",
+          "D": "可將免費試用帳戶內嘅模擬盈利按10%折現提款"
+        },
+        "riskManagerHint": "官方Free Trial係俾新手零成本試水溫同熟習Account MetriX，並唔係直接拎實盤資金嘅捷徑。",
+        "xrayTip": "FTMO官網明言Free Trial係縮短版模擬練習，可重複申請（每次限一個），但唔具出金或通關資格。",
+        "breachReason": "PropFirm條款誤讀：混淆免費試用與付費考核權益",
+        "explanation": "FTMO的14天Free Trial純屬零成本模擬訓練環境，讓交易員熟習規則與Account MetriX分析工具；即使達標亦不會獲得資助帳戶、免費二階資格或現金分潤。"
+      },
+      "zh-CN": {
+        "question": "根据FTMO官方规则，如果交易员免费开通“FTMO 14天免费试用账户”（Free Trial）并成功完成全部模拟盈利与风控目标，将会获得什么结果？",
+        "options": {
+          "A": "自动免考升级为正式资助FTMO账户并开始分润",
+          "B": "仅用于模拟演练与账户分析，不授予资助账户或奖金",
+          "C": "可直接跳过一阶段考核并免费进入二阶段验证",
+          "D": "可将试用账户内产生的模拟利润按10%折现提现"
+        },
+        "riskManagerHint": "官方Free Trial的定位是零成本测试策略与熟悉风控后台，而不是直接拿资金的免费通道。",
+        "xrayTip": "FTMO明确规定14天免费试用可重复开启（同时限活跃一个），但不具备晋级考核或出金资格。",
+        "breachReason": "自营条款误判：混淆FTMO免费试用与正式挑战权益",
+        "explanation": "FTMO官方14天Free Trial仅提供模拟盘体验与精简版账户数据分析，帮助交易员检验纪律与规则适应度，达标后既不晋级正式考核，也无现金或资助账户奖励。"
+      },
+      "en": {
+        "question": "Under official FTMO rules, what happens if a trader successfully meets all profit and drawdown objectives on a free 14-day FTMO Free Trial account?",
+        "options": {
+          "A": "It automatically upgrades into a funded FTMO Account with payouts",
+          "B": "It provides practice and analytics only, with no funded account or payout",
+          "C": "It waives Phase 1 and moves directly into Phase 2 Verification",
+          "D": "It credits 10% of simulated profits as a withdrawable cash bonus"
+        },
+        "riskManagerHint": "The Free Trial is designed purely as a risk-free sandbox to test Account MetriX and rule discipline.",
+        "xrayTip": "FTMO allows unlimited sequential 14-day Free Trials (one active at a time), explicitly stating they confer zero reward eligibility.",
+        "breachReason": "Prop Rule Misread: Confused Free Trial with paid Challenge rights",
+        "explanation": "FTMO's 14-day Free Trial is strictly an abridged simulated practice environment with shortened Account Analysis; passing it does not grant a funded account, Phase 2 entry, or monetary reward."
+      }
+    }
+  },
+  {
+    "id": "C05-024",
+    "tier": 5,
+    "category": "C05",
+    "correct": "D",
+    "fiftyFiftyKeep": ["D", "A"],
+    "retailPoll": { "A": 21, "B": 13, "C": 10, "D": 56 },
+    "keywords": ["Amaranth Advisors", "Brian Hunter", "Natural Gas", "2006"],
+    "i18n": {
+      "zh-HK": {
+        "question": "2006年9月，對沖基金Amaranth Advisors明星交易員布萊恩・亨特（Brian Hunter）喺短短幾個星期內輸掉約65億美元並拖垮基金，佢重倉押錯嘅係邊種能源商品？",
+        "options": {
+          "A": "WTI 西德州輕質原油",
+          "B": "倫敦金屬交易所精煉鎳",
+          "C": "芝加哥軟紅冬小麥",
+          "D": "北美天然氣期貨"
+        },
+        "riskManagerHint": "佢嗰套叫「寡婦製造者」（Widowmaker）嘅跨期價差押注，正係賭冬季取暖耗盡庫存。",
+        "xrayTip": "該商品受暖冬氣候與儲氣庫存波動影響極端劇烈，2006年9月單日虧損曾突破5億美元。",
+        "breachReason": "大宗商品風險盲區：錯認Amaranth巨虧標的",
+        "explanation": "2006年9月，Amaranth Advisors駐卡爾加里的明星交易員Brian Hunter因重倉高槓桿押注北美天然氣跨期價差，在暖冬與高庫存逆轉下短短數週慘蝕約65億美元，創下當時對沖基金史上最大單筆爆倉紀錄。"
+      },
+      "zh-CN": {
+        "question": "2006年9月，对冲基金Amaranth Advisors明星交易员布莱恩·亨特（Brian Hunter）在短短数周内巨亏约65亿美元并拖垮整家基金，他重仓押错的是哪种大宗商品？",
+        "options": {
+          "A": "WTI 西德州轻质原油",
+          "B": "伦敦金属交易所精炼镍",
+          "C": "芝加哥软红冬小麦",
+          "D": "北美天然气期货"
+        },
+        "riskManagerHint": "他押注的“寡妇制造者”（Widowmaker）跨期价差策略，核心就是赌冬季供暖导致库存紧张。",
+        "xrayTip": "该品种受天气预报与季节性库存冲击极大，2006年9月让Amaranth几周内亏掉约65%资产。",
+        "breachReason": "商品爆仓史错配：未识别Amaranth惨败能源品种",
+        "explanation": "2006年9月，Amaranth Advisors能源交易员Brian Hunter在北美天然气跨期价差上过度集中杠杆，因反常暖冬与库存高企导致价差坍塌，数周内亏损约65亿美元。"
+      },
+      "en": {
+        "question": "In September 2006, star trader Brian Hunter lost roughly $6.5 billion in a matter of weeks—destroying hedge fund Amaranth Advisors—through heavily leveraged bets on which commodity?",
+        "options": {
+          "A": "WTI Crude Oil futures",
+          "B": "LME Refined Nickel",
+          "C": "CBOT Soft Red Wheat",
+          "D": "Natural Gas futures"
+        },
+        "riskManagerHint": "His signature 'widowmaker' calendar spread bet depended heavily on winter heating demand depleting storage.",
+        "xrayTip": "When unseasonably mild weather and high storage crushed the spread in September 2006, Amaranth lost ~65% of its assets.",
+        "breachReason": "Energy Risk Oversight: Misidentified Amaranth's blowup commodity",
+        "explanation": "Brian Hunter's overleveraged natural gas calendar spreads imploded in September 2006, losing roughly $6.5 billion in weeks and forcing Amaranth Advisors to liquidate its energy book to JPMorgan and Citadel."
+      }
+    }
+  },
+  {
+    "id": "C05-025",
+    "tier": 5,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "B"],
+    "retailPoll": { "A": 55, "B": 23, "C": 12, "D": 10 },
+    "keywords": ["Jérôme Kerviel", "Société Générale", "2008", "4.9 Billion"],
+    "i18n": {
+      "zh-HK": {
+        "question": "2008年1月，初級交易員謝洛姆・凱維埃爾（Jérôme Kerviel）違規重倉歐洲股指期貨並偽造對沖紀錄，最終令邊間法國大型銀行喺強制平倉後慘蝕49億歐元？",
+        "options": {
+          "A": "法國興業銀行（Société Générale）",
+          "B": "法國巴黎銀行（BNP Paribas）",
+          "C": "法國農業信貸銀行（Crédit Agricole）",
+          "D": "法國外貿銀行（Natixis）"
+        },
+        "riskManagerHint": "呢間銀行喺香港窩輪牛熊證市場亦極具知名度，簡稱「法興」。",
+        "xrayTip": "事發於該行Delta One交易台，銀行喺2008年1月21至23日緊急斬倉近500億歐元未對沖倉位。",
+        "breachReason": "歐系投行風控史錯誤：錯配凱維埃爾所屬銀行",
+        "explanation": "2008年1月，法國興業銀行（Société Générale）發現Delta One交易員凱維埃爾暗中持有近500億歐元未對沖歐洲股指期貨多倉，被迫於市場暴跌期間連續三日平倉，錄得49億歐元巨虧。"
+      },
+      "zh-CN": {
+        "question": "2008年1月，初级交易员杰罗姆·凯维埃尔（Jérôme Kerviel）违规重仓欧洲股指期货并伪造对冲交易，最终导致哪家法国大型银行强平后巨亏49亿欧元？",
+        "options": {
+          "A": "法国兴业银行（Société Générale）",
+          "B": "法国巴黎银行（BNP Paribas）",
+          "C": "法国农业信贷银行（Crédit Agricole）",
+          "D": "法国外贸银行（Natixis）"
+        },
+        "riskManagerHint": "这家法资投行以红黑方块标识闻名全球，中文金融圈常简称其为“法兴”。",
+        "xrayTip": "凯维埃尔曾任职于该行中后台，熟悉审计盲区，在Delta One台偷偷建立近500亿欧元单边多头。",
+        "breachReason": "银行魔鬼交易案混淆：错认49亿欧元亏损归属银行",
+        "explanation": "2008年1月，法国兴业银行（Société Générale）揭发交易员凯维埃尔隐瞒近500亿欧元欧洲股指期货单边头寸，紧急平仓后录得49亿欧元惊人亏损。"
+      },
+      "en": {
+        "question": "In January 2008, which major French bank suffered a €4.9 billion loss unwinding rogue Delta One trader Jérôme Kerviel's unauthorized European equity index futures positions?",
+        "options": {
+          "A": "Société Générale",
+          "B": "BNP Paribas",
+          "C": "Crédit Agricole",
+          "D": "Natixis"
+        },
+        "riskManagerHint": "Known in trading shorthand as 'SocGen', its middle-office veteran exploited internal reconciliation blind spots.",
+        "xrayTip": "The bank had to liquidate nearly €50 billion in unhedged DAX, Euro Stoxx 50, and FTSE 100 futures over three turbulent days.",
+        "breachReason": "Rogue Desk History Error: Misidentified Kerviel's employer",
+        "explanation": "Société Générale suffered a €4.9 billion loss in January 2008 after discovering and unwinding €49.9 billion in unauthorized European equity index futures built by Delta One trader Jérôme Kerviel."
+      }
+    }
+  },
+  {
+    "id": "C05-026",
+    "tier": 6,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "D"],
+    "retailPoll": { "A": 12, "B": 13, "C": 44, "D": 31 },
+    "keywords": ["Edward Thorp", "Beat the Dealer", "Blackjack", "Kelly Criterion"],
+    "i18n": {
+      "zh-HK": {
+        "question": "現代量化對沖基金鼻祖愛德華・索普（Edward O. Thorp）喺1969年創立Princeton/Newport Partners之前，1962年憑暢銷書《擊敗莊家》（Beat the Dealer）喺數學上證實邊種賭場遊戲可以靠算牌長期贏莊家？",
+        "options": {
+          "A": "德州撲克（靠賽局GTO平衡求解）",
+          "B": "美式花旗骰（靠精準控骰物理落點）",
+          "C": "二十一點（靠記牌追蹤牌堆期望值）",
+          "D": "百家樂（靠馬丁格爾加倍注碼法）"
+        },
+        "riskManagerHint": "呢個遊戲每一局發完牌唔會即刻洗返入牌靴，所以剩餘高點數牌比例會直接改變玩家勝率。",
+        "xrayTip": "佢結合凱利公式（Kelly Criterion）控制注碼，令拉斯維加斯賭場被迫改用多副牌靴防範算牌客。",
+        "breachReason": "量化概率史誤解：未識別索普成名博弈原點",
+        "explanation": "數學教授愛德華・索普於1962年出版《Beat the Dealer》，首次用IBM電腦模擬證明二十一點（Blackjack）透過算牌配合凱利公式下注可獲得正期望值，隨後於1967年《Beat the Market》將數學思維引入認股權證量化對沖。"
+      },
+      "zh-CN": {
+        "question": "现代量化对冲基金先驱爱德华·索普（Edward O. Thorp）在1969年创立Princeton/Newport Partners之前，于1962年凭《击败庄家》（Beat the Dealer）在数学上证实哪种赌场游戏可长期战胜庄家？",
+        "options": {
+          "A": "德州扑克（凭借博弈论GTO策略求解）",
+          "B": "美式花旗骰（凭借控骰物理落点规律）",
+          "C": "二十一点（凭借算牌追踪牌堆正期望）",
+          "D": "百家乐（凭借马丁格尔翻倍注码法则）"
+        },
+        "riskManagerHint": "由于已发出的牌在洗牌前不再放回牌靴，剩余大牌与小牌的占比变化让正期望成为可能。",
+        "xrayTip": "索普将算牌优势与凯利公式（Kelly Criterion）结合，直接迫使拉斯维加斯赌场全面修改牌桌规则。",
+        "breachReason": "量化博弈史混淆：错认索普《击败庄家》核心游戏",
+        "explanation": "爱德华·索普在1962年经典著作《Beat the Dealer》中以严谨数学证明二十一点（Blackjack）可通过算牌与凯利资金管理击败赌场，并于1969年创办史上首批量化市场中性基金。"
+      },
+      "en": {
+        "question": "Before founding quant pioneer Princeton/Newport Partners in 1969, which casino game did mathematician Edward O. Thorp prove mathematically beatable in his 1962 bestseller 'Beat the Dealer'?",
+        "options": {
+          "A": "Texas Hold'em via GTO game solvers",
+          "B": "Casino Craps via controlled dice throws",
+          "C": "Blackjack via systematic card counting",
+          "D": "Baccarat via Martingale bet doubling"
+        },
+        "riskManagerHint": "Unlike independent spins, cards dealt from an unshuffled shoe alter the exact probability of remaining cards.",
+        "xrayTip": "Thorp paired his card-counting edge with the Kelly Criterion, forcing Las Vegas casinos to introduce multi-deck shoes.",
+        "breachReason": "Quant Lineage Error: Misidentified Thorp's 'Beat the Dealer' game",
+        "explanation": "Math professor Edward O. Thorp proved in 'Beat the Dealer' (1962) that card counting paired with Kelly Criterion bet sizing gives a positive edge in Blackjack, before pioneering quantitative warrant hedging in 'Beat the Market' (1967)."
+      }
+    }
+  },
+  {
+    "id": "C05-027",
+    "tier": 6,
+    "category": "C05",
+    "correct": "B",
+    "fiftyFiftyKeep": ["B", "A"],
+    "retailPoll": { "A": 33, "B": 43, "C": 13, "D": 11 },
+    "keywords": ["Ken Griffin", "Citadel", "Harvard", "Convertible Bonds"],
+    "i18n": {
+      "zh-HK": {
+        "question": "城堡投資（Citadel）創辦人肯・格里芬（Ken Griffin）1987年仲喺哈佛大學卡博特宿舍（Cabot House）讀大二嗰陣，為咗即時做可轉債套利，竟然說服校方喺宿舍裝咗乜嘢裝置？",
+        "options": {
+          "A": "直連紐交所大堂嘅海底專線光纖",
+          "B": "接收實時股票報價嘅屋頂衛星天線",
+          "C": "裝滿宿舍成間房嘅水冷超級電腦集群",
+          "D": "竊聽芝加哥期貨池喊價嘅短波無線電"
+        },
+        "riskManagerHint": "1987年仲未有高速寬頻上網，想喺大學宿舍攞到零延遲實時行情就要向天空接收訊號。",
+        "xrayTip": "當年19歲嘅格里芬籌集26.5萬美元喺宿舍寫可轉債定價模型，仲喺同年10月黑色星期一大賺。",
+        "breachReason": "傳奇創業史偏差：錯記格里芬哈佛宿舍交易裝備",
+        "explanation": "1987年，年僅19歲的哈佛二年級生肯・格里芬在卡博特宿舍安裝衛星天線接收即時行情，透過自研模型做可轉債套利並安渡1987年股災，畢業後於1990年創立對沖基金巨頭Citadel。"
+      },
+      "zh-CN": {
+        "question": "城堡投资（Citadel）创始人肯·格里芬（Ken Griffin）1987年还在哈佛大学卡博特宿舍（Cabot House）读大二时，为了做可转债套利，竟说服校方在宿舍安装了什么设备？",
+        "options": {
+          "A": "直连纽交所交易池的专用地下光纤",
+          "B": "接收实时行情报价的屋顶卫星天线",
+          "C": "占满整个寝室的水冷超级计算机集群",
+          "D": "收听芝加哥期货池喊价的短波电台"
+        },
+        "riskManagerHint": "1987年尚无普及的互联网实时行情，想要在大学寝室获取同步报价只能借助卫星广播。",
+        "xrayTip": "年仅19岁的格里芬向亲友筹资26.5万美元开发可转债套利模型，并于1990年创立Citadel。",
+        "breachReason": "顶级基金创业史误判：错认格里芬哈佛宿舍配置",
+        "explanation": "1987年，哈佛本科生肯·格里芬在卡博特宿舍架设卫星接收天线获取实时报价，借自建模型交易可转债套利并成功熬过黑色星期一，1990年正式创办城堡投资（Citadel）。"
+      },
+      "en": {
+        "question": "In 1987, what unusual hardware did 19-year-old Harvard sophomore Ken Griffin arrange to have installed at his Cabot House dorm to run convertible bond arbitrage before founding Citadel?",
+        "options": {
+          "A": "A dedicated fiber-optic line to the NYSE floor",
+          "B": "A satellite dish to pull live market quotes",
+          "C": "A liquid-cooled supercomputer server cluster",
+          "D": "A shortwave radio tuned to CME trading pits"
+        },
+        "riskManagerHint": "Before the commercial internet existed in 1987, real-time quote feeds had to be beamed from orbit.",
+        "xrayTip": "Griffin raised $265,000 from family and friends, traded convertible bonds through Black Monday, and founded Citadel in 1990.",
+        "breachReason": "Founder Lore Error: Misidentified Griffin's Harvard setup",
+        "explanation": "As a 19-year-old sophomore at Harvard's Cabot House in 1987, Ken Griffin installed a satellite dish to receive real-time quotes for his convertible bond arbitrage fund, laying the foundation for Citadel (1990)."
+      }
+    }
+  },
+  {
+    "id": "C05-028",
+    "tier": 6,
+    "category": "C05",
+    "correct": "D",
+    "fiftyFiftyKeep": ["D", "C"],
+    "retailPoll": { "A": 13, "B": 11, "C": 32, "D": 44 },
+    "keywords": ["Turtle Traders", "N Value", "20-Day ATR", "Position Sizing"],
+    "i18n": {
+      "zh-HK": {
+        "question": "喺原版「海龜交易法則」（Turtle Trading Rules）嘅頭寸規模公式入面，核心變數「N」實際代表市場嘅邊項指標？",
+        "options": {
+          "A": "14日相對強弱指數（RSI）動能讀數",
+          "B": "10日主動買賣盤累計成交量失衡",
+          "C": "50日簡單移動平均線（SMA）斜率",
+          "D": "20日平均真實波幅（ATR）波動率"
+        },
+        "riskManagerHint": "海龜用呢個變數將不同品種嘅每日波動標準化，令高波動商品自動縮倉、低波動商品自動放大手數。",
+        "xrayTip": "柯蒂斯・費思喺原版手冊寫明：N 係 True Range 嘅 20 日指數移動平均，用嚟計每一單位（Unit）嘅合約手數。",
+        "breachReason": "波動率倉位公式失誤：誤解海龜核心變數N定義",
+        "explanation": "海龜交易系統的「N」代表20日真實波幅均值（20-day ATR），用來動態調整每個市場的合約數量，確保無論交投波動高低，每個Unit在1N波動下都對應相同比例的帳戶資金風險。"
+      },
+      "zh-CN": {
+        "question": "在原版“海龟交易法则”（Turtle Trading Rules）的头寸规模公式中，核心变量“N”实际衡量的是市场的哪一项指标？",
+        "options": {
+          "A": "14日相对强弱指数（RSI）动量读数",
+          "B": "10日主动买卖盘累计成交量失衡",
+          "C": "50日简单移动平均线（SMA）斜率",
+          "D": "20日平均真实波幅（ATR）波动率"
+        },
+        "riskManagerHint": "海龟团队用它来把不同期货品种的日均波动统一折算，从而实现跨品种等风险仓位管理。",
+        "xrayTip": "柯蒂斯·费思公布的原版手册指出：N即真实波幅（True Range）的20日平滑均值，用于决定每1个Unit的合约手数。",
+        "breachReason": "头寸管理基础错误：混淆海龟法则波动率指标N",
+        "explanation": "原版海龟交易法则中，N定义为20日平均真实波幅（ATR），通过将账户1%净值除以每手合约的1N美元波动，实现高波动品种少买、低波动品种多买的波动率等权仓位管理。"
+      },
+      "en": {
+        "question": "In the original Turtle Traders position-sizing formula published by Curtis Faith, what market metric did the foundational variable 'N' measure?",
+        "options": {
+          "A": "14-day Relative Strength Index momentum",
+          "B": "10-day cumulative order-flow volume delta",
+          "C": "50-day Simple Moving Average trend slope",
+          "D": "20-day Average True Range (ATR) volatility"
+        },
+        "riskManagerHint": "The Turtles used it to normalize daily price swings so volatile commodities automatically got smaller contract counts.",
+        "xrayTip": "Calculated as a 20-day smoothed average of True Range, 'N' directly set both initial Unit size and the 2N stop distance.",
+        "breachReason": "Sizing Formula Error: Misdefined Turtle volatility variable 'N'",
+        "explanation": "In the original Turtle rules, 'N' is the 20-day Average True Range (ATR) measuring daily market volatility. Sizing 1 Unit to 1% equity per 1N equalized risk across vastly different futures markets."
+      }
+    }
+  },
+  {
+    "id": "C05-029",
+    "tier": 6,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "C"],
+    "retailPoll": { "A": 42, "B": 15, "C": 31, "D": 12 },
+    "keywords": ["Yasuo Hamanaka", "Mr. Copper", "Sumitomo", "1996"],
+    "i18n": {
+      "zh-HK": {
+        "question": "綽號「銅先生」（Mr. Copper）兼「百分之五先生」嘅首席銅交易員濱中泰男，1996年因持續十年違規操盤爆出約26億美元巨虧，重創邊間日本大型商社？",
+        "options": {
+          "A": "住友商事（Sumitomo Corporation）",
+          "B": "三井物產（Mitsui & Co.）",
+          "C": "三菱商事（Mitsubishi Corporation）",
+          "D": "野村控股（Nomura Holdings）"
+        },
+        "riskManagerHint": "佢一度控制全球約5%嘅銅供應量，事件亦直接被國際金融界稱為「XX銅醜聞」。",
+        "xrayTip": "呢間日本五大商社之一喺1996年6月最初報損18億美元，其後核數修正至約26億美元。",
+        "breachReason": "商品魔鬼交易史錯誤：錯配「銅先生」所屬商社",
+        "explanation": "1996年6月，住友商事（Sumitomo Corporation）揭發首席銅交易員濱中泰男長達十年的倫敦金屬交易所（LME）違規逼倉與帳外虧損，最終累計虧損達約26億美元。"
+      },
+      "zh-CN": {
+        "question": "绰号“铜先生”（Mr. Copper）与“百分之五先生”的首席铜交易员滨中泰男，1996年因长达十年的违规操盘爆出约26亿美元巨亏，重创哪家日本综合商社？",
+        "options": {
+          "A": "住友商事（Sumitomo Corporation）",
+          "B": "三井物产（Mitsui & Co.）",
+          "C": "三菱商事（Mitsubishi Corporation）",
+          "D": "野村控股（Nomura Holdings）"
+        },
+        "riskManagerHint": "他曾掌控全球约5%的铜贸易份额，这起轰动LME的事件在历史上被称为“XX期铜丑闻”。",
+        "xrayTip": "该商社于1996年6月最初披露亏损18亿美元，最终审计亏损扩大至约26亿美元。",
+        "breachReason": "商品合规案例错误：错认滨中泰男所属机构",
+        "explanation": "1996年，住友商事（Sumitomo Corporation）爆出首席铜交易员滨中泰男长达十年在伦铜（LME）市场违规囤货与隐瞒亏损，最终造成约26亿美元巨额损失。"
+      },
+      "en": {
+        "question": "Which Japanese trading conglomerate disclosed a ~$2.6 billion loss in 1996 after chief copper trader Yasuo Hamanaka ('Mr. Copper') ran a decade of unauthorized LME trades?",
+        "options": {
+          "A": "Sumitomo Corporation",
+          "B": "Mitsui & Co.",
+          "C": "Mitsubishi Corporation",
+          "D": "Nomura Holdings"
+        },
+        "riskManagerHint": "Controlling roughly 5% of global copper supply, the scandal is forever known as the 'Sumitomo Copper Affair.'",
+        "xrayTip": "Initially reported at $1.8 billion in June 1996, the final audited loss reached roughly $2.6 billion.",
+        "breachReason": "Commodities Audit Error: Misidentified Mr. Copper's employer",
+        "explanation": "Yasuo Hamanaka—nicknamed 'Mr. Copper' and 'Mr. Five Percent'—racked up roughly $2.6 billion in unauthorized London Metal Exchange copper losses at Sumitomo Corporation before being exposed in 1996."
+      }
+    }
+  },
+  {
+    "id": "C05-030",
+    "tier": 6,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "B"],
+    "retailPoll": { "A": 12, "B": 34, "C": 43, "D": 11 },
+    "keywords": ["Navinder Sarao", "Hound of Hounslow", "Spoofing", "Flash Crash"],
+    "i18n": {
+      "zh-HK": {
+        "question": "綽號「豪恩斯洛獵犬」（Hound of Hounslow）嘅英國交易員納溫德・薩勞（Navinder Sarao）喺倫敦父母屋企睡房用改裝軟件操作標普500迷你期貨，被美英監管指控觸犯邊種違法操縱手法並加劇2010年閃崩？",
+        "options": {
+          "A": "喺仙股市場自買自賣製造假成交量（Wash Trading）",
+          "B": "搶喺投行客戶大額機構掃貨前搶跑（Front-Running）",
+          "C": "高頻掛出天量虛假賣單再瞬間撤單壓價（Spoofing / 幌騙）",
+          "D": "勾結上市公司高層提前獲取業績內幕消息（Insider Trading）"
+        },
+        "riskManagerHint": "佢利用程式喺盤口層層堆砌過億美元冇打算成交嘅假沽盤，嚇走買家同誘導高頻演算法跟風砸盤。",
+        "xrayTip": "喺2010年5月6日閃崩當日，佢多次動態修改並取消大規模E-mini S&P 500分層假單。",
+        "breachReason": "市場監管法規盲點：誤判薩勞違法操縱類型",
+        "explanation": "納溫德・薩勞在倫敦西郊父母家中利用改裝後的Trading Technologies軟件，在芝商所E-mini標普500期貨盤口大量掛出虛假賣單並隨即撤單（Spoofing / 幌騙分層），被美方指控助推了2010年5月6日閃崩。"
+      },
+      "zh-CN": {
+        "question": "绰号“豪恩斯洛猎犬”（Hound of Hounslow）的英国交易员纳温德·萨劳（Navinder Sarao）在父母卧室通过定制软件交易标普500迷你期货，被指控实施了哪种违法操纵并加剧了2010年闪崩？",
+        "options": {
+          "A": "在低价股市场自买自卖制造虚假成交量（对敲洗售）",
+          "B": "提前抢在机构客户大单成交前插队交易（老鼠仓抢跑）",
+          "C": "高频挂出天量无意成交的虚假卖单并迅速撤单（幌骗）",
+          "D": "串通上市公司高管提前获取季度财报数据（内幕交易）"
+        },
+        "riskManagerHint": "他用自动化分层脚本不断在卖盘堆积数亿美元假单吓退多头，但价格一接近便立即撤单。",
+        "xrayTip": "这种不以成交为目的、靠制造盘口失衡假象获利的手法，正是《多德-弗兰克法案》重点严打的Spoofing。",
+        "breachReason": "微观合规盲区：未能准确识别萨劳市场操纵手法",
+        "explanation": "纳温德·萨劳利用改写后的下单程序在CME迷你标普500期货上频繁实施分层幌骗（Spoofing），挂出大量无意成交的卖单再瞬间撤单，于2015年被捕并最终认罪。"
+      },
+      "en": {
+        "question": "Which illegal market manipulation tactic did British trader Navinder Sarao ('The Hound of Hounslow') run from his parents' bedroom in London in E-mini S&P 500 futures, contributing to the May 6, 2010 Flash Crash?",
+        "options": {
+          "A": "Wash trading illiquid penny stocks to fake volume",
+          "B": "Front-running institutional client block orders",
+          "C": "Spoofing and layering massive fake sell orders",
+          "D": "Insider trading ahead of quarterly earnings releases"
+        },
+        "riskManagerHint": "He programmed modified trading software to stack hundreds of millions in fake offers that vanished whenever price approached.",
+        "xrayTip": "Placing non-bona-fide layered limit orders with intent to cancel before execution is the textbook definition of spoofing.",
+        "breachReason": "Market Manipulation Error: Misclassified Sarao's Flash Crash offense",
+        "explanation": "Navinder Sarao used customized software from his parents' Hounslow home to spoof and layer massive fake sell orders in CME E-mini S&P 500 futures, worsening order-book fragility during the May 6, 2010 Flash Crash."
+      }
+    }
+  },
+  {
+    "id": "C05-031",
+    "tier": 7,
+    "category": "C05",
+    "correct": "B",
+    "fiftyFiftyKeep": ["B", "A"],
+    "retailPoll": { "A": 34, "B": 41, "C": 14, "D": 11 },
+    "keywords": ["Barings Bank", "Kobe Earthquake", "1995", "Short Straddle"],
+    "i18n": {
+      "zh-HK": {
+        "question": "1995年初，邊場突如其來嘅黑天鵝災難令日經225指數狂瀉，徹底擊穿尼克・李森嘅短跨式期權（Short Straddle）區間，令霸菱銀行走上不歸路？",
+        "options": {
+          "A": "1997年泰國放棄美元掛鉤引發亞洲金融風暴",
+          "B": "1995年1月17日日本阪神（神戶）大地震",
+          "C": "1994年底墨西哥比索危機引發拉美資金外逃",
+          "D": "1998年俄羅斯宣布國內公債違約兼盧布貶值"
+        },
+        "riskManagerHint": "李森原本沽出大量跨式期權，賭日經指數窄幅橫行唔會暴升暴跌，點知日本本土突然天災突襲。",
+        "xrayTip": "地震發生喺1995年1月17日清晨，日經指數急插逾千點，李森仲逆市狂溝貨加碼做多，令88888帳戶徹底爆煲。",
+        "breachReason": "歷史黑天鵝錯配：遺漏擊穿霸菱銀行嘅真正導火線",
+        "explanation": "尼克・李森原本靠沽出日經225跨式期權博取窄幅震盪收益，但1995年1月17日阪神（神戶）大地震引發日股暴跌，他非但沒止損反而重倉加碼抄底日經期貨，最終在2月底徹底摧毀霸菱銀行。"
+      },
+      "zh-CN": {
+        "question": "1995年初，哪场突发黑天鹅事件导致日经225指数剧烈暴跌，彻底击穿尼克·李森的卖出跨式期权（Short Straddle）区间并加速了巴林银行破产？",
+        "options": {
+          "A": "1997年泰国放弃固定汇率引发亚洲金融风暴",
+          "B": "1995年1月17日日本阪神（神户）大地震",
+          "C": "1994年底墨西哥比索暴跌引发新兴市场动荡",
+          "D": "1998年俄罗斯宣布内债违约与卢布大幅贬值"
+        },
+        "riskManagerHint": "李森当时重仓卖出期权赌日经指数保持盘整，却遭遇一场突袭日本关西地区的自然灾害。",
+        "xrayTip": "1995年1月17日地震爆发后日经指数跳水，李森逆势疯狂加仓做多期货试图托市，导致亏损失控。",
+        "breachReason": "黑天鹅催化剂错配：未识别击垮巴林银行的关键事件",
+        "explanation": "1995年1月17日日本神户（阪神）大地震重创日经225指数，令尼克·李森的卖出跨式期权头寸剧亏；随后他非理性加倍补仓做多期貨，在一个月内彻底赔光巴林银行资本金。"
+      },
+      "en": {
+        "question": "Which sudden real-world catastrophe in early 1995 shattered Nick Leeson's short Nikkei 225 straddle positions and accelerated Barings Bank's fatal collapse?",
+        "options": {
+          "A": "Thailand's 1997 baht float sparking the Asian Crisis",
+          "B": "The Kobe (Great Hanshin) Earthquake on January 17, 1995",
+          "C": "Mexico's December 1994 peso devaluation shock",
+          "D": "Russia's August 1998 domestic bond default"
+        },
+        "riskManagerHint": "Leeson had sold massive short straddles betting the Nikkei would stay rangebound—until a devastating natural disaster struck Japan.",
+        "xrayTip": "When the Nikkei plunged following the January 17, 1995 tremor, Leeson doubled down aggressively long into the falling knife.",
+        "breachReason": "Tail-Event Timeline Error: Misidentified Barings' fatal catalyst",
+        "explanation": "Nick Leeson's short Nikkei 225 straddles depended on low volatility. The January 17, 1995 Kobe (Great Hanshin) Earthquake sent Japanese equities plunging; his desperate martingale buying of Nikkei futures destroyed Barings weeks later."
+      }
+    }
+  },
+  {
+    "id": "C05-032",
+    "tier": 7,
+    "category": "C05",
+    "correct": "D",
+    "fiftyFiftyKeep": ["D", "A"],
+    "retailPoll": { "A": 35, "B": 15, "C": 10, "D": 40 },
+    "keywords": ["Mark Minervini", "USIC", "2021", "334.8%"],
+    "i18n": {
+      "zh-HK": {
+        "question": "馬克・米勒維尼（Mark Minervini）早於1997年曾以+155%奪得全美投資大賽冠軍；相隔24年後，佢喺2021年重返「100萬美元以上實盤組」以邊個經審計年度回報率再度奪冠？",
+        "options": {
+          "A": "+155.0%",
+          "B": "+210.4%",
+          "C": "+512.6%",
+          "D": "+334.8%"
+        },
+        "riskManagerHint": "佢2021年喺百萬美元大資金組打出嘅成績，足足係1997年嗰次冠軍回報率兩倍以上！",
+        "xrayTip": "呢次「相隔24年捲土重來」喺實盤過百萬美元組別創下超過三倍年度回報，震驚全美散戶圈。",
+        "breachReason": "實盤賽績數據誤判：混淆米勒維尼1997與2021年回報",
+        "explanation": "馬克・米勒維尼在1997年以+155%奪冠，24年後的2021年再度出戰全美投資大賽100萬美元以上組別，憑SEPA與VCP體系錄得經審計+334.8%的驚人年度回報奪冠。"
+      },
+      "zh-CN": {
+        "question": "马克·米勒维尼（Mark Minervini）早于1997年以+155%赢得全美投资锦标赛冠军；24年后的2021年，他重返“100万美元以上实盘组”并以哪个经审计年度收益率再度夺冠？",
+        "options": {
+          "A": "+155.0%",
+          "B": "+210.4%",
+          "C": "+512.6%",
+          "D": "+334.8%"
+        },
+        "riskManagerHint": "2021年他在百万美元大资金组斩获的收益，比自己1997年夺冠时的涨幅还高出一倍多。",
+        "xrayTip": "他该年度实盘翻了四倍多（涨幅超三倍），创下该赛事百万美元组别标志性夺冠纪录。",
+        "breachReason": "锦标赛业绩记忆偏差：错配米勒维尼2021年实盘涨幅",
+        "explanation": "马克·米勒维尼在1997年以+155%夺得全美投资锦标赛股票组冠军，又于2021年在100万美元以上资金组别中交出+334.8%的经审计年度战绩再次称王。"
+      },
+      "en": {
+        "question": "Twenty-four years after winning the 1997 U.S. Investing Championship with +155%, what audited annual return did Mark Minervini post in 2021 to win the $1,000,000+ Accounts division?",
+        "options": {
+          "A": "+155.0%",
+          "B": "+210.4%",
+          "C": "+512.6%",
+          "D": "+334.8%"
+        },
+        "riskManagerHint": "His 2021 comeback return in the seven-figure division was more than double his original 1997 winning percentage.",
+        "xrayTip": "Trading over $1M in real money with VCP pivots and tight risk caps, he more than quadrupled the account in 12 months.",
+        "breachReason": "Audited Record Miss: Confused Minervini's 1997 and 2021 returns",
+        "explanation": "Mark Minervini returned to the U.S. Investing Championship in 2021 in the $1M+ Accounts division and posted an audited +334.8% return, more than doubling his 1997 title performance (+155%)."
+      }
+    }
+  },
+  {
+    "id": "C05-033",
+    "tier": 7,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "C"],
+    "retailPoll": { "A": 42, "B": 13, "C": 33, "D": 12 },
+    "keywords": ["Black Wednesday", "ERM", "Bank of England", "1992"],
+    "i18n": {
+      "zh-HK": {
+        "question": "1992年9月16日「黑色星期三」，索羅斯團隊狙擊英鎊得手，最終迫使英國政府宣布英鎊退出邊個歐洲匯率制度？",
+        "options": {
+          "A": "歐洲匯率聯動機制（ERM）",
+          "B": "布雷頓森林金本位（BWS）",
+          "C": "歐元區單一貨幣聯盟（EMU）",
+          "D": "廣場協議干預匯率帶（PAA）"
+        },
+        "riskManagerHint": "當年歐元仲未正式面世，各國係先將本幣匯率綁定喺一個浮動區間內掛鉤德國馬克。",
+        "xrayTip": "英國喺1990年加入呢套匯率機制，匯率下限定喺1英鎊兌2.778德國馬克，1992年被量子基金徹底攻破。",
+        "breachReason": "宏觀貨幣史混淆：錯認英國1992年退出嘅匯率機制",
+        "explanation": "1992年9月16日，面對量子基金等機構龐大沽壓，英倫銀行連番加息仍難守住英鎊兌德國馬克下限，英國政府最終被迫宣布退出歐洲匯率機制（ERM），亦因此後來未加入歐元區。"
+      },
+      "zh-CN": {
+        "question": "1992年9月16日“黑色星期三”，索罗斯团队狙击英镑得手，最终迫使英国政府宣布英镑退出哪一欧洲汇率框架？",
+        "options": {
+          "A": "欧洲汇率联动机制（ERM）",
+          "B": "布雷顿森林金本位（BWS）",
+          "C": "欧元区单一货币联盟（EMU）",
+          "D": "广场协议汇率干预带（PAA）"
+        },
+        "riskManagerHint": "1992年欧元尚未诞生，该机制是欧元启动前将成员国货币与德国马克锚定在窄幅区间的过渡安排。",
+        "xrayTip": "英国于1990年加入该机制，试图将英镑兑马克维持在固定下限上方，最终在1992年被市场资金击穿。",
+        "breachReason": "国际金融史错配：混淆ERM与欧元区及布雷顿森林体系",
+        "explanation": "1992年黑色星期三期间，英格兰银行无法抵挡量子基金等空头猛攻，被迫宣布英镑退出欧洲汇率机制（ERM），让英镑转为自由浮动并触发大幅贬值。"
+      },
+      "en": {
+        "question": "On Black Wednesday (September 16, 1992), which fixed-band European monetary system was the United Kingdom forced to exit after the Bank of England failed to defend the pound?",
+        "options": {
+          "A": "European Exchange Rate Mechanism (ERM)",
+          "B": "Bretton Woods Gold Standard System",
+          "C": "Eurozone Single Currency Union",
+          "D": "Plaza Accord Currency Corridor"
+        },
+        "riskManagerHint": "The euro did not exist yet in 1992; this precursor pegged member currencies within tight bands against the Deutsche Mark.",
+        "xrayTip": "The UK joined in 1990 at an unsustainable Deutsche Mark rate, giving Quantum Fund a glaring macro asymmetry.",
+        "breachReason": "Monetary History Error: Confused ERM with the Eurozone",
+        "explanation": "Unable to sustain interest-rate hikes defending the pound's floor against the Deutsche Mark, the UK exited the European Exchange Rate Mechanism (ERM) on September 16, 1992."
+      }
+    }
+  },
+  {
+    "id": "C05-034",
+    "tier": 7,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "B"],
+    "retailPoll": { "A": 14, "B": 35, "C": 39, "D": 12 },
+    "keywords": ["Ed Seykota", "Trend Following", "Market Wizards", "Psychology"],
+    "i18n": {
+      "zh-HK": {
+        "question": "早於1970年就用IBM大型主機打孔卡寫出自動化趨勢追蹤系統嘅傳奇大師愛德・賽柯塔（Ed Seykota），喺《金融怪傑》留低邊句震聾發聵嘅交易心理學名言？",
+        "options": {
+          "A": "市場保持非理性嘅時間，可以長過你維持償付能力嘅時間",
+          "B": "截斷虧損、讓利潤奔跑，係世上唯一唔變嘅交易法則",
+          "C": "無論贏定輸，每個人最終都會喺市場攞到佢內心真正想要嘅嘢",
+          "D": "喺別人貪婪嗰陣恐懼，喺別人恐懼嗰陣貪婪"
+        },
+        "riskManagerHint": "佢點破好多表面話想賺錢嘅散戶，潛意識其實係嚟市場尋求刺激、賭博快感甚至自我懲罰。",
+        "xrayTip": "其他三句分別來自凱因斯（傳聞引用）、大衛・李嘉圖經典歸納同華倫・巴菲特。",
+        "breachReason": "交易心理經典混淆：錯配愛德・賽柯塔代表金句",
+        "explanation": "愛德・賽柯塔在《金融怪傑》中的名言「Win or lose, everybody gets what they want out of the market（無論輸贏，每個人都從市場得到了他們真正想要的）」，一針見血揭示了交易者潛意識驅動成敗的心理真相。"
+      },
+      "zh-CN": {
+        "question": "早在1970年便用IBM大型机穿孔卡开发电脑趋势跟踪系统的先驱爱德·赛柯塔（Ed Seykota），在《金融怪杰》中留下了哪句直击人性的交易心理学名言？",
+        "options": {
+          "A": "市场保持非理性的时间，可能长于你维持偿付能力的时间",
+          "B": "截断亏损并让利润奔跑，是唯一永恒不变的交易铁律",
+          "C": "无论赢或输，每个人都会从市场得到他潜意识真正想要的东西",
+          "D": "在别人贪婪时保持恐惧，在别人恐惧时保持贪婪"
+        },
+        "riskManagerHint": "他一针见血地指出，许多口头喊着要赚钱的散户，内心深处其实在追逐戏剧性与刺激感。",
+        "xrayTip": "这句话后来成为赛柯塔“交易部落（Trading Tribe）”情绪与心理训练的核心基石。",
+        "breachReason": "交易大师语录混淆：未识别赛柯塔核心心理名言",
+        "explanation": "电脑化趋势跟踪先驱爱德·赛柯塔在《金融怪杰》中提出：“无论输赢，每个人都在市场里得到了他们真正想要的东西”，深刻揭示了自我破坏与潜意识欲望对盈亏的决定性作用。"
+      },
+      "en": {
+        "question": "Which piercing psychological maxim from Jack Schwager's 'Market Wizards' is universally attributed to computerized trend-following pioneer Ed Seykota?",
+        "options": {
+          "A": "Markets can stay irrational longer than you can stay solvent",
+          "B": "Cut your losses short and let your winning trades run forever",
+          "C": "Win or lose, everybody gets what they want out of the market",
+          "D": "Be fearful when others are greedy and greedy when others are fearful"
+        },
+        "riskManagerHint": "He observed that traders who secretly crave drama and adrenaline end up manufacturing losses to get it.",
+        "xrayTip": "The remaining quotes are associated with Keynes/Shilling, classic Wall Street maxims, and Warren Buffett.",
+        "breachReason": "Trading Lore Mix-Up: Misattributed Ed Seykota's famous quote",
+        "explanation": "Ed Seykota famously remarked in 'Market Wizards': 'Win or lose, everybody gets what they want out of the market. Some people seem to like to lose, so they win by losing money.'"
+      }
+    }
+  },
+  {
+    "id": "C05-035",
+    "tier": 7,
+    "category": "C05",
+    "correct": "B",
+    "fiftyFiftyKeep": ["B", "C"],
+    "retailPoll": { "A": 16, "B": 40, "C": 33, "D": 11 },
+    "keywords": ["Archegos", "ViacomCBS", "Secondary Offering", "Margin Call"],
+    "i18n": {
+      "zh-HK": {
+        "question": "2021年3月下旬，邊隻重倉股突然宣布折讓增發新股（Secondary Offering）引發股價斷崖式暴跌，成為點燃Bill Hwang旗下Archegos連環追繳保證金（Margin Call）爆倉嘅第一張骨牌？",
+        "options": {
+          "A": "遊戲驛站（GameStop）",
+          "B": "維亞康姆哥倫比亞廣播（ViacomCBS）",
+          "C": "阿里巴巴集團（Alibaba Group）",
+          "D": "派樂騰健身器材（Peloton Interactive）"
+        },
+        "riskManagerHint": "Archegos透過總回報互換將呢間美國老牌傳媒巨頭嘅股價夾高幾倍，結果公司趁高價抽水配股即刻刺破泡沫。",
+        "xrayTip": "隨後高盛同摩根士丹利率先進行數百億美元大宗交易斬倉，波及跟誰學（GSX）、百度同Discovery。",
+        "breachReason": "爆倉導火線錯配：未辨識Archegos首張倒下骨牌",
+        "explanation": "Bill Hwang靠超高槓桿TRS將ViacomCBS股價推升至高位；2021年3月下旬該公司突然宣布增發約30億美元新股及可轉債，觸發股價重挫與連環保證金追繳，正式引爆Archegos百億美元大爆倉。"
+      },
+      "zh-CN": {
+        "question": "2021年3月下旬，哪只重仓股突然宣布折价增发股票（Secondary Offering）引发股价暴跌，成为点燃Bill Hwang旗下Archegos连环保证金追缴与爆仓的第一张骨牌？",
+        "options": {
+          "A": "游戏驿站（GameStop）",
+          "B": "维亚康姆哥伦比亚广播（ViacomCBS）",
+          "C": "阿里巴巴集团（Alibaba Group）",
+          "D": "派乐腾互动健身（Peloton Interactive）"
+        },
+        "riskManagerHint": "Archegos靠多投行TRS把这家美国传媒巨头股价推上天价，结果上市公司趁高位增发融资直接刺破泡沫。",
+        "xrayTip": "该股跳水后引发逾200亿美元跨投行大宗抛售，连带血洗了跟谁学（GSX）、百度与Discovery。",
+        "breachReason": "连环强平史误判：错认Archegos危机引爆个股",
+        "explanation": "2021年3月下旬，ViacomCBS趁股价被Archegos杠杆推高之机宣布大规模二次增发，股价瞬间重挫并触发多家主经纪商连环追保，彻底引爆Archegos爆仓危机。"
+      },
+      "en": {
+        "question": "In late March 2021, which heavily concentrated holding announced a secondary share offering that triggered a steep sell-off and set off the cascading margin calls destroying Archegos Capital?",
+        "options": {
+          "A": "GameStop (GME)",
+          "B": "ViacomCBS (VIAC)",
+          "C": "Alibaba Group (BABA)",
+          "D": "Peloton Interactive (PTON)"
+        },
+        "riskManagerHint": "Archegos's leveraged TRS buying had sent this legacy U.S. media giant soaring—until management sold stock into the rally.",
+        "xrayTip": "Once this media stock cracked, prime brokers unleashed a $20B+ block-trade fire sale across ViacomCBS, Discovery, GSX, and Baidu.",
+        "breachReason": "Liquidation Cascade Error: Misidentified Archegos's trigger stock",
+        "explanation": "ViacomCBS announced a major secondary stock offering in late March 2021 after Archegos's leveraged buying inflated its share price; the ensuing plunge triggered margin calls that wiped out Archegos and cost prime brokers over $10 billion."
+      }
+    }
+  },
+  {
+    "id": "C05-036",
+    "tier": 8,
+    "category": "C05",
+    "correct": "D",
+    "fiftyFiftyKeep": ["D", "C"],
+    "retailPoll": { "A": 14, "B": 13, "C": 36, "D": 37 },
+    "keywords": ["Kevin Davey", "Robbins World Cup", "2006", "Algorithmic"],
+    "i18n": {
+      "zh-HK": {
+        "question": "邊位美國量化演算法期貨交易員，曾經喺羅賓斯世界盃期貨大賽2005年同2007年兩度奪得亞軍，並喺2006年以經審計+107%回報奪得總冠軍，仲著書詳解系統開發流程？",
+        "options": {
+          "A": "拉里・威廉姆斯（Larry Williams）",
+          "B": "拉爾夫・文斯（Ralph Vince）",
+          "C": "安德烈・昂格爾（Andrea Unger）",
+          "D": "凱文・戴維（Kevin Davey）"
+        },
+        "riskManagerHint": "佢係航空工程背景出身，憑住嚴謹樣本外測試（Walk-Forward）連三年企穩羅賓斯三甲（2005–2007）。",
+        "xrayTip": "昂格爾係2008年起先連贏三屆；喺佢之前一年（2006年）靠純程式策略封王嘅正係呢位美國專家。",
+        "breachReason": "大賽冠亞軍譜系混淆：未認出2006年演算法冠軍",
+        "explanation": "凱文・戴維（Kevin Davey）憑全自動演算法期貨策略，連續三年在羅賓斯世界盃期貨大賽名列前茅：2005年亞軍、2006年冠軍（+107%）、2007年亞軍，後來撰寫多本量化回測與風控經典著作。"
+      },
+      "zh-CN": {
+        "question": "哪位美国算法期货交易员曾在罗宾斯世界杯期货大赛中于2005年和2007年两获亚军，并在2006年以经审计+107%收益率夺得总冠军，以严谨量化开发流程闻名？",
+        "options": {
+          "A": "拉里·威廉姆斯（Larry Williams）",
+          "B": "拉尔夫·文斯（Ralph Vince）",
+          "C": "安德烈·昂格尔（Andrea Unger）",
+          "D": "凯文·戴维（Kevin Davey）"
+        },
+        "riskManagerHint": "这位航空工程师出身的系统交易员，在2005至2007年间连续三年登上罗宾斯实盘领奖台。",
+        "xrayTip": "安德烈·昂格尔是从2008年开始三连冠的，而2006年凭全自动期货策略夺冠的是这位美国作家。",
+        "breachReason": "量化大赛史误差：混淆2006与2008年算法冠军",
+        "explanation": "凯文·戴维（Kevin Davey）依托严谨的样本外推进检验（Walk-Forward）与全自动期货策略，在2005年获罗宾斯亚军、2006年以+107%夺冠、2007年再获亚军。"
+      },
+      "en": {
+        "question": "Which algorithmic futures trader placed 2nd in 2005 and 2007 and won 1st place in the 2006 Robbins World Cup Championship of Futures Trading with a +107% audited return?",
+        "options": {
+          "A": "Larry Williams",
+          "B": "Ralph Vince",
+          "C": "Andrea Unger",
+          "D": "Kevin Davey"
+        },
+        "riskManagerHint": "An aerospace engineer by training, he podiumed three consecutive years (2005–2007) using walk-forward tested futures algos.",
+        "xrayTip": "Andrea Unger's three-peat began in 2008; the 2006 systematic champion authored 'Building Winning Algorithmic Trading Systems'.",
+        "breachReason": "Quant Contest Record Miss: Confused 2006 and 2008 champions",
+        "explanation": "Kevin Davey achieved three consecutive top-two finishes in the Robbins World Cup Futures Championship—2nd in 2005, 1st in 2006 (+107%), and 2nd in 2007—using strictly mechanical algorithmic futures systems."
+      }
+    }
+  },
+  {
+    "id": "C05-037",
+    "tier": 8,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "B"],
+    "retailPoll": { "A": 38, "B": 35, "C": 14, "D": 13 },
+    "keywords": ["LTCM", "Russia Default", "GKO", "1998"],
+    "i18n": {
+      "zh-HK": {
+        "question": "1998年8月17日，邊場主權債務黑天鵝引爆全球資金恐慌湧向流動性，令LTCM超過25倍槓桿嘅債券收斂套利價差不縮反擴、最終瀕臨爆煲？",
+        "options": {
+          "A": "俄羅斯宣布國內短期國債（GKO）違約兼盧布貶值",
+          "B": "泰國宣布放棄泰銖掛鉤美元並引爆東南亞貨幣危機",
+          "C": "阿根廷放棄比索美元貨幣局制度並凍結銀行存款",
+          "D": "墨西哥比索崩盤觸發美元掛鉤國庫券主權償付危機"
+        },
+        "riskManagerHint": "LTCM模型預設大國主權本幣債唔會輕易違約，點知1998年8月莫斯科突然宣布暫停還債。",
+        "xrayTip": "呢場1998年8月衝擊令原本預期收窄嘅利差瘋狂擴大，9月美聯儲被迫出面促成36億美元華爾街大救市。",
+        "breachReason": "宏觀流動性衝擊錯配：混淆LTCM致命主權危機",
+        "explanation": "1998年8月17日俄羅斯宣布國內GKO國債違約及盧布貶值，引發全球市場「奔向流動性」（Flight to Liquidity），所有高相關性套利價差同步惡化，令超過25倍槓桿的LTCM在數週內巨虧逾40億美元。"
+      },
+      "zh-CN": {
+        "question": "1998年8月17日，哪场主权债务黑天鹅触发全球资金恐慌奔向流动性，导致LTCM超25倍杠杆的债券收敛套利价差剧烈扩大并濒临崩盘？",
+        "options": {
+          "A": "俄罗斯宣布国内短期国债（GKO）违约及卢布贬值",
+          "B": "泰国宣布放弃泰铢锚定美元并引爆东南亚金融危机",
+          "C": "阿根廷放弃比索联系汇率并全面冻结银行美元存款",
+          "D": "墨西哥比索崩盘触发美元挂钩国库券主权兑付危机"
+        },
+        "riskManagerHint": "LTCM的计量模型低估了主权国家直接对本币内债赖账的概率，结果1998年8月莫斯科打破常规。",
+        "xrayTip": "这场危机引爆全市场流动性挤兑，逼得纽约联储于同年9月牵头华尔街大行出资约36亿美元接管LTCM。",
+        "breachReason": "主权黑天鹅史偏差：错认击垮LTCM的宏观导火索",
+        "explanation": "1998年8月17日俄罗斯宣布GKO内债违约和卢布贬值，导致全球资金疯狂涌入最安全资产，LTCM的相对价值套利头寸全线反向爆裂，最终由纽约联储协调华尔街救助。"
+      },
+      "en": {
+        "question": "Which sovereign macro shock on August 17, 1998 triggered a global 'flight to liquidity' that violently widened LTCM's 25:1+ leveraged bond convergence spreads?",
+        "options": {
+          "A": "Russia's domestic GKO debt default and ruble devaluation",
+          "B": "Thailand's abandonment of its U.S. dollar baht peg",
+          "C": "Argentina's collapse of its dollar peso currency board",
+          "D": "Mexico's tesobono sovereign debt and peso crisis"
+        },
+        "riskManagerHint": "LTCM's historical models assumed a major nuclear state would never default on domestic-currency sovereign bonds—until Moscow did.",
+        "xrayTip": "Within weeks of this August 1998 shock, correlations jumped toward 1.0 and the NY Fed had to broker a $3.6B Wall Street rescue.",
+        "breachReason": "Sovereign Shock Error: Misidentified LTCM's 1998 fatal catalyst",
+        "explanation": "On August 17, 1998, Russia defaulted on its domestic GKO debt and devalued the ruble, triggering a global flight to liquidity that blew out LTCM's leveraged convergence spreads and forced a $3.625B bailout."
+      }
+    }
+  },
+  {
+    "id": "C05-038",
+    "tier": 8,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "D"],
+    "retailPoll": { "A": 14, "B": 13, "C": 38, "D": 35 },
+    "keywords": ["Martin Schwartz", "Pit Bull", "USIC", "1984"],
+    "i18n": {
+      "zh-HK": {
+        "question": "喺1984年全美投資大賽以+781%震撼華爾街嘅傳奇短線交易員馬丁・「巴茲」・施瓦茨（Martin 'Buzzy' Schwartz），憑邊個凌厲外號兼自傳書名聞名交易界？",
+        "options": {
+          "A": "《金融怪傑》（Market Wizards）",
+          "B": "《作手之路》（Stock Operator）",
+          "C": "《華爾街鬥牛犬》（Pit Bull）",
+          "D": "《市場掠奪者》（The Predator）"
+        },
+        "riskManagerHint": "呢個英文名一語雙關：既形容佢像咬住唔放嘅兇猛犬種，又暗指芝加哥同紐約交易大堂叫價池（Pit）。",
+        "xrayTip": "佢早年做證券分析師輸足十年，後來徹底戒掉基本面執念改用10日EMA同嚴格止損，喺多屆四個月賽期均錄得逾200%均回報。",
+        "breachReason": "傳奇綽號混淆：未認出馬丁・施瓦茨代表書名",
+        "explanation": "馬丁・施瓦茨（Martin 'Buzzy' Schwartz）以兇狠果斷的短線盤風聞名，外號「鬥牛犬」（Pit Bull），其自傳《Pit Bull: Lessons from Wall Street's Champion Day Trader》詳述了他從虧損分析師蛻變為1984年全美投資大賽（+781%）冠軍的歷程。"
+      },
+      "zh-CN": {
+        "question": "在1984年全美投资锦标赛中以+781%震撼华尔街的传奇短线交易员马丁·“巴兹”·施瓦茨（Martin 'Buzzy' Schwartz），凭借哪个凌厉外号及同名自传闻名交易界？",
+        "options": {
+          "A": "《金融怪杰》（Market Wizard）",
+          "B": "《股票大作手》（Stock Operator）",
+          "C": "《斗牛犬》（Pit Bull）",
+          "D": "《华尔街猎手》（The Predator）"
+        },
+        "riskManagerHint": "这个英文词既指撕咬不放的凶猛犬种，又巧妙呼应了场内公开喊价交易池（Trading Pit）。",
+        "xrayTip": "他早年做基本面分析师连亏十年，转型纯技术与严格止损后屡夺全美投资锦标赛佳绩。",
+        "breachReason": "经典人物书目错配：未能识别施瓦茨外号与著作",
+        "explanation": "马丁·施瓦茨因强悍专注的日内及波段操盘风格获称“斗牛犬”（Pit Bull），曾在1984年全美投资锦标赛期货期权组创下+781%佳绩，并著有畅销回忆录《Pit Bull》。"
+      },
+      "en": {
+        "question": "Under what fierce nickname and bestselling memoir title did 1984 U.S. Investing Championship (+781%) legend Martin 'Buzzy' Schwartz chronicle his journey from losing analyst to champion trader?",
+        "options": {
+          "A": "Market Wizard",
+          "B": "Stock Operator",
+          "C": "Pit Bull",
+          "D": "The Predator"
+        },
+        "riskManagerHint": "The two-word moniker is a double play on a tenacious fighting dog and the open-outcry trading floor.",
+        "xrayTip": "After losing for nearly a decade as a security analyst, Schwartz switched to disciplined technical rules (including the 10-EMA) and crushed the USIC.",
+        "breachReason": "Trading Memoir Error: Confused Marty Schwartz's iconic moniker",
+        "explanation": "Martin 'Buzzy' Schwartz earned the nickname 'Pit Bull' for his ferocious discipline on the floor and in futures/options—winning the 1984 USIC at +781% and authoring 'Pit Bull: Lessons from Wall Street's Champion Day Trader'."
+      }
+    }
+  },
+  {
+    "id": "C05-039",
+    "tier": 8,
+    "category": "C05",
+    "correct": "B",
+    "fiftyFiftyKeep": ["B", "A"],
+    "retailPoll": { "A": 34, "B": 39, "C": 14, "D": 13 },
+    "keywords": ["Victor Niederhoffer", "1997", "Thai Baht", "Naked Puts"],
+    "i18n": {
+      "zh-HK": {
+        "question": "統計學大師兼前索羅斯拍檔維克多・尼德霍夫（Victor Niederhoffer）喺1997年夏天抄底泰國銀行股輸咗半個基金後，為咗急速翻本押咗邊種高危交易，結果喺1997年10月27日美股急插時徹底清袋？",
+        "options": {
+          "A": "高槓桿買入日經225跨期認購價差",
+          "B": "大量無對沖裸沽價外標普500認沽期權",
+          "C": "喺COMEX期貨無對沖沽空實物黃金",
+          "D": "重倉加槓桿掃入俄羅斯盧布計價國債"
+        },
+        "riskManagerHint": "佢想靠「執碎銀」收期權金迅速回血，結果遇上美股首次觸發熔斷嘅單日554點急跌，被經紀商斬喺最底。",
+        "xrayTip": "極具諷刺嘅係，美股第二日就強勁反彈，但因為裸沽Put保證金爆表，佢1.3億美元基金早一日已被強制清倉歸零。",
+        "breachReason": "期權尾部風控盲點：未識別尼德霍夫1997爆倉主因",
+        "explanation": "1997年泰銖危機令尼德霍夫抄底泰國銀行股腰斬後，他為急於翻本大量裸沽價外標普500認沽期權（Puts）。10月27日道指大跌554點觸發熔斷，他無法補交保證金遭強平清盤，錯失翌日大反彈。"
+      },
+      "zh-CN": {
+        "question": "统计学奇才、前索罗斯合伙人维克多·尼德霍夫（Victor Niederhoffer）1997年抄底泰国银行股腰斩后，为迅速翻本做了哪种致命高危交易，最终在10月27日美股暴跌中清盘归零？",
+        "options": {
+          "A": "高杠杆买入日经225跨期看涨价差",
+          "B": "大量无对冲裸卖虚值标普500看跌期权",
+          "C": "在COMEX市场无对冲做空黄金期货",
+          "D": "重仓加杠杆买入俄罗斯卢布短期国债"
+        },
+        "riskManagerHint": "他试图通过收割虚值期权权利金迅速回本，却正好撞上1997年10月27日道指暴跌554点首次触发熔断。",
+        "xrayTip": "讽刺的是美股次日即强劲反弹，但裸卖Put的无底洞保证金追缴已提前一天把他的基金彻底强平。",
+        "breachReason": "期权尾部风险疏漏：错认尼德霍夫1997爆仓交易",
+        "explanation": "尼德霍夫在1997年泰铢危机中抄底泰国银行股惨亏约50%后，孤注一掷裸卖大量标普500虚值看跌期权（Puts）；10月27日美股暴跌触发熔断，巨额保证金缺口导致其逾1.3亿美元基金被强平归零。"
+      },
+      "en": {
+        "question": "After losing half his fund buying plunging Thai bank stocks in summer 1997, what desperate high-risk trade completely wiped out Victor Niederhoffer during the October 27, 1997 U.S. stock plunge?",
+        "options": {
+          "A": "Buying leveraged Nikkei 225 calendar call spreads",
+          "B": "Selling massive naked out-of-the-money S&P 500 puts",
+          "C": "Shorting unhedged COMEX gold futures on margin",
+          "D": "Holding leveraged Russian GKO sovereign treasury bills"
+        },
+        "riskManagerHint": "Trying to earn back losses rapidly by collecting option premiums exposed him to unlimited downside during a 554-point Dow drop.",
+        "xrayTip": "Cruelly, equities rebounded sharply the very next day—but margin calls had already forced brokers to liquidate his $130M+ fund.",
+        "breachReason": "Short-Gamma Disaster Miss: Misidentified Niederhoffer's 1997 wipeout",
+        "explanation": "Attempting to recover from Thai baht/bank stock losses, Victor Niederhoffer sold large quantities of naked S&P 500 puts. When the Dow plunged 554 points (7.2%) on October 27, 1997, margin liquidations wiped out his fund right before the next-day rebound."
+      }
+    }
+  },
+  {
+    "id": "C05-040",
+    "tier": 8,
+    "category": "C05",
+    "correct": "D",
+    "fiftyFiftyKeep": ["D", "A"],
+    "retailPoll": { "A": 33, "B": 15, "C": 13, "D": 39 },
+    "keywords": ["Jim Simons", "Renaissance Technologies", "Hiring", "Scientists"],
+    "i18n": {
+      "zh-HK": {
+        "question": "吉姆・西蒙斯（Jim Simons）打造文藝復興科技大獎章基金嗰陣，點解刻意唔請傳統華爾街MBA同財經分析師，反而重金挖角天體物理學家、數學家同密碼破譯專家？",
+        "options": {
+          "A": "為咗符合美國SEC量化基金牌照對理科博士比例嘅硬性配額",
+          "B": "認為商學院MBA畢業生嘅固定底薪要求遠高於大學科學研究員",
+          "C": "基金只做長線地緣政治宏觀對賭，需要熟悉政府情報嘅專家",
+          "D": "避免受傳統金融敘事同主觀偏見干擾，純粹用科學方法挖掘統計訊號"
+        },
+        "riskManagerHint": "西蒙斯名言：「你可以教物理學家點樣做金融，但你冇辦法教金融人成為頂尖物理學家。」",
+        "xrayTip": "大獎章基金連美國國防分析研究所嘅密碼破譯同語音識別先驅（如Bob Mercer、Peter Brown）都照請。",
+        "breachReason": "量化哲學認知偏差：誤解文藝復興人才策略核心",
+        "explanation": "吉姆・西蒙斯刻意避開傳統華爾街MBA與財務分析師，專聘數學家、物理學家、密碼學與語音識別科學家，目的正是摒棄市場敘事與主觀偏見，用純統計建模從海量歷史數據中提煉微弱但可重複的交易訊號。"
+      },
+      "zh-CN": {
+        "question": "詹姆斯·西蒙斯（Jim Simons）打造文艺复兴科技大奖章基金时，为何刻意避开传统华尔街MBA与金融分析师，反而重金招募数学家、物理学家与密码破译专家？",
+        "options": {
+          "A": "为了满足美国SEC量化豁免牌照对理工科博士比例的强制要求",
+          "B": "认为名校MBA毕业生的固定底薪与奖金要求远高于科研人员",
+          "C": "基金专注长线地缘政治宏观博弈，需要熟悉外交情报的学者",
+          "D": "摆脱传统金融叙事与主观偏见，纯用科学方法提炼统计交易信号"
+        },
+        "riskManagerHint": "西蒙斯坚信：把顶尖科学家教会金融很简单，但把传统商科精英改造成数学大师几乎不可能。",
+        "xrayTip": "他甚至从IBM挖来语音识别与机器翻译先驱（如Peter Brown、Robert Mercer），把市场当成待破译的信号序列。",
+        "breachReason": "量化机构方法论误读：未理解文艺复兴跨界用人逻辑",
+        "explanation": "西蒙斯有意回避受传统华尔街思维定式束缚的MBA，招募数学、物理、密码学与语音识别领域科学家，从而以纯粹的数据建模和统计信号挖掘市场非随机规律。"
+      },
+      "en": {
+        "question": "Why did Jim Simons famously avoid hiring traditional Wall Street MBAs and financial analysts for Renaissance Technologies' Medallion Fund, recruiting physicists, mathematicians, and codebreakers instead?",
+        "options": {
+          "A": "To satisfy an SEC quantitative fund quota for STEM doctorates",
+          "B": "Because Wall Street MBAs demanded far higher fixed base salaries",
+          "C": "Because Medallion traded only long-term geopolitical macro themes",
+          "D": "To strip away financial bias and extract pure statistical signals"
+        },
+        "riskManagerHint": "Simons reasoned you can teach a brilliant scientist finance far more easily than you can teach a finance grad advanced math.",
+        "xrayTip": "Renaissance hired IBM speech-recognition and codebreaking pioneers to treat noisy price series like hidden statistical codes.",
+        "breachReason": "Quant Philosophy Error: Misunderstood Renaissance's hiring edge",
+        "explanation": "Jim Simons deliberately hired mathematicians, physicists, codebreakers, and speech-recognition scientists—not Wall Street MBAs—so teams would approach markets free of conventional narratives and extract repeatable statistical patterns."
+      }
+    }
+  },
+  {
+    "id": "C05-041",
+    "tier": 9,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "B"],
+    "retailPoll": { "A": 37, "B": 36, "C": 15, "D": 12 },
+    "keywords": ["Archegos", "Credit Suisse", "Nomura", "5.5 Billion"],
+    "i18n": {
+      "zh-HK": {
+        "question": "2021年3月Archegos爆倉引發華爾街「囚徒困境」大逃殺，高盛同摩根士丹利率先割肉走人；最後邊兩間反應最慢嘅全球投行吞下最慘重嘅首兩大虧損（分別約55億美元與約29億美元）？",
+        "options": {
+          "A": "瑞信（Credit Suisse）與野村控股（Nomura）",
+          "B": "瑞銀（UBS）與德意志銀行（Deutsche Bank）",
+          "C": "摩根大通（JPMorgan）與花旗集團（Citigroup）",
+          "D": "巴克萊銀行（Barclays）與滙豐控股（HSBC）"
+        },
+        "riskManagerHint": "其中瑞士嗰間老牌投行元氣大傷，兩年後更被迫由國內對手接管收購；另一間則係日本券商龍頭。",
+        "xrayTip": "瑞士嗰間銀行單獨蝕咗約55億美元，日本券商龍頭亦慘蝕約29億美元，而高盛幾乎全身而退。",
+        "breachReason": "主經紀商風控案例錯配：混淆Archegos最慘兩大苦主",
+        "explanation": "2021年3月Archegos違約後，高盛與摩根士丹利搶先透過大宗交易斬倉逃生；反應遲緩的瑞信（Credit Suisse）慘虧約55億美元（種下2023年被瑞銀收購的禍根），日本野村（Nomura）則錄得約29億美元虧損，位列前兩大苦主。"
+      },
+      "zh-CN": {
+        "question": "2021年3月Archegos爆仓引发华尔街“囚徒困境”大逃杀，高盛与摩根士丹利抢先清仓脱身；最后哪两家行动最慢的国际投行吞下前两大巨额亏损（分别约55亿与约29亿美元）？",
+        "options": {
+          "A": "瑞士信贷（Credit Suisse）与野村控股（Nomura）",
+          "B": "瑞士银行（UBS）与德意志银行（Deutsche Bank）",
+          "C": "摩根大通（JPMorgan）与花旗集团（Citigroup）",
+          "D": "巴克莱银行（Barclays）与汇丰控股（HSBC）"
+        },
+        "riskManagerHint": "最大苦主是一家总部在苏黎世的老牌投行（两年后被同国对手收购），第二大苦主则是日本券商巨头。",
+        "xrayTip": "这场风控惨败令瑞信单笔亏损约55亿美元，野村损失约29亿美元，合计占全部银行损失的大头。",
+        "breachReason": "投行危机史偏差：错配Archegos案最大两家受损银行",
+        "explanation": "在Archegos爆仓的斩仓竞速中，瑞士信贷因风控迟钝承受约55亿美元最大单行亏损（并重创其信用直至被瑞银合并），野村控股紧随其后亏损约29亿美元。"
+      },
+      "en": {
+        "question": "During the March 2021 Archegos liquidation prisoner's dilemma—after Goldman Sachs and Morgan Stanley exited early—which two global banks suffered the two largest losses (~$5.5B and ~$2.9B)?",
+        "options": {
+          "A": "Credit Suisse and Nomura",
+          "B": "UBS and Deutsche Bank",
+          "C": "JPMorgan and Citigroup",
+          "D": "Barclays and HSBC"
+        },
+        "riskManagerHint": "The hardest-hit Swiss giant never truly recovered before its 2023 rescue takeover; the runner-up is Japan's largest brokerage.",
+        "xrayTip": "While Goldman Sachs escaped largely unscathed by selling blocks first, these two slow movers absorbed ~$8.4B combined.",
+        "breachReason": "Counterparty Loss Error: Misidentified Archegos's worst-hit banks",
+        "explanation": "Credit Suisse lost roughly $5.5 billion (a crippling blow preceding its 2023 merger into UBS) and Japan's Nomura lost ~$2.9 billion after failing to unwind Archegos's Total Return Swaps ahead of faster rivals."
+      }
+    }
+  },
+  {
+    "id": "C05-042",
+    "tier": 9,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "A"],
+    "retailPoll": { "A": 37, "B": 14, "C": 36, "D": 13 },
+    "keywords": ["Hunt Brothers", "Silver Rule 7", "COMEX", "Liquidation Only"],
+    "i18n": {
+      "zh-HK": {
+        "question": "1980年1月7日，紐約商品交易所（COMEX）為咗瓦解亨特兄弟對白銀市場嘅逼倉壟斷，突然祭出著名嘅「白銀規則7號」（Silver Rule 7），核心措施係乜嘢？",
+        "options": {
+          "A": "直接宣布無限期暫停所有白銀期貨交易長達六個月",
+          "B": "強制沒收所有私人銀行保險庫內儲存嘅實物銀條",
+          "C": "大幅限制保證金開新多倉，強制市場轉入「只許平倉」模式",
+          "D": "由交易所行政規定白銀期貨最高結算價封頂於每盎司25美元"
+        },
+        "riskManagerHint": "交易所唔使停市，只要切斷槓桿買家開新倉嘅彈藥、只俾大家賣出平倉，多頭逼倉就會瞬間斷氣。",
+        "xrayTip": "「Liquidation-Only（只許平倉）」加大幅提高保證金，令亨特兄弟無法再借錢托價，最終釀成3月27日白銀星期四。",
+        "breachReason": "交易所風控干預誤解：未識別Silver Rule 7本質",
+        "explanation": "COMEX於1980年1月實施「白銀規則7號」（Silver Rule 7），嚴格限制槓桿保證金買盤並逐步推行「只許平倉」（Liquidation-Only），直接掐斷亨特兄弟的資金鏈，導致白銀由近50美元高位一路崩盤。"
+      },
+      "zh-CN": {
+        "question": "1980年1月7日，纽约商品交易所（COMEX）为瓦解亨特兄弟对白银市场的逼仓垄断，紧急出台著名的“白银规则7号”（Silver Rule 7），其核心手段是什么？",
+        "options": {
+          "A": "宣布无限期暂停全球白银期货市场交易长达六个月",
+          "B": "依法强制征用所有私人金库中存放的实物白银库存",
+          "C": "严控保证金开新多单，迫使市场转入“只许平仓”限制",
+          "D": "由交易所行政干预将白银期货封顶在每盎司25美元"
+        },
+        "riskManagerHint": "交易所通过单边拔掉多头加杠杆买盘的插头、只允许平仓离场，彻底摧毁了逼仓流动性。",
+        "xrayTip": "配合美联储沃尔克收紧信贷，这项“只许平仓（Liquidation-Only）”政策直接引爆两个月后的白银星期四。",
+        "breachReason": "交易所干预史错配：未掌握白银规则7号核心条款",
+        "explanation": "COMEX于1980年1月推出的“白银规则7号”大幅限制保证金买入并强制转入“只许平仓”（liquidation-only）模式，切断了亨特兄弟继续借钱抬价的能力，直接瓦解了白银逼仓。"
+      },
+      "en": {
+        "question": "What emergency measure known as 'Silver Rule 7' did COMEX enact in January 1980 to break the Hunt Brothers' leveraged corner on the silver market?",
+        "options": {
+          "A": "Suspending all silver futures trading indefinitely for six months",
+          "B": "Confiscating physical silver bars stored inside private vaults",
+          "C": "Restricting new margin buying and forcing liquidation-only trading",
+          "D": "Capping silver futures settlement prices strictly at $25/oz"
+        },
+        "riskManagerHint": "By cutting off leveraged new buyers while permitting only exits, the exchange drained the oxygen out of the squeeze.",
+        "xrayTip": "Paired with soaring margin requirements and Fed tightening, 'liquidation-only' rules crushed silver from ~$50 toward $10.80.",
+        "breachReason": "Exchange Intervention Miss: Misstated COMEX Silver Rule 7",
+        "explanation": "Enacted on January 7, 1980, COMEX's 'Silver Rule 7' severely restricted margin purchases of silver futures and moved trading to 'liquidation-only', cutting off leveraged demand and collapsing the Hunts' corner."
+      }
+    }
+  },
+  {
+    "id": "C05-043",
+    "tier": 9,
+    "category": "C05",
+    "correct": "B",
+    "fiftyFiftyKeep": ["B", "C"],
+    "retailPoll": { "A": 12, "B": 36, "C": 38, "D": 14 },
+    "keywords": ["Turtle Traders", "System 1", "System 2", "Donchian Breakout"],
+    "i18n": {
+      "zh-HK": {
+        "question": "喺理查德・丹尼斯傳授俾柯蒂斯・費思同傑瑞・帕克嘅原版海龜交易法則中，短線「系統一（System 1）」同長線「系統二（System 2）」嘅價格突破入場週期分別係幾多日？",
+        "options": {
+          "A": "系統一為 10 日突破；系統二為 30 日突破",
+          "B": "系統一為 20 日突破；系統二為 55 日突破",
+          "C": "系統一為 14 日突破；系統二為 50 日突破",
+          "D": "系統一為 21 日突破；系統二為 89 日突破"
+        },
+        "riskManagerHint": "系統一對應大約一個月嘅交易日數（四週），系統二則超過兩個半月，專防錯過超級大趨勢。",
+        "xrayTip": "佢哋嘅離場訊號亦唔對稱：系統一係10日反向突破平倉，系統二則係20日反向突破平倉。",
+        "breachReason": "經典系統參數誤記：錯配海龜雙系統入場週期",
+        "explanation": "原版海龜系統採用唐奇安通道雙系統：System 1以20日高低點突破入場（10日反向突破離場），System 2以55日高低點突破入場（20日反向突破離場），確保長短趨勢皆不漏接。"
+      },
+      "zh-CN": {
+        "question": "在理查德·丹尼斯传授给柯蒂斯·费思与杰瑞·帕克的原版海龟交易法则中，短线“系统一（System 1）”与长线“系统二（System 2）”的突破入场周期分别是多少天？",
+        "options": {
+          "A": "系统一为 10 日突破；系统二为 30 日突破",
+          "B": "系统一为 20 日突破；系统二为 55 日突破",
+          "C": "系统一为 14 日突破；系统二为 50 日突破",
+          "D": "系统一为 21 日突破；系统二为 89 日突破"
+        },
+        "riskManagerHint": "系统一恰好对应约四周的交易日，系统二作为大趋势保底网周期超过两个半月。",
+        "xrayTip": "原版离场周期同样不对称：系统一用10日反向突破离场，系统二用20日反向突破离场。",
+        "breachReason": "趋势系统参数错误：错记海龟法则经典突破天数",
+        "explanation": "海龟交易员同时运行两套突破系统：System 1采用20日高低点突破入场（10日反向突破离场），System 2采用55日高低点突破入场（20日反向突破离场）。"
+      },
+      "en": {
+        "question": "In the original Turtle Trading Rules taught to Curtis Faith and Jerry Parker, what were the exact breakout entry lookback periods for System 1 (short-term) and System 2 (long-term)?",
+        "options": {
+          "A": "10-day breakout for System 1; 30-day breakout for System 2",
+          "B": "20-day breakout for System 1; 55-day breakout for System 2",
+          "C": "14-day breakout for System 1; 50-day breakout for System 2",
+          "D": "21-day breakout for System 1; 89-day breakout for System 2"
+        },
+        "riskManagerHint": "System 1 approximates four trading weeks (one month), while System 2 serves as a longer failsafe exceeding two months.",
+        "xrayTip": "The matching trailing exits were asymmetric: 10-day opposite breakout for System 1 and 20-day opposite breakout for System 2.",
+        "breachReason": "System Spec Error: Misstated Turtle breakout lookback windows",
+        "explanation": "The original Turtle Trading Rules used two concurrent Donchian breakout systems: System 1 entered on a 20-day high/low breakout (10-day exit), while System 2 entered on a 55-day breakout (20-day exit)."
+      }
+    }
+  },
+  {
+    "id": "C05-044",
+    "tier": 9,
+    "category": "C05",
+    "correct": "D",
+    "fiftyFiftyKeep": ["D", "A"],
+    "retailPoll": { "A": 38, "B": 15, "C": 12, "D": 35 },
+    "keywords": ["London Whale", "CDX.NA.IG.9", "JPMorgan", "CDS Index"],
+    "i18n": {
+      "zh-HK": {
+        "question": "2012年摩根大通「倫敦鯨」布魯諾・伊克西爾（Bruno Iksil）造成約62億美元虧損，佢過度重倉並引發華爾街對沖基金集體圍剿嘅核心信用衍生品基準指數係邊隻？",
+        "options": {
+          "A": "ABX.HE 美國次級住宅按揭指數",
+          "B": "CMBX 商業按揭抵押證券指數",
+          "C": "iTraxx Crossover 歐洲高收益債指數",
+          "D": "CDX.NA.IG.9 北美投資級企業信用違約掉期指數"
+        },
+        "riskManagerHint": "呢隻合約係2007年推出、為期10年嘅北美投資級（IG）第9系列企業債CDS指數，並唔係樓按次貸指數。",
+        "xrayTip": "IG代表Investment Grade（投資級），NA代表North America（北美）；對沖基金（包括Saba Capital）睇穿摩根大通倉位過大反手狙擊。",
+        "breachReason": "信用衍生品識別錯誤：混淆倫敦鯨核心基準指數",
+        "explanation": "摩根大通倫敦CIO團隊在10年期北美投資級企業CDS指數「CDX.NA.IG.9」累積了遠超市場承載力的龐大倉位，遭Boaz Weinstein等對沖基金經理聯手反向狙擊，最終慘蝕約62億美元。"
+      },
+      "zh-CN": {
+        "question": "2012年摩根大通“伦敦鲸”布鲁诺·伊克西尔（Bruno Iksil）造成约62亿美元巨亏，其过度重仓并遭华尔街对冲基金联手围猎的核心信用衍生品基准指数是哪一个？",
+        "options": {
+          "A": "ABX.HE 美国次级住宅按揭指数",
+          "B": "CMBX 商业按揭抵押证券指数",
+          "C": "iTraxx Crossover 欧洲高收益债指数",
+          "D": "CDX.NA.IG.9 北美投资级企业信用违约互换指数"
+        },
+        "riskManagerHint": "该标的并非2008年的房贷次贷指数，而是涵盖北美投资级（IG）企业债的第9系列10年期CDS指数。",
+        "xrayTip": "缩写中NA代表北美、IG代表投资级；正是这个特定系列仓位严重偏离公允价值，引来对冲基金集体狙击。",
+        "breachReason": "信用市场基准错配：未识别伦敦鲸核心交易标的",
+        "explanation": "“伦敦鲸”事件的核心标的正是北美投资级企业CDS指数CDX.NA.IG.9。由于摩根大通CIO头寸大到扭曲市场定价，引发多家对冲基金反手逼仓，最终造成约62亿美元亏损。"
+      },
+      "en": {
+        "question": "Which specific credit derivatives benchmark index sat at the epicenter of JPMorgan 'London Whale' Bruno Iksil's ~$6.2 billion loss in 2012?",
+        "options": {
+          "A": "ABX.HE subprime residential mortgage index",
+          "B": "CMBX commercial mortgage-backed securities index",
+          "C": "iTraxx Crossover European high-yield index",
+          "D": "CDX.NA.IG.9 investment-grade corporate CDS index"
+        },
+        "riskManagerHint": "Unlike 2008's housing short, this was a 10-year Series 9 North American Investment Grade corporate credit index.",
+        "xrayTip": "Hedge funds including Saba Capital noticed Iksil's gargantuan position distorting IG Series 9 pricing and traded aggressively against him.",
+        "breachReason": "Credit Index Error: Misidentified the London Whale's core index",
+        "explanation": "Bruno Iksil built an oversized synthetic credit position concentrated in CDX.NA.IG.9 (the 10-year Series 9 North American Investment Grade CDS index), enabling rival hedge funds to trap JPMorgan for ~$6.2 billion."
+      }
+    }
+  },
+  {
+    "id": "C05-045",
+    "tier": 9,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "C"],
+    "retailPoll": { "A": 37, "B": 14, "C": 36, "D": 13 },
+    "keywords": ["BNF", "Takashi Kotegawa", "Mizuho", "J-Com"],
+    "i18n": {
+      "zh-HK": {
+        "question": "2005年12月8日，日本散戶神話「BNF」（小手川隆）憑住瑞穗證券喺東京證交所一單史詩級「烏龍指」（Fat-Finger）錯單一日狂賺約20億日圓，當時瑞穗究竟落錯咗點樣嘅盤？",
+        "options": {
+          "A": "原定以61萬日圓沽出1股J-Com，錯入成以1日圓沽出61萬股",
+          "B": "原定買入610張日經225期貨，錯入成掃貨61萬張期貨合約",
+          "C": "原定以1萬日圓沽出100股軟銀，錯入成以10日圓沽出10萬股",
+          "D": "系統誤將索尼首日掛牌全部造市買盤撤走令股價零成交插水"
+        },
+        "riskManagerHint": "交易員將「股數」同「價格」兩個輸入欄完全倒轉咗，結果沽出股數竟然高達公司總發行股數嘅41倍！",
+        "xrayTip": "更致命嘅係東京證交所軟件缺陷令瑞穗多次撤單失敗，最終瑞穗硬食逾400億日圓巨虧，BNF一役封神。",
+        "breachReason": "操作風險史誤判：混淆日本史上最著名烏龍指細節",
+        "explanation": "2005年12月8日，瑞穗證券交易員將「以61萬日圓沽出1股J-Com」誤輸為「以1日圓沽出61萬股」（遠超總發行股數14,500股），加上東證撤單系統故障，令27歲的BNF精準低位掃貨，單日斬獲逾20億日圓。"
+      },
+      "zh-CN": {
+        "question": "2005年12月8日，日本传奇散户“BNF”（小手川隆）凭借瑞穗证券在东京证交所的一笔史诗级“乌龙指”错单一日爆赚约20亿日元，当时瑞穗究竟下错了怎样的委托？",
+        "options": {
+          "A": "原定以61万日元卖出1股J-Com，错输成以1日元卖出61万股",
+          "B": "原定买入610手日经225期货，错输成扫货61万手期货合约",
+          "C": "原定以1万日元卖出100股软银，错输成以10日元卖出10万股",
+          "D": "系统误删索尼挂牌首日全部做市商买盘导致股价瞬间砸穿"
+        },
+        "riskManagerHint": "下单员把“卖出数量”与“委托价格”两栏彻底填反，导致抛单量超过该公司全部发行股本的40倍。",
+        "xrayTip": "东证撮合系统的漏洞导致瑞穗多次撤单失败，最终瑞穗巨亏超400亿日元，BNF由此一战成名。",
+        "breachReason": "交易所乌龙指史误差：错记J-Com错单数量与价格",
+        "explanation": "2005年12月8日，瑞穗证券本欲以61万日元卖出1股新上市的J-Com股票，却误输为以1日元卖出61万股且遭东证系统卡住无法撤单；27岁的BNF果断抄底，一日净赚逾20亿日元。"
+      },
+      "en": {
+        "question": "What legendary December 8, 2005 Mizuho Securities 'fat-finger' order on the Tokyo Stock Exchange allowed 27-year-old Japanese day trader Takashi Kotegawa ('BNF') to net over ¥2 billion in a day?",
+        "options": {
+          "A": "Selling 610,000 shares of J-Com at ¥1 instead of 1 share at ¥610,000",
+          "B": "Buying 610,000 Nikkei 225 futures instead of 610 contracts",
+          "C": "Selling 100,000 shares of SoftBank at ¥10 instead of ¥10,000",
+          "D": "Canceling all market-maker bids on Sony at the opening auction"
+        },
+        "riskManagerHint": "The dealer inverted the price and quantity fields on a newly listed stock, offering 41 times more shares than actually existed.",
+        "xrayTip": "A Tokyo Stock Exchange software bug blocked Mizuho's cancellation attempts, costing Mizuho over ¥40 billion.",
+        "breachReason": "Fat-Finger Lore Error: Misstated the J-Com typo parameters",
+        "explanation": "On December 8, 2005, a Mizuho dealer mistakenly entered an order to sell 610,000 shares of J-Com at ¥1 instead of 1 share at ¥610,000—and a TSE bug prevented cancellation. BNF bought heavily into the crash and netted >¥2 billion."
+      }
+    }
+  },
+  {
+    "id": "C05-046",
+    "tier": 10,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "D"],
+    "retailPoll": { "A": 13, "B": 13, "C": 36, "D": 38 },
+    "keywords": ["Richard Wyckoff", "Composite Man", "Accumulation", "Distribution"],
+    "i18n": {
+      "zh-HK": {
+        "question": "喺華爾街古典大師理查德・威科夫（Richard Wyckoff）嘅市場週期理論入面，佢提出嘅核心隱喻「綜合人」（Composite Man）係要教交易員點樣解讀走勢圖？",
+        "options": {
+          "A": "將全市場各個板塊ETF按等權重平均合成大市指數",
+          "B": "把上市公司市盈率同宏觀GDP數據整合成單一評分",
+          "C": "將所有量價波動視作由一位大型主力機構在幕後策劃嘅足跡",
+          "D": "統計散戶多空情緒調查比例以跟隨大多數人嘅順勢方向"
+        },
+        "riskManagerHint": "威科夫建議你將吸籌、拉升、派發同砸盤幻想成由一個精明大莊家精心編排嘅劇本。",
+        "xrayTip": "理解呢位假想機構操盤手嘅意圖，就係威科夫「彈簧震倉（Spring）」同「上衝回落（Upthrust）」分析嘅靈魂。",
+        "breachReason": "威科夫理論誤讀：未掌握「綜合人」核心分析視角",
+        "explanation": "理查德・威科夫提出「綜合人」（Composite Man）假設，要求交易員把市場一切價格與成交量變化視為單一大型機構操盤手在幕後完成吸籌（Accumulation）、拉升、派發（Distribution）與下跌的痕跡。"
+      },
+      "zh-CN": {
+        "question": "在华尔街古典大师理查德·威科夫（Richard Wyckoff）的市场周期理论中，他提出的核心隐喻“综合人”（Composite Man）旨在教交易员如何解读盘面？",
+        "options": {
+          "A": "将全市场各行业板块ETF按等权重合成基准综合指数",
+          "B": "把上市公司市盈率与宏观GDP增速整合成综合估值分",
+          "C": "将全部量价演变视作由一位大型主力机构幕后策划的足迹",
+          "D": "统计散户多空情绪调查比例以追随大多数人的顺势方向"
+        },
+        "riskManagerHint": "威科夫让你把吸筹、拉升、派发和砸盘想象成由一个深谋远虑的超级机构主导的剧本。",
+        "xrayTip": "看懂这位虚拟机构大鳄的意图，正是识别威科夫“弹簧效应（Spring）”与“上冲回落（Upthrust）”的关键。",
+        "breachReason": "量价派理论错解：混淆威科夫“综合人”概念",
+        "explanation": "威科夫用“综合人”（Composite Man）隐喻代表市场背后强大的机构合谋与大资金，教导交易员通过成交量与价格行为追踪其吸筹、拉升、派发与下跌的完整意图。"
+      },
+      "en": {
+        "question": "In Richard Wyckoff's market cycle methodology, what does his foundational 'Composite Man' metaphor instruct traders to do when reading price and volume?",
+        "options": {
+          "A": "Equal-weight every sector ETF into a synthetic composite index",
+          "B": "Blend corporate P/E multiples with quarterly GDP growth scores",
+          "C": "Study all market action as orchestrated by one institutional operator",
+          "D": "Track retail sentiment polls to align with majority crowd bets"
+        },
+        "riskManagerHint": "Wyckoff urged traders to view Accumulation, Markup, Distribution, and Markdown as the deliberate campaign of a single mastermind.",
+        "xrayTip": "Reading this imaginary big operator's footprints explains Wyckoff's Springs (shakeouts) and Upthrusts (bull traps).",
+        "breachReason": "Market Structure Error: Misinterpreted Wyckoff's Composite Man",
+        "explanation": "Richard Wyckoff's 'Composite Man' is a heuristic instructing traders to analyze all price and volume behavior as if a single large institutional operator were methodically accumulating, marking up, distributing, and marking down shares."
+      }
+    }
+  },
+  {
+    "id": "C05-047",
+    "tier": 10,
+    "category": "C05",
+    "correct": "B",
+    "fiftyFiftyKeep": ["B", "A"],
+    "retailPoll": { "A": 39, "B": 35, "C": 14, "D": 12 },
+    "keywords": ["Nassim Taleb", "Universa", "Tail Risk", "Black Swan"],
+    "i18n": {
+      "zh-HK": {
+        "question": "《黑天鵝》作者納西姆・塔雷伯（Nassim Nicholas Taleb）擔任顧問、由馬克・斯皮茨納格爾掌舵嘅Universa Investments，其標誌性尾部風險對沖策略屬於邊種資產結構？",
+        "options": {
+          "A": "每週持續沽出寬跨式期權收取穩定時間值（Theta）收益",
+          "B": "將極小比例資金配置深度價外認沽期權，博取崩盤時爆發式凸性回報",
+          "C": "以25倍回購槓桿長期運作市場中性債券配對套利",
+          "D": "百分百滿倉持有短期國庫券直至衰退指標正式確認"
+        },
+        "riskManagerHint": "佢哋甘願平時慢慢流少量「保險費」，但只要極端崩盤（如2020年3月）一殺到，回報就會呈指數級爆升。",
+        "xrayTip": "呢套設計對應塔雷伯嘅「槓鈴策略（Barbell Strategy）」：絕大部分資金放進安全或增長資產，極少部分買極端黑天鵝Put。",
+        "breachReason": "尾部風險配置誤解：錯將凸性避險同賣方收租混淆",
+        "explanation": "塔雷伯與斯皮茨納格爾打造的Universa尾部風險對沖模式，核心是用極小比例資金持續買入深度價外認沽期權（Far OTM Puts），平時承受微小保費損耗，卻在極端股災中斬獲數十倍凸性暴利以保護主組合。"
+      },
+      "zh-CN": {
+        "question": "《黑天鹅》作者纳西姆·塔勒布（Nassim Nicholas Taleb）担任顾问、由马克·斯皮茨纳格尔执掌的Universa Investments，其标志性尾部风险对冲策略采用哪种结构？",
+        "options": {
+          "A": "每周持续卖出宽跨式期权稳定收割时间价值（Theta）",
+          "B": "将极小比例资金配置深度虚值看跌期权，捕获崩盘凸性暴利",
+          "C": "动用25倍回购杠杆长期运行市场中性债券配对套利",
+          "D": "100%满仓持有短期国库券直至宏观衰退信号正式触发"
+        },
+        "riskManagerHint": "他们平时甘愿承受微小而可控的权利金损耗，专等极端恐慌与波动率飙升时爆发式收割。",
+        "xrayTip": "这种“有限小亏、无限大赚”的正凸性结构，与卖方裸卖期权“捡钢镚被压路机碾过”正好完全相反。",
+        "breachReason": "反脆弱风控误判：未掌握Universa尾部对冲机制",
+        "explanation": "Universa Investments的“黑天鹅”尾部风险对冲策略通过极小仓位买入深度虚值看跌期权，在常规牛市中支付小额保费，而在极端暴跌中收获惊人的正凸性暴利。"
+      },
+      "en": {
+        "question": "What core portfolio structure defines the famous 'Black Swan' tail-risk hedging strategy run by Mark Spitznagel and advised by Nassim Nicholas Taleb at Universa Investments?",
+        "options": {
+          "A": "Selling weekly short strangles to harvest steady theta decay",
+          "B": "Allocating a tiny slice to far-OTM puts for convex crash payoffs",
+          "C": "Running market-neutral bond convergence at 25:1 repo leverage",
+          "D": "Holding 100% Treasury bills until recession indicators flash"
+        },
+        "riskManagerHint": "They deliberately bleed small predictable premiums in calm markets to capture explosive nonlinear payoffs during violent crashes.",
+        "xrayTip": "Positive convexity from far out-of-the-money puts allows the rest of an investor's portfolio to stay aggressively invested.",
+        "breachReason": "Tail-Risk Design Error: Confused convex hedging with short-vol income",
+        "explanation": "Universa Investments allocates a tiny fraction of capital to far out-of-the-money puts—accepting small routine bleed in calm markets in exchange for explosive convex payoffs during extreme crashes like March 2020."
+      }
+    }
+  },
+  {
+    "id": "C05-048",
+    "tier": 10,
+    "category": "C05",
+    "correct": "D",
+    "fiftyFiftyKeep": ["D", "A"],
+    "retailPoll": { "A": 37, "B": 14, "C": 14, "D": 35 },
+    "keywords": ["Paul Tudor Jones", "Trader Documentary", "1929 Analog", "Peter Borish"],
+    "i18n": {
+      "zh-HK": {
+        "question": "喺1987年罕有曝光嘅PBS紀錄片《Trader》入面，保羅・都鐸・瓊斯同研究主管彼得・鮑里什（Peter Borish）將邊一年歷史股災嘅走勢圖疊加喺1987年美股圖表上，進而精準預警黑色星期一？",
+        "options": {
+          "A": "1973至1974年石油禁運熊市走勢",
+          "B": "1907年尼克博克信託銀行擠提週期",
+          "C": "1962年「甘迺迪滑坡」閃電熊市圖表",
+          "D": "1929年華爾街大崩盤前夕價格軌跡"
+        },
+        "riskManagerHint": "兩人發現1987年牛市末期嘅斜率同見頂節奏，與大蕭條前夕嗰場世紀股災幾乎如出一轍！",
+        "xrayTip": "佢哋當時喺辦公室牆上掛住兩張疊加曲線圖，連見頂到崩盤之間嘅交易日數都高度吻合。",
+        "breachReason": "歷史類比史盲點：錯配都鐸・瓊斯預警1987嘅參照年份",
+        "explanation": "在1987年紀錄片《Trader》中，保羅・都鐸・瓊斯與研究主管Peter Borish將1929年大崩盤前的道指走勢與1987年重疊比對，發現兩者結構高度同步，因而果斷提前部署做空並於10月19日黑色星期一大獲全勝。"
+      },
+      "zh-CN": {
+        "question": "在1987年著名的PBS纪录片《Trader》中，保罗·都铎·琼斯与研究主管彼得·博里什（Peter Borish）将哪一年的历史行情曲线叠加在1987年美股图表上，从而精准预判黑色星期一？",
+        "options": {
+          "A": "1973至1974年石油危机熊市走势",
+          "B": "1907年尼克博克信托恐慌崩盘周期",
+          "C": "1962年“肯尼迪滑坡”急速抛售图表",
+          "D": "1929年华尔街大崩盘前夕价格轨迹"
+        },
+        "riskManagerHint": "两人发现1987年加速赶顶的图形节奏，竟然与大萧条前夕那场世纪股灾惊人重合。",
+        "xrayTip": "办公室墙上的叠加走势图连顶部回调后的暴跌时间窗都几乎严丝合缝，堪称华尔街最著名图形类比。",
+        "breachReason": "经典纪录片史偏差：未识别都铎·琼斯的1987类比图表",
+        "explanation": "保罗·都铎·琼斯与彼得·博里什在1987年秋季将1929年华尔街大崩盘的走势图叠加在1987年美股图表上，敏锐捕捉到高度相似的见顶结构，成功提前重仓做空赢得黑色星期一。"
+      },
+      "en": {
+        "question": "In the famed 1987 PBS documentary 'Trader', which historical market chart did Paul Tudor Jones and research chief Peter Borish overlay onto 1987 equities to anticipate Black Monday?",
+        "options": {
+          "A": "The 1973–1974 Oil Embargo bear market",
+          "B": "The 1907 Knickerbocker Trust banking panic",
+          "C": "The 1962 Kennedy Slide sharp sell-off",
+          "D": "The 1929 Wall Street Crash price trajectory"
+        },
+        "riskManagerHint": "The uncanny chart overlay mapped 1987's parabolic blow-off directly onto the crash that ushered in the Great Depression.",
+        "xrayTip": "Borish's overlaid analog hung right on Tudor's trading-room wall, aligning peak-to-crash timing almost to the week.",
+        "breachReason": "Market Analog Error: Confused Tudor Jones's 1987 chart overlay",
+        "explanation": "Paul Tudor Jones and Peter Borish famously overlaid the 1929 stock market trajectory onto the 1987 rally—documented in the PBS film 'Trader'—anticipating the October 19, 1987 Black Monday collapse."
+      }
+    }
+  },
+  {
+    "id": "C05-049",
+    "tier": 10,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "B"],
+    "retailPoll": { "A": 35, "B": 39, "C": 14, "D": 12 },
+    "keywords": ["Jesse Livermore", "1907 Panic", "J.P. Morgan", "Short Selling"],
+    "i18n": {
+      "zh-HK": {
+        "question": "1907年10月華爾街金融恐慌期間，傑西・利佛摩（Jesse Livermore）凌厲沽空令股市流動性徹底枯竭、差啲拖垮整個交易所，邊位華爾街金融霸主親自派人傳話懇求佢「停止再沽」？",
+        "options": {
+          "A": "約翰・皮爾龐特・摩根（J.P. Morgan）",
+          "B": "約翰・洛克菲勒（John D. Rockefeller）",
+          "C": "科尼利厄斯・范德比爾特（Cornelius Vanderbilt）",
+          "D": "安德魯・卡內基（Andrew Carnegie）"
+        },
+        "riskManagerHint": "當時美國仲未成立美聯儲，正係呢位銀行界教父將所有銀行總裁反鎖喺佢圖書館度夾錢救市。",
+        "xrayTip": "呢次「單人迫令華爾街救世主開口求情」嘅傳奇載於《股票作手回憶錄》，利佛摩該役單日大賺逾百萬美元並反手抄底。",
+        "breachReason": "百年金融史錯配：混淆1907恐慌向利佛摩求情嘅巨頭",
+        "explanation": "1907年恐慌期間美國尚無中央銀行，銀行家J.P. Morgan獨挑大樑組織救市；眼見市場買盤近乎蒸發，他派代表懇求重倉做空的傑西・利佛摩停手，利佛摩順勢平倉反手做多，一役成名。"
+      },
+      "zh-CN": {
+        "question": "1907年10月华尔街金融恐慌期间，杰西·利弗莫尔（Jesse Livermore）猛烈做空令市场买盘枯竭，哪位华尔街金融霸主亲自派人传话恳求他“为了市场停止再空”？",
+        "options": {
+          "A": "约翰·皮尔庞特·摩根（J.P. Morgan）",
+          "B": "约翰·洛克菲勒（John D. Rockefeller）",
+          "C": "科尼利厄斯·范德比尔特（Cornelius Vanderbilt）",
+          "D": "安德鲁·卡内基（Andrew Carnegie）"
+        },
+        "riskManagerHint": "当时美联储尚未诞生，正是这位华尔街银行教父把银行家们锁在私人图书馆里筹资救市。",
+        "xrayTip": "这段经典往事详载于《股票大作手回忆录》，利弗莫尔不仅听从劝告停止砸盘，还趁低位反手大举抄底。",
+        "breachReason": "华尔街史细节偏差：错认1907恐慌劝停利弗莫尔的巨头",
+        "explanation": "1907年恐慌爆发时，充当非正式中央银行的J.P.摩根亲自派使者恳求利弗莫尔停止继续做空以免彻底摧毁纽交所；利弗莫尔顺势平空反多，在1907年一战赚得超百万美元。"
+      },
+      "en": {
+        "question": "During the Panic of October 1907—when Jesse Livermore's relentless short-selling nearly drained the New York Stock Exchange of all bids—which Wall Street titan sent an envoy pleading with him to stop shorting?",
+        "options": {
+          "A": "J.P. Morgan",
+          "B": "John D. Rockefeller",
+          "C": "Cornelius Vanderbilt",
+          "D": "Andrew Carnegie"
+        },
+        "riskManagerHint": "With no Federal Reserve yet in existence, this banking titan locked Wall Street CEOs in his private library to organize the bailout.",
+        "xrayTip": "Immortalized in 'Reminiscences of a Stock Operator', Livermore agreed to stop shorting and flipped long right at the panic bottom.",
+        "breachReason": "1907 Panic History Error: Misidentified the titan who halted Livermore",
+        "explanation": "Acting as America's de facto central bank during the Panic of 1907, J.P. Morgan sent a messenger asking Jesse Livermore to stop hammering bids; Livermore obliged, covered his shorts, and profited hugely on the rebound."
+      }
+    }
+  },
+  {
+    "id": "C05-050",
+    "tier": 10,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "B"],
+    "retailPoll": { "A": 13, "B": 39, "C": 35, "D": 13 },
+    "keywords": ["John Paulson", "Abacus 2007-AC1", "Subprime", "15 Billion"],
+    "i18n": {
+      "zh-HK": {
+        "question": "被財經記者寫成《史上最偉大交易》嘅對沖基金經理約翰・保爾森（John Paulson），2007年憑沽空美國次按為旗下基金豪賺約150億美元，當中引發高盛遭SEC重罰5.5億美元嘅合成CDO產品叫乜名？",
+        "options": {
+          "A": "Timberwolf 2007-1 夾層按揭債券",
+          "B": "Magnetar Constellation 合成信貸池",
+          "C": "Abacus 2007-AC1 合成債務抵押債券",
+          "D": "CDO-Squared Subprime Alpha 票據"
+        },
+        "riskManagerHint": "產品英文名直譯係古老計算工具「算盤」，保爾森曾參與挑選入池嘅高危次按資產並反手做空。",
+        "xrayTip": "SEC指控高盛未向買入該產品嘅歐洲投資者充分披露保爾森參與揀選空頭標的，2010年達成5.5億美元和解。",
+        "breachReason": "次按危機條款盲區：錯認保爾森與高盛爭議CDO代號",
+        "explanation": "約翰・保爾森在2007年透過CDS大舉做空次按豪賺約150億美元；其中與高盛合作的合成CDO「Abacus 2007-AC1」因保爾森參與挑選底層劣質按揭債券並做空，令高盛於2010年遭SEC處以5.5億美元罰款。"
+      },
+      "zh-CN": {
+        "question": "被誉为《史上最伟大交易》主角的对冲基金经理约翰·保尔森（John Paulson），2007年做空次贷为旗下基金豪赚约150亿美元，其中引发高盛被SEC重罚5.5亿美元的合成CDO叫什么？",
+        "options": {
+          "A": "Timberwolf 2007-1 夹层按揭债券",
+          "B": "Magnetar Constellation 合成信贷池",
+          "C": "Abacus 2007-AC1 合成债务抵押债券",
+          "D": "CDO-Squared Subprime Alpha 票据"
+        },
+        "riskManagerHint": "该系列产品的英文名称直译正是传统计算工具“算盘”，保尔森协助挑选了底层劣质次贷并反手做空。",
+        "xrayTip": "高盛因未向买入多头的机构充分披露保尔森深度介入标的筛选，于2010年向SEC支付了5.5亿美元和解金。",
+        "breachReason": "次贷危机案例误判：未识别高盛与保尔森Abacus丑闻",
+        "explanation": "2007年约翰·保尔森凭做空次贷为Paulson & Co.赚取约150亿美元；其中他协助筛选弱质次贷标的并做空的合成CDO产品“Abacus 2007-AC1”直接引发高盛5.5亿美元SEC和解案。"
+      },
+      "en": {
+        "question": "In 2007, John Paulson's hedge fund netted ~$15 billion shorting U.S. subprime mortgages ('The Greatest Trade Ever'). Which notorious Goldman Sachs synthetic CDO did Paulson help select so he could bet against it, later triggering a $550M SEC settlement?",
+        "options": {
+          "A": "Timberwolf 2007-1 Mezzanine CDO",
+          "B": "Magnetar Constellation Credit Pool",
+          "C": "Abacus 2007-AC1 Synthetic CDO",
+          "D": "CDO-Squared Subprime Alpha Note"
+        },
+        "riskManagerHint": "Its name comes from the ancient bead-frame counting device—and the SEC charged Goldman over failing to disclose Paulson's short role.",
+        "xrayTip": "Long investors lost roughly $1 billion when the hand-picked mortgage bonds imploded while Paulson's short side pocketed massive gains.",
+        "breachReason": "Subprime Forensics Miss: Confused Goldman's Abacus 2007-AC1 CDO",
+        "explanation": "John Paulson earned ~$15B for his funds in 2007 shorting subprime mortgages. One controversial vehicle—Goldman Sachs's synthetic CDO 'Abacus 2007-AC1', whose weak mortgage bonds Paulson helped pick while shorting—led to a $550M SEC fine for Goldman."
+      }
+    }
+  },
+  {
+    "id": "C05-051",
+    "tier": 11,
+    "category": "C05",
+    "correct": "B",
+    "fiftyFiftyKeep": ["B", "A"],
+    "retailPoll": { "A": 54, "B": 21, "C": 13, "D": 12 },
+    "keywords": ["David Ryan", "USIC", "1986", "Market Wizards"],
+    "i18n": {
+      "zh-HK": {
+        "question": "威廉・歐奈爾首席門徒大衛・瑞安（David Ryan）常被坊間吹捧為「1985至1987連續三屆全美投資大賽冠軍」，但根據《金融怪傑》同歷史賽績紀錄，佢1986年打出+160%回報實際攞到第幾名？",
+        "options": {
+          "A": "第 1 名，連續三年不敗完成三連霸紀錄",
+          "B": "第 2 名，喺1985與1987奪冠但1986屈居亞軍",
+          "C": "第 3 名，因違規動用期貨槓桿被扣減排名",
+          "D": "並列第 1 名，同馬丁・施瓦茨平分冠軍頭銜"
+        },
+        "riskManagerHint": "唔少營銷文案會順口講佢「三連冠」，但睇過原版《金融怪傑》訪談就會記得中間嗰年有人贏過佢。",
+        "xrayTip": "佢1985年（+161%）同1987年奪得第一，1986年雖然再翻1.6倍，但嗰年係屈居全場第二名。",
+        "breachReason": "大賽核查失準：誤信坊間二手文案未核對原檔戰績",
+        "explanation": "根據《金融怪傑》專訪與歷史賽績，大衛・瑞安確實在1985（+161%）、1986（+160%）、1987年連創三位數漲幅（三年複利約+1,379%），但1986年實際排名為第二名，僅於1985與1987年位列第一。"
+      },
+      "zh-CN": {
+        "question": "威廉·欧奈尔头号弟子大卫·瑞安（David Ryan）常被坊间称为“1985至1987连续三届全美投资锦标赛冠军”，但据《金融怪杰》与原始记录，他1986年斩获+160%实际获得第几名？",
+        "options": {
+          "A": "第 1 名，连续三年不败达成三连冠神话",
+          "B": "第 2 名，1985与1987夺冠但1986屈居亚军",
+          "C": "第 3 名，因违规使用期货杠杆被扣分降级",
+          "D": "并列第 1 名，与马丁·施瓦茨共享股票冠军"
+        },
+        "riskManagerHint": "很多网文会把他的三年翻倍战绩笼统写成“三连冠”，但原版《金融怪杰》明确记述了1986年的真实名次。",
+        "xrayTip": "瑞安在1985年（+161%）和1987年均居榜首，1986年虽大赚+160%仍排在第二位。",
+        "breachReason": "赛绩尽调疏漏：轻信市场传闻未核验一手档案",
+        "explanation": "根据杰克·施瓦格《金融怪杰》及历史赛果，大卫·瑞安在1985、1986、1987年连续三年录得三位数收益（累计约+1,379%），其中1985与1987年夺得第一，1986年以+160%屈居第二名。"
+      },
+      "en": {
+        "question": "William O'Neil's protégé David Ryan is often loosely cited as a 'three-time consecutive U.S. Investing Champion (1985–1987).' According to 'Market Wizards' and contest records, where did his +160% return in 1986 actually place?",
+        "options": {
+          "A": "1st place, completing an undefeated three-peat",
+          "B": "2nd place, finishing runner-up between 1985 and 1987 titles",
+          "C": "3rd place, penalized for excess futures margin use",
+          "D": "Tied for 1st place alongside Martin Schwartz"
+        },
+        "riskManagerHint": "Marketing blurbs love saying 'three straight wins,' yet Jack Schwager's original interview records an exact runner-up finish in the middle year.",
+        "xrayTip": "Ryan won 1st in 1985 (+161%) and 1st again in 1987, compounding ~1,379% over three years despite placing 2nd in 1986.",
+        "breachReason": "Track-Record Audit Fail: Accepted myth over primary records",
+        "explanation": "While David Ryan posted triple-digit gains three straight years (1985–1987, compounding ~1,379%), contemporary records and 'Market Wizards' confirm his +160% in 1986 placed 2nd—between his 1st-place titles in 1985 and 1987."
+      }
+    }
+  },
+  {
+    "id": "C05-052",
+    "tier": 11,
+    "category": "C05",
+    "correct": "D",
+    "fiftyFiftyKeep": ["D", "C"],
+    "retailPoll": { "A": 12, "B": 15, "C": 51, "D": 22 },
+    "keywords": ["Knight Capital", "Power Peg", "SMARS", "Deployment Error"],
+    "i18n": {
+      "zh-HK": {
+        "question": "2012年8月1日騎士資本（Knight Capital）喺45分鐘內慘蝕約4.4億美元，SEC調查報告揭露嘅真正技術底層根源係乜嘢？",
+        "options": {
+          "A": "境外黑客入侵紐交所撮合伺服器並植入惡意掃貨腳本",
+          "B": "交易員落單手誤將散戶限價單數量小數點錯移增大1,000倍",
+          "C": "彭博實時行情源數據損毀觸發全部8台伺服器無限止損追單",
+          "D": "工程師人手部署新碼漏更新第8台伺服器，重用標記激活2003年廢棄代碼"
+        },
+        "riskManagerHint": "罪魁禍首唔係外來黑客亦唔係外部行情源，而係內部人手抄寫部署少做咗八分之一。",
+        "xrayTip": "嗰段早於2003年棄用嘅「Power Peg」測試碼一直未刪除，因新系統重用咗同一個啟動旗標（Flag）而喺第8台舊機復活。",
+        "breachReason": "系統運維審計失效：誤判騎士資本代碼故障根因",
+        "explanation": "SEC調查確認，騎士資本工程師為對接紐交所RLP計劃人手部署SMARS路由代碼至8台伺服器時，遺漏了第8台；新代碼重用的旗標意外喚醒第8台上自2003年遺留的「Power Peg」廢棄測試碼，45分鐘內在154隻股票狂蝕約4.4億美元。"
+      },
+      "zh-CN": {
+        "question": "2012年8月1日骑士资本（Knight Capital）在45分钟内惨亏约4.4亿美元，美国SEC调查报告揭示的真正底层工程根因是什么？",
+        "options": {
+          "A": "境外黑客攻破纽交所撮合服务器并注入恶意刷单脚本",
+          "B": "交易员小数点录入失误将散户限价单数量放大1,000倍",
+          "C": "彭博实时行情源数据错乱触发全部8台服务器死循环追单",
+          "D": "工程师手动部署漏更第8台服务器，复用标记唤醒2003年废弃代码"
+        },
+        "riskManagerHint": "灾难并非源于外部黑客或行情源故障，而是极其低级的手动上线漏配与未清理历史死代码。",
+        "xrayTip": "原本早已废弃的2003年“Power Peg”测试模块仍留在第8台机器上，因新功能复用了同一个旧控制位被瞬间激活。",
+        "breachReason": "量化发布风控盲区：错判骑士资本事故工程根源",
+        "explanation": "SEC报告指出，骑士资本技术人员手动向8台SMARS路由服务器部署纽交所RLP新码时遗漏了第8台，而新版本复用的参数标志意外唤醒该机上2003年遗留的“Power Peg”废码，导致45分钟狂亏约4.4亿美元。"
+      },
+      "en": {
+        "question": "According to the SEC investigation, what exact engineering failure unleashed dormant 2003 'Power Peg' code across 154 NYSE stocks and cost Knight Capital ~$440 million in 45 minutes on August 1, 2012?",
+        "options": {
+          "A": "External hackers injected malicious scripts into NYSE matching servers",
+          "B": "A decimal fat-finger multiplied retail limit order quantities by 1,000x",
+          "C": "A corrupted Bloomberg price feed trapped all 8 servers in stop cascades",
+          "D": "Manual deployment updated 7 of 8 servers, letting a reused flag trigger dead code"
+        },
+        "riskManagerHint": "It wasn't a cyberattack or bad market data—one forgotten machine still held nine-year-old zombie test code.",
+        "xrayTip": "A technician manually copied new RLP router code onto seven SMARS servers and missed the eighth, where a repurposed flag reactivated 'Power Peg'.",
+        "breachReason": "Release Governance Fail: Misdiagnosed Knight Capital's root cause",
+        "explanation": "A Knight Capital technician manually deployed new SMARS router code to only 7 of 8 servers. On the un-updated 8th server, a repurposed flag triggered dormant 2003 'Power Peg' test code, racking up ~$440M in losses in 45 minutes."
+      }
+    }
+  },
+  {
+    "id": "C05-053",
+    "tier": 11,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "B"],
+    "retailPoll": { "A": 18, "B": 56, "C": 14, "D": 12 },
+    "keywords": ["Turtle Traders", "System 1", "Skip Rule", "Curtis Faith"],
+    "i18n": {
+      "zh-HK": {
+        "question": "根據柯蒂斯・費思公開嘅《原版海龜交易法則》，海龜喺執行短線「系統一（20日突破）」嗰陣有一條極反直覺嘅「過濾跳過規則（Skip Rule）」：喺邊種情況下必須跳過下一個20日突破訊號？",
+        "options": {
+          "A": "當該品種對上一次系統一突破訊號係「獲利交易」嗰陣",
+          "B": "當該品種對上一次系統一突破訊號係「虧損止損」嗰陣",
+          "C": "當該品種20日ATR波幅跌穿佢55日移動平均線嗰陣",
+          "D": "當帳戶已經喺唔同板塊同時持有兩張浮盈合約嗰陣"
+        },
+        "riskManagerHint": "同散戶「贏咗就乘勝追擊、輸咗就怕咗縮沙」完全相反！丹尼斯認為連贏兩次短線突破機率較低，反而剛止損完更易迎來大趨勢。",
+        "xrayTip": "即使跳過咗20日突破，一旦價格繼續強攻衝破55日線，系統二（無跳過規則）依然會強制兜底入場。",
+        "breachReason": "機械系統規則反轉：以散戶直覺誤讀海龜跳過濾網",
+        "explanation": "原版海龜系統一規定：如果該市場上一次20日突破（不論實際有否落單）本該是盈利的，就必須「跳過」下一次20日突破訊號；相反，若上一次是虧損，則必須執行下一次突破。若跳過後趨勢延續至55日突破，則由系統二強制補進。"
+      },
+      "zh-CN": {
+        "question": "根据柯蒂斯·费思公布的《原版海龟交易法则》，海龟执行短线“系统一（20日突破）”时有一条极反直觉的“过滤跳过规则（Skip Rule）”：在什么情况下必须跳过下一次20日突破？",
+        "options": {
+          "A": "当该品种上一次系统一突破信号是“盈利交易”时",
+          "B": "当该品种上一次系统一突破信号是“亏损止损”时",
+          "C": "当该品种20日ATR波动率跌破55日均值水平时",
+          "D": "当账户已在不同板块同时持有两笔浮盈头寸时"
+        },
+        "riskManagerHint": "它彻底反驳了散户“上把赚了就继续干、上把亏了就躲着走”的本能！突破系统往往在刚洗盘止损后迎来大行情。",
+        "xrayTip": "系统二（55日突破）没有任何跳过规则，专门防止被系统一过滤掉的信号演变成错过的大牛市。",
+        "breachReason": "量化规则误判：按直觉颠倒海龟系统一过滤条件",
+        "explanation": "原版海龟法则规定：若该品种前一次系统一（20日）突破是盈利的，则跳过下一次20日突破信号；若前一次是亏损的，则必须进场。若行情继续扩大至55日突破，系统二会无条件入场兜底。"
+      },
+      "en": {
+        "question": "In the Original Turtle Trading Rules published by Curtis Faith, under what counterintuitive condition were Turtles instructed to SKIP a valid System 1 (20-day) breakout signal?",
+        "options": {
+          "A": "Whenever the previous System 1 breakout in that market was a winner",
+          "B": "Whenever the previous System 1 breakout in that market was a loser",
+          "C": "Whenever 20-day ATR volatility fell below its 55-day moving average",
+          "D": "Whenever two unrelated sectors already held open winning units"
+        },
+        "riskManagerHint": "It directly flips retail instinct: Dennis believed consecutive short-term breakout winners were less likely than a big trend emerging right after a whipsaw loss.",
+        "xrayTip": "System 2 (55-day breakout) carried zero skip rule, ensuring Turtles never missed a monster trend after skipping a 20-day entry.",
+        "breachReason": "Filter Logic Inversion: Reversed Turtle System 1 skip rule",
+        "explanation": "The Turtle System 1 'Skip Rule' required skipping a 20-day breakout whenever the immediately preceding System 1 breakout in that market had been a winning trade—relying on System 2 (55-day breakout) as a failsafe if the skipped move turned massive."
+      }
+    }
+  },
+  {
+    "id": "C05-054",
+    "tier": 11,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "A"],
+    "retailPoll": { "A": 49, "B": 15, "C": 23, "D": 13 },
+    "keywords": ["Harry Markopolos", "Bernie Madoff", "OEX Options", "Open Interest"],
+    "i18n": {
+      "zh-HK": {
+        "question": "衍生品數學家哈里・馬科波洛斯（Harry Markopolos）早喺2000年就多次向美國SEC舉報麥道夫（Bernie Madoff）係龐氏騙局；佢憑邊個無可辯駁嘅市場微結構數學矛盾，第一時間踢爆麥道夫嘅「分裂行權價轉換」（Split-Strike Conversion）策略根本係作大？",
+        "options": {
+          "A": "麥道夫聲稱每年10%至12%穩定回報率遠高於標普500百年平均升幅",
+          "B": "1999至2000年間美國國庫券收益率為負數，令現金閒置期必然蝕錢",
+          "C": "對沖佢宣稱嘅龐大資產所需OEX標普100認沽期權合約數，竟超過全CBOE總未平倉合約量",
+          "D": "美國SEC法規明文禁止對沖基金同時持有藍籌正股與指數認沽期權"
+        },
+        "riskManagerHint": "馬科波洛斯只花幾個鐘就計完數：唔係回報高到唔可能，而係成個芝加哥期權交易所根本冇咁多張期權合約俾佢買！",
+        "xrayTip": "麥道夫聲稱買入藍籌股再買入價外OEX（標普100）Put做領口對沖，但CBOE全市場嘅OEX未平倉量（Open Interest）連佢宣稱規模嘅零頭都唔夠。",
+        "breachReason": "盡職調查邏輯盲點：忽略期權容量與未平倉量硬約束",
+        "explanation": "馬科波洛斯分析芝加哥期權交易所（CBOE）數據後發現，麥道夫宣稱靠買入藍籌股並配對買OEX認沽、賣OEX認購期權鎖定收益，但按其宣稱管理規模推算，所需OEX期權合約張數竟超過全交易所OEX總未平倉合約量（Open Interest），在物理上完全不可能存在。"
+      },
+      "zh-CN": {
+        "question": "衍生品数学家哈里·马科波洛斯（Harry Markopolos）早在2000年便多次向SEC举报麦道夫（Bernie Madoff）是庞氏骗局；他凭借哪一项铁证如山的微观数学矛盾，一眼识破麦道夫的“分拆行权价转换”策略纯属造假？",
+        "options": {
+          "A": "麦道夫宣称的年化10%至12%收益显著高于标普500历史长期均值",
+          "B": "1999至2000年美国短期国库券收益率为负，导致空仓期必然亏损",
+          "C": "对冲其宣称管理规模所需的OEX标普100看跌期权张数，竟超过CBOE全市场总持仓量",
+          "D": "美国SEC法规明令禁止私募基金同时持有蓝筹现货股票与股指看跌期权"
+        },
+        "riskManagerHint": "真正致命的不是10%的年化数字，而是流动性容量硬约束——整个交易所根本没有那么多期权合约可买！",
+        "xrayTip": "马科波洛斯核对CBOE的OEX期权未平仓合约（Open Interest）与场内做市商反馈，发现市场上根本没出现过麦道夫声称的天量成交。",
+        "breachReason": "策略容量尽调缺失：未能识别期权未平仓量硬核穿帮点",
+        "explanation": "2000年马科波洛斯仅用数小时便算出：要实现麦道夫宣称的“分拆行权价转换”策略，对冲其庞大资金所需的OEX（标普100）看跌期权数量将超过CBOE全市场OEX总未平仓合约量（Open Interest），且场内无人见过相关大单，铁证其纯属造假。"
+      },
+      "en": {
+        "question": "Whistleblower Harry Markopolos warned the SEC as early as 2000 that Bernie Madoff was running a Ponzi scheme. What hard market-microstructure impossibility first proved Madoff's claimed 'split-strike conversion' strategy was mathematically fake?",
+        "options": {
+          "A": "Madoff's claimed 10–12% annual returns exceeded the S&P 500's historical return",
+          "B": "U.S. Treasury bill yields in 1999–2000 were negative, making cash sweeps unprofitable",
+          "C": "Hedging Madoff's claimed AUM required more OEX put contracts than total CBOE open interest",
+          "D": "SEC rules prohibited funds from simultaneously holding blue-chip equities and index puts"
+        },
+        "riskManagerHint": "It wasn't that 10–12% returns were impossible—it was that the Chicago options exchange literally lacked enough contracts in existence.",
+        "xrayTip": "Markopolos checked CBOE Open Interest for OEX (S&P 100) puts and found Madoff would have needed more than 100% of all existing contracts.",
+        "breachReason": "Capacity Audit Failure: Missed Madoff's options open-interest proof",
+        "explanation": "Markopolos proved mathematically in 2000 that hedging Madoff's purported multi-billion-dollar equity baskets with OEX (S&P 100) index puts would have required more contracts than existed in total CBOE open interest—and no floor traders ever saw the orders."
+      }
+    }
+  },
+  {
+    "id": "C05-055",
+    "tier": 12,
+    "category": "C05",
+    "correct": "D",
+    "fiftyFiftyKeep": ["D", "B"],
+    "retailPoll": { "A": 12, "B": 53, "C": 16, "D": 19 },
+    "keywords": ["LTCM", "1998 Bailout", "Bear Stearns", "NY Fed"],
+    "i18n": {
+      "zh-HK": {
+        "question": "1998年9月紐約聯邦儲備銀行急召華爾街各大行合資36.25億美元拯救瀕臨爆倉嘅LTCM，但有一間投行——極具諷刺嘅係佢正正係LTCM最主要嘅清算經紀商——公開拒絕出錢參與救市，並種下日後同行唔肯救佢嘅心病，邊間？",
+        "options": {
+          "A": "高盛集團（Goldman Sachs）",
+          "B": "雷曼兄弟（Lehman Brothers）",
+          "C": "摩根士丹利（Morgan Stanley）",
+          "D": "貝爾斯登（Bear Stearns）"
+        },
+        "riskManagerHint": "呢間投行嘅行政總裁吉米・凱恩（Jimmy Cayne）當年強硬拒絕出錢；十年後嘅2008年3月，佢成為次按危機第一間倒下嘅華爾街五大投行。",
+        "xrayTip": "華爾街廣傳一個因果輪迴：當年呢間行唔肯夾錢救LTCM，令同行懷恨在心，到2008年3月佢自己資金鏈斷裂時被逼賤賣俾摩根大通。",
+        "breachReason": "華爾街恩怨史錯配：混淆1998拒救LTCM與2008破產投行",
+        "explanation": "1998年紐約聯儲組織14家大行注資36.25億美元接管LTCM時，身為LTCM主清算行的貝爾斯登（Bear Stearns）堅決拒絕出資（而雷曼兄弟當年實際有份出資1億美元），此舉令華爾街同行耿耿於懷。"
+      },
+      "zh-CN": {
+        "question": "1998年9月纽约联储急召华尔街各大投行联合注资36.25亿美元救助LTCM，但有一家巨头——讽刺的是它正是LTCM的主要清算经纪商——断然拒绝掏钱救市，它是哪一家？",
+        "options": {
+          "A": "高盛集团（Goldman Sachs）",
+          "B": "雷曼兄弟（Lehman Brothers）",
+          "C": "摩根士丹利（Morgan Stanley）",
+          "D": "贝尔斯登（Bear Stearns）"
+        },
+        "riskManagerHint": "这家投行当年强硬拒绝出资，十年后的2008年3月成为次贷危机中率先崩盘并被贱卖给摩根大通的五大投行之一。",
+        "xrayTip": "不少人会误猜2008年破产的雷曼兄弟，但雷曼1998年其实掏了1亿美元，唯一硬顶不掏钱的清算行是另一家。",
+        "breachReason": "投行危机史错判：混淆雷曼兄弟与贝尔斯登1998立场",
+        "explanation": "1998年纽约联储牵头救助LTCM时，雷曼兄弟、高盛与摩根士丹利均参与出资，唯独担任LTCM主清算经纪商的贝尔斯登（Bear Stearns）拒绝出钱参与财团救助。"
+      },
+      "en": {
+        "question": "When the New York Fed convened Wall Street's biggest banks in September 1998 to contribute $3.625 billion to rescue LTCM, which major firm—ironically LTCM's primary clearing broker—notoriously refused to put up rescue cash?",
+        "options": {
+          "A": "Goldman Sachs",
+          "B": "Lehman Brothers",
+          "C": "Morgan Stanley",
+          "D": "Bear Stearns"
+        },
+        "riskManagerHint": "Lehman Brothers actually chipped in $100M in 1998; the holdout firm was the first major investment bank to collapse a decade later in March 2008.",
+        "xrayTip": "CEO Jimmy Cayne's refusal bred lingering Wall Street resentment that echoed when this exact bank ran dry in March 2008.",
+        "breachReason": "Crisis Syndicate Error: Confused Bear Stearns with Lehman Brothers",
+        "explanation": "Bear Stearns—despite serving as LTCM's primary clearing broker—famously refused to join the 14-bank $3.625 billion rescue consortium in September 1998 (whereas Lehman Brothers, Goldman, and Morgan Stanley all contributed)."
+      }
+    }
+  },
+  {
+    "id": "C05-056",
+    "tier": 12,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "C"],
+    "retailPoll": { "A": 19, "B": 13, "C": 55, "D": 13 },
+    "keywords": ["Amaranth Advisors", "Brian Hunter", "Widowmaker", "March April Spread"],
+    "i18n": {
+      "zh-HK": {
+        "question": "2006年9月，Amaranth Advisors明星交易員Brian Hunter喺被期貨界稱為「寡婦製造者（Widowmaker）」嘅天然氣跨期價差押注中輸掉約65億美元，佢重倉做闊嘅究竟係邊兩個合約月份價差？",
+        "options": {
+          "A": "買入3月合約、沽空4月合約（賭冬末庫存見底令3月急升）",
+          "B": "買入7月合約、沽空8月合約（賭盛夏冷氣用電高峰推升氣價）",
+          "C": "買入1月合約、沽空12月合約（賭聖誕寒潮帶動隆冬取暖缺口）",
+          "D": "沽空3月合約、買入4月合約（賭春季過剩反轉冬季合約溢價）"
+        },
+        "riskManagerHint": "北美天然氣取暖儲氣季喺3月尾正式結束、4月踏入注氣淡季，呢道「冬春交界斷層」正係期貨界最兇險嘅跨期價差。",
+        "xrayTip": "佢大舉做多冬末3月、沽空春初4月，賭寒冬抽乾庫存會拉大兩月價差；結果暖冬加高庫存令3/4月價差瞬間崩塌。",
+        "breachReason": "能源跨期結構誤讀：錯判「寡婦製造者」真正合約月份",
+        "explanation": "北美天然氣期貨中，3月為冬季取暖季尾聲、4月為春季注氣季開端，兩者間的March/April價差因對天氣與庫存極端敏感而被稱為「寡婦製造者（Widowmaker）」。Brian Hunter重倉做多3月/做空4月，在2006年9月價差暴跌中慘虧約65億美元。"
+      },
+      "zh-CN": {
+        "question": "2006年9月，Amaranth Advisors明星交易员Brian Hunter在被称为“寡妇制造者（Widowmaker）”的天然气跨期价差上巨亏约65亿美元，他重仓押注走阔的究竟是哪两个月份合约？",
+        "options": {
+          "A": "做多3月合约、做空4月合约（赌冬末库存告急拉高3月溢价）",
+          "B": "做多7月合约、做空8月合约（赌盛夏制冷用电高峰拉升气价）",
+          "C": "做多1月合约、做空12月合约（赌岁末寒潮引发隆冬供暖缺口）",
+          "D": "做空3月合约、做多4月合约（赌春季过剩反转冬季高溢价）"
+        },
+        "riskManagerHint": "北美天然气冬季采暖提取期在3月底收官、4月切换为淡季注气期，正是这个跨季断层造就了史上最凶险的价差。",
+        "xrayTip": "Hunter巨量做多3月并做空4月赌价差走阔，一旦气象转暖且储气库充裕，3月溢价雪崩式坍塌直接团灭基金。",
+        "breachReason": "能源期权期货结构盲区：错配“寡妇制造者”合约月份",
+        "explanation": "天然气的“寡妇制造者”特指冬末3月与春初4月的跨期价差（March/April spread）。Brian Hunter极度重仓做多3月/做空4月赌价差扩大，却因暖冬预期和高库存遭遇价差崩盘，数周内亏掉约65亿美元。"
+      },
+      "en": {
+        "question": "In September 2006, Brian Hunter lost ~$6.5 billion at Amaranth Advisors betting massively that natural gas's infamous 'widowmaker' calendar spread would widen. Which exact contract spread did he load up on?",
+        "options": {
+          "A": "Long March / Short April futures (betting late-winter depletion spikes March)",
+          "B": "Long July / Short August futures (betting peak summer cooling demand)",
+          "C": "Long January / Short December futures (betting holiday freeze shortages)",
+          "D": "Short March / Long April futures (betting spring surplus inverts winter)"
+        },
+        "riskManagerHint": "March marks the brutal end of U.S. winter storage withdrawals while April begins spring storage injections—creating a cliff between consecutive months.",
+        "xrayTip": "Hunter bet overwhelmingly that late-winter scarcity would blow out March over April; mild weather and brimming inventories crushed the spread.",
+        "breachReason": "Calendar Spread Error: Misidentified the natural gas 'widowmaker'",
+        "explanation": "The natural gas 'widowmaker' is the March/April calendar spread spanning the end of winter withdrawals (March) and start of spring injections (April). Brian Hunter's massive long March / short April bets collapsed in September 2006, wiping out ~$6.5B."
+      }
+    }
+  },
+  {
+    "id": "C05-057",
+    "tier": 12,
+    "category": "C05",
+    "correct": "B",
+    "fiftyFiftyKeep": ["B", "A"],
+    "retailPoll": { "A": 57, "B": 17, "C": 14, "D": 12 },
+    "keywords": ["Flash Crash", "2010", "Waddell & Reed", "Navinder Sarao"],
+    "i18n": {
+      "zh-HK": {
+        "question": "雖然倫敦交易員納溫德・薩勞（Navinder Sarao）嘅約2億美元幌騙（Spoofing）假單加劇咗盤口脆弱性，但根據美國CFTC與SEC聯合報告，真正首先觸發2010年5月6日「閃電崩盤」骨牌效應嘅機構大單係乜嘢？",
+        "options": {
+          "A": "薩勞獨自掛出嘅高頻幌騙賣單直接砸穿道指近1,000點",
+          "B": "基金Waddell & Reed演算法不限價時猛拋41億美元期指",
+          "C": "花旗交易員手誤喺紐交所拋售160億美元寶潔（P&G）正股",
+          "D": "騎士資本Power Peg路由失靈向芝商所狂轟錯誤期貨買盤"
+        },
+        "riskManagerHint": "好多散戶以為係倫敦睡房散戶靠一己之力砸崩華爾街，其實主爆點係一間美國傳統基金用錯演算法20分鐘內猛掟75,000張合約！",
+        "xrayTip": "嗰套演算法只按成交量比例（9%）機械沽貨，完全唔理價位同流動性，20分鐘砸出41億美元E-mini S&P 500空單，觸發高頻造市商集體抽走流動性。",
+        "breachReason": "微結構歸因偏差：誇大薩勞單人作用忽略41億美元機構拋盤",
+        "explanation": "根據CFTC/SEC官方調查，2010年5月6日閃崩的原始主觸發點是堪薩斯共同基金Waddell & Reed執行的一套未設價格與時間上限的演算法，20分鐘內向已偏脆弱的市場傾瀉41億美元（75,000張）E-mini S&P 500期貨賣單；薩勞的幌騙則加劇了盤口失衡。"
+      },
+      "zh-CN": {
+        "question": "尽管伦敦交易员纳温德·萨劳（Navinder Sarao）约2亿美元的幌骗假单加剧了盘口脆弱性，但根据美国CFTC与SEC联合报告，真正率先引爆2010年5月6日“闪电崩盘”的机构大单是什么？",
+        "options": {
+          "A": "纳温德·萨劳独自挂出的自动化幌骗假单直接把道指砸崩近1,000点",
+          "B": "堪萨斯共同基金Waddell & Reed算法无视价格与时间限制抛售41亿美元E-mini期货",
+          "C": "花旗交易员在纽交所乌龙指错卖价值160亿美元宝洁（P&G）现货股票",
+          "D": "骑士资本Power Peg路由故障向芝商所疯狂轰炸错误标普期货买单"
+        },
+        "riskManagerHint": "媒体爱渲染“卧室宅男一人砸崩美股”，但监管报告点出的最初核弹，是一家传统共同基金20分钟狂砸7.5万手期指。",
+        "xrayTip": "该执行算法仅盯住市场成交量占比（9%）死板出货、完全忽略价格冲击，结果和高频做市商撤单形成死亡螺旋。",
+        "breachReason": "闪崩溯源失真：轻信八卦标题忽略41亿美元核心触发单",
+        "explanation": "美国CFTC/SEC联合报告认定，2010年5月6日闪崩的首要触发源是Waddell & Reed动用无价格/时间限制的执行算法，在20分钟内向市场倾倒41亿美元（75,000手）E-mini标普500期货；萨劳的幌骗行为则进一步恶化了盘口流动性。"
+      },
+      "en": {
+        "question": "While Navinder Sarao's ~$200M in spoof orders worsened order-book fragility, what institutional trade did the CFTC/SEC investigation identify as the primary initial trigger of the May 6, 2010 Flash Crash?",
+        "options": {
+          "A": "Navinder Sarao's bedroom spoofing algo single-handedly crashing the Dow 1,000 points",
+          "B": "Mutual fund Waddell & Reed's algo dumping $4.1B of E-mini futures without price or time limits",
+          "C": "A Citigroup dealer's fat-finger sale of $16B in Procter & Gamble shares on the NYSE",
+          "D": "Knight Capital's malfunctioning Power Peg router flooding CME E-mini order books"
+        },
+        "riskManagerHint": "Tabloids loved blaming one bedroom trader, yet the joint regulator report pinpointed a 75,000-contract mutual-fund sell program executed in 20 minutes.",
+        "xrayTip": "The execution algorithm targeted 9% of trading volume regardless of price or depth, igniting a hot-potato feedback loop among HFT firms.",
+        "breachReason": "Microstructure Attribution Error: Overstated Sarao as sole crash trigger",
+        "explanation": "The joint CFTC/SEC report identified Kansas mutual fund Waddell & Reed's automated execution algorithm—selling $4.1 billion (75,000 contracts) of E-mini S&P 500 futures in 20 minutes without price or time limits—as the primary initial trigger of the May 6, 2010 Flash Crash, exacerbated by Sarao's spoofing."
+      }
+    }
+  },
+  {
+    "id": "C05-058",
+    "tier": 12,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "B"],
+    "retailPoll": { "A": 15, "B": 49, "C": 21, "D": 15 },
+    "keywords": ["FTX", "Alameda Research", "allow_negative", "65 Billion"],
+    "i18n": {
+      "zh-HK": {
+        "question": "喺SBF（Sam Bankman-Fried）刑事審訊中，FTX聯合創辦人Gary Wang作證披露交易所撮合引擎底層到底埋咗邊個秘密後門，令Alameda Research可以瘋狂挪用數十億美元客戶資金而完全唔會觸發自動強平（Auto-Liquidation）？",
+        "options": {
+          "A": "以太坊FTT質押合約存在未修補嘅重入攻擊漏洞（Reentrancy Bug）",
+          "B": "接入咗偽造嘅第三方鏈下儲備證明（Proof-of-Reserves）審計API介面",
+          "C": "代碼寫死專屬「allow_negative」旗標配650億美元秘密信貸額度豁免強平",
+          "D": "冷錢包多重簽名私鑰外洩導致客戶穩定幣遭離岸黑客跨鏈抽乾"
+        },
+        "riskManagerHint": "普通散戶喺FTX輸到保證金歸零即刻被系統斬倉，但Alameda帳戶被核心工程師硬編碼開咗「無限負數特權」。",
+        "xrayTip": "法庭證詞顯示FTX引擎內直接為Alameda開啟負餘額豁免並配予高達650億美元信貸上限，繞過所有風險控制引擎。",
+        "breachReason": "交易所底層風控誤讀：未識別FTX代碼級挪用後門",
+        "explanation": "根據FTX聯合創辦人Gary Wang在SBF庭審上的證詞，FTX撮合與風控代碼中專門為Alameda Research寫入了「allow_negative」負餘額特權及高達650億美元的秘密信貸額度，令其完全豁免自動強平並直接抽乾客戶存款。"
+      },
+      "zh-CN": {
+        "question": "在SBF（Sam Bankman-Fried）刑事审判中，FTX联合创始人Gary Wang出庭作证揭露了交易所底层究竟埋着什么秘密后门，使Alameda Research得以肆意抽走数十亿美元客户资金却永不触发自动强平？",
+        "options": {
+          "A": "以太坊链上FTT质押合约存在未修复的重入攻击漏洞（Reentrancy）",
+          "B": "接入了伪造的第三方链下储备金证明（Proof-of-Reserves）审计接口",
+          "C": "代码内置专属“allow_negative”标志与650亿美元秘密授信豁免强平",
+          "D": "冷钱包多签私钥遭内部泄露导致客户稳定币被离岸地址盗取"
+        },
+        "riskManagerHint": "普通用户在FTX保证金不足会瞬间强平，唯有Alameda账户在代码层被硬编码赋予“允许无限负余额”的特权。",
+        "xrayTip": "法庭证词证实，这套硬编码豁免搭配高达650亿美元的隐藏信贷额度，彻底绕开了FTX的风控清算引擎。",
+        "breachReason": "加密风控取证失误：混淆链上漏洞与FTX中心化代码后门",
+        "explanation": "FTX联合创始人Gary Wang在庭审中证实，FTX底层代码专门为Alameda设置了“allow_negative”负余额权限并配备高达650亿美元的秘密信用额度，使其免于自动强平并无限挪用客户存款。"
+      },
+      "en": {
+        "question": "During Sam Bankman-Fried's criminal trial, what hidden software backdoor inside FTX's core engine did co-founder Gary Wang testify allowed Alameda Research to drain billions in customer deposits without ever triggering auto-liquidation?",
+        "options": {
+          "A": "An unpatched Ethereum reentrancy bug inside FTT staking smart contracts",
+          "B": "A forged third-party Proof-of-Reserves API masking exchange liabilities",
+          "C": "An 'allow_negative' code flag paired with a secret $65B credit line",
+          "D": "A compromised cold-wallet multi-sig key draining stablecoins offshore"
+        },
+        "riskManagerHint": "Regular retail traders got liquidated instantly at zero margin, while Alameda had hardcoded immunity written straight into FTX's risk engine.",
+        "xrayTip": "Court testimony revealed this hidden balance privilege granted Alameda a staggering $65 billion secret line of credit drawn from customer funds.",
+        "breachReason": "Exchange Forensics Error: Missed FTX's hardcoded backdoor",
+        "explanation": "FTX co-founder Gary Wang testified that FTX's codebase included an 'allow_negative' privilege and a secret $65 billion credit line exclusively for Alameda Research, exempting it from automatic liquidation while draining customer deposits."
+      }
+    }
+  },
+  {
+    "id": "C05-059",
+    "tier": 13,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "B"],
+    "retailPoll": { "A": 18, "B": 56, "C": 16, "D": 10 },
+    "keywords": ["Medallion Fund", "5% Management", "44% Performance", "Fee Structure"],
+    "i18n": {
+      "zh-HK": {
+        "question": "文藝復興科技旗下大獎章基金（Medallion Fund）喺1988至2018年間稅費前年化毛回報約66%、扣費後淨回報約39%；呢高達27個百分點嘅收費差距，正源自佢巔峰期向投資者收取邊套堪稱華爾街史上最貴嘅費率？",
+        "options": {
+          "A": "5% 年度管理費 ＋ 44% 績效分紅費",
+          "B": "2% 年度管理費 ＋ 20% 績效分紅費",
+          "C": "3% 年度管理費 ＋ 30% 績效分紅費",
+          "D": "0% 年度管理費 ＋ 50% 績效分紅費"
+        },
+        "riskManagerHint": "佢嘅收費遠超傳統對沖基金「2 and 20」標準，單計業績抽成已接近一半，扣完費依然令全華爾街望塵莫及！",
+        "xrayTip": "由早期嘅5%/20%一路加到5%/36%，最後去到極致嘅「5%管理費＋44%業績分成」，係66%毛回報折合成39%淨回報嘅數學原因。",
+        "breachReason": "基金費率常識盲區：誤套傳統「2/20」對沖基金費率",
+        "explanation": "大獎章基金憑藉無可匹敵的阿爾法收益，最終將費率調高至驚人的「5%管理費＋44%業績分成」（華爾街常規僅為2%/20%）；即便如此，1988至2018年間扣費後年化淨回報仍高達約39%。"
+      },
+      "zh-CN": {
+        "question": "文艺复兴科技大奖章基金（Medallion Fund）在1988至2018年间费前年化毛收益约66%、费后净收益约39%；这高达27个百分点的费差，源于其巅峰期收取的哪套华尔街史上最高昂费率？",
+        "options": {
+          "A": "5% 年度管理费 ＋ 44% 业绩提成费",
+          "B": "2% 年度管理费 ＋ 20% 业绩提成费",
+          "C": "3% 年度管理费 ＋ 30% 业绩提成费",
+          "D": "0% 年度管理费 ＋ 50% 业绩提成费"
+        },
+        "riskManagerHint": "它彻底打破了传统对冲基金“2+20”的行业惯例，业绩提成一路上调到逼近利润一半，却依然一票难求。",
+        "xrayTip": "用简单算术核验：66%毛收益扣掉5%管理费剩61%，再被抽走近44%提成，扣费净收益正好落在约39%附近。",
+        "breachReason": "机构费率模型失误：错套常规“2+20”忽略大奖章超高费差",
+        "explanation": "文艺复兴科技大奖章基金巅峰期收取业界最高的5%管理费与44%业绩提成（由早期5%/20%与5%/36%逐步上调），这解释了其1988至2018年约66%毛收益与约39%净收益间的巨大差额。"
+      },
+      "en": {
+        "question": "Between 1988 and 2018, Renaissance Technologies' Medallion Fund averaged ~66% gross annual returns but ~39% net. What jaw-dropping peak fee structure accounted for that massive 27-point fee drag?",
+        "options": {
+          "A": "5% management fee and 44% performance fee",
+          "B": "2% management fee and 20% performance fee",
+          "C": "3% management fee and 30% performance fee",
+          "D": "0% management fee and 50% performance fee"
+        },
+        "riskManagerHint": "Do the quick math on 66% gross dropping all the way to 39% net—the industry-standard '2 and 20' could never explain that wide a gap.",
+        "xrayTip": "Medallion gradually hiked fees from 5%/20% to 5%/36% and eventually to Wall Street's steepest split: 5% fixed plus 44% of profits.",
+        "breachReason": "Fee Math Oversight: Assumed standard '2 and 20' hedge fund fees",
+        "explanation": "Medallion eventually charged an astonishing 5% management fee and 44% performance fee—more than double Wall Street's '2 and 20'—turning ~66% average gross returns into ~39% net from 1988 to 2018."
+      }
+    }
+  },
+  {
+    "id": "C05-060",
+    "tier": 13,
+    "category": "C05",
+    "correct": "D",
+    "fiftyFiftyKeep": ["D", "A"],
+    "retailPoll": { "A": 52, "B": 17, "C": 13, "D": 18 },
+    "keywords": ["Jérôme Kerviel", "Société Générale", "49.9 Billion", "Notional"],
+    "i18n": {
+      "zh-HK": {
+        "question": "2008年1月法國興業銀行強制平倉凱維埃爾（Jérôme Kerviel）嘅違規倉位後最終實質蝕咗49億歐元；但喺銀行發現一刻，呢位初級交易員暗中持有嘅未對沖歐洲股指期貨「名義總敞口（Notional Exposure）」竟然去到幾驚人嘅地步？",
+        "options": {
+          "A": "約 49 億歐元，正好等同最終錄得嘅實際平倉虧損額",
+          "B": "約 150 億歐元，大約相當於法國興業銀行核心資本嘅三分之一",
+          "C": "約 1,200 億歐元，主要透過合成美國次按CDO互換構建",
+          "D": "約 499 億歐元，竟然超過咗法國興業銀行整間公司嘅總市值"
+        },
+        "riskManagerHint": "千祈唔好將「最終虧損49億」當成「倉位總值」！期貨大約10%跌幅就足以令接近十倍體量嘅單邊多頭蝕掉49億。",
+        "xrayTip": "一個年薪唔夠十萬歐元嘅31歲初級交易員，竟然偷偷揸住近500億歐元單邊歐股期指多倉，總值仲貴過佢成間銀行市值！",
+        "breachReason": "名義敞口與虧損混淆：嚴重低估凱維埃爾真實槓桿體量",
+        "explanation": "凱維埃爾最終令法興虧損49億歐元，但被揭發時其未對沖的歐元區斯托克50、DAX及富時100期貨名義總多倉高達約499億歐元（近500億歐元），甚至超過法國興業銀行當時整間上市銀行的總市值。"
+      },
+      "zh-CN": {
+        "question": "2008年1月法国兴业银行强平凯维埃尔（Jérôme Kerviel）的违规头寸后最终实亏49亿欧元；但在事发被查出那一刻，这位初级交易员暗中持有的未对冲欧洲股指期货“名义总敞口”竟然高达多少？",
+        "options": {
+          "A": "约 49 亿欧元，正好等同于银行最终确认的平仓亏损额",
+          "B": "约 150 亿欧元，大致相当于法国兴业银行核心资本的三分之一",
+          "C": "约 1,200 亿欧元，主要通过合成美国次贷CDO互换堆叠",
+          "D": "约 499 亿欧元，甚至超过了法国兴业银行整家公司的总市值"
+        },
+        "riskManagerHint": "切勿把“实现亏损49亿”和“名义持仓规模”画等号！股指期货10%左右的回撤，对应背后十倍体量的单边多头。",
+        "xrayTip": "这位31岁的初级交易员靠伪造反向对冲单，硬是在系统里藏起了近500亿欧元单边欧股期指，规模超过母行全部市值。",
+        "breachReason": "名义本金风控盲点：混淆平仓亏损额与真实名义敞口",
+        "explanation": "凯维埃尔被查出时在欧股指期货上持有高达约499亿欧元（约500亿欧元）的未对冲单边名义多头——超过了法国兴业银行当时的全部总市值，最终紧急平仓产生49亿欧元亏损。"
+      },
+      "en": {
+        "question": "Société Générale's realized loss unwinding rogue trader Jérôme Kerviel's book in January 2008 was €4.9 billion. How large was his hidden unhedged notional exposure in European equity index futures when discovered?",
+        "options": {
+          "A": "Roughly €4.9 billion, matching the exact realized liquidation loss",
+          "B": "Roughly €15 billion, about one-third of the bank's Tier 1 equity",
+          "C": "Roughly €120 billion, built via synthetic U.S. subprime CDO swaps",
+          "D": "Roughly €49.9 billion, exceeding Société Générale's entire market cap"
+        },
+        "riskManagerHint": "Never confuse realized P&L with notional exposure: a ~10% equity drop on a massive futures stack produces a €4.9B loss.",
+        "xrayTip": "A single 31-year-old junior Delta One trader secretly held nearly €50 billion of unhedged index futures—worth more than his entire employer.",
+        "breachReason": "Notional Exposure Error: Conflated realized loss with gross book size",
+        "explanation": "When discovered in January 2008, Jérôme Kerviel held roughly €49.9 billion (~€50B) in unauthorized, unhedged European equity index futures—exceeding Société Générale's own market capitalization—resulting in a €4.9B unwind loss."
+      }
+    }
+  },
+  {
+    "id": "C05-061",
+    "tier": 13,
+    "category": "C05",
+    "correct": "B",
+    "fiftyFiftyKeep": ["B", "A"],
+    "retailPoll": { "A": 55, "B": 17, "C": 15, "D": 13 },
+    "keywords": ["Howie Hubler", "Morgan Stanley", "9 Billion", "AAA CDO"],
+    "i18n": {
+      "zh-HK": {
+        "question": "《沽注一擲》書中記載咗華爾街史上最諷刺爆倉之一：摩根士丹利自營主管豪伊・哈布勒（Howie Hubler）明明睇啱咗美國次按會爆煲，點解2007年竟然成為單筆輸掉約90億美元嘅史上最大冤大頭？",
+        "options": {
+          "A": "佢太早沽空次按CDS，喺2006年樓價急升期間被逼高位止損斬倉",
+          "B": "為賺息差支付20億次按BBB空倉保費，竟反手重倉做多約160億AAA級CDO卻一樣崩盤",
+          "C": "佢喺2008年金融海嘯前夕裸沽大量雷曼兄弟同貝爾斯登股票認沽期權",
+          "D": "佢無對沖重倉買入希臘同西班牙主權債券，喺歐債危機爆發時全線腰斬"
+        },
+        "riskManagerHint": "睇啱方向都可以輸90億！因為佢嫌買空頭CDS交保費太貴，以為最高評級AAA次按債券永遠唔會違約，結果「買大隻做多、買細隻做空」。",
+        "xrayTip": "佢20億美元嘅劣質BBB空倉賺大錢，但為補貼保費而建立嘅160億美元「超級優先AAA級」CDO多倉同步雪崩，倒輸90億。",
+        "breachReason": "相關性與融資結構盲點：未看穿「睇啱方向照爆倉」嘅致命套利腿",
+        "explanation": "摩根士丹利自營交易主管Howie Hubler準確看空約20億美元BBB級次按債券，但為免繳負息差保費，竟同步做多高達約160億美元所謂「萬無一失」的AAA級超級優先次按CDO；當樓市全面崩塌、連AAA層級也大幅違約時，多倉巨虧徹底吞噬空倉獲利，淨虧約90億美元。"
+      },
+      "zh-CN": {
+        "question": "《大空头》原著记录了华尔街史上最讽刺的爆仓之一：摩根士丹利自营主管豪伊·哈布勒（Howie Hubler）明明准确看空美国次贷，为何2007年反倒创下约90亿美元的单人巨亏纪录？",
+        "options": {
+          "A": "他过早做空次贷CDS，在2006年美国房价飙升时被迫高位止损离场",
+          "B": "为补贴20亿BBB级次贷空头保费，竟重仓做多约160亿AAA级CDO结果同步崩盘",
+          "C": "他在2008年金融危机爆发前裸卖了天量雷曼兄弟与贝尔斯登看跌期权",
+          "D": "他未加对冲重仓抄底希腊与西班牙主权国债，在欧债危机爆发时惨遭腰斩"
+        },
+        "riskManagerHint": "看对大方向照样亏掉90亿美元！他心疼做空CDS的保费成本，自以为AAA级次贷绝不会出事，配了个八倍大的多头去吃息差。",
+        "xrayTip": "当系统性违约席卷全美楼市时，20亿美元BBB空头赚到的钱远远填不满160亿美元AAA超级优先CDO多头崩盘的巨坑。",
+        "breachReason": "相关性尾部风险盲区：误判摩根士丹利90亿美元亏空根源",
+        "explanation": "Howie Hubler虽准确做空约20亿美元BBB次贷，但为抵消CDS保费支出，同时卖出约160亿美元AAA级超级优先次贷CDO保护（等效做多）。2007年违约潮击穿AAA层级，导致摩根士丹利惨亏约90亿美元。"
+      },
+      "en": {
+        "question": "Immortalized in 'The Big Short', Morgan Stanley prop head Howie Hubler correctly predicted U.S. subprime mortgages would crash—yet still lost ~$9 billion in 2007. How did being right on the crash cost him $9 billion?",
+        "options": {
+          "A": "He shorted subprime CDS too early and was forced out by 2006 home gains",
+          "B": "To fund ~$2B in BBB shorts, he went ~$16B long AAA CDOs that also collapsed",
+          "C": "He sold massive naked puts on Lehman Brothers and Bear Stearns equity",
+          "D": "He bought unhedged Greek and Spanish sovereign debt ahead of Euro stress"
+        },
+        "riskManagerHint": "Hating negative carry, he paired a $2B subprime short with an eight-times-larger long position in supposedly 'risk-free' AAA mortgage tranches.",
+        "xrayTip": "When housing defaults spiked far beyond historical norms, the $16B super-senior AAA long leg imploded and dwarfed his $2B short gain.",
+        "breachReason": "Correlation Tail Failure: Missed how carry financing broke a winning short",
+        "explanation": "Howie Hubler shorted ~$2B of risky BBB subprime bonds, but to finance the CDS premiums he went ~$16B long 'safe' super-senior AAA subprime CDO tranches. When defaults tore straight through AAA tranches in 2007, Morgan Stanley lost ~$9 billion."
+      }
+    }
+  },
+  {
+    "id": "C05-062",
+    "tier": 13,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "A"],
+    "retailPoll": { "A": 51, "B": 15, "C": 21, "D": 13 },
+    "keywords": ["LME", "Nickel Squeeze", "Tsingshan", "March 8 2022"],
+    "i18n": {
+      "zh-HK": {
+        "question": "2022年3月8日倫敦金屬交易所（LME）上演世紀「妖鎳」逼倉，三個月期鎳數小時內暴升突破每噸10萬美元並令青山控股面臨天量追保危機；LME最終採取咗邊項引發全球對沖基金興訟嘅史無前例干預？",
+        "options": {
+          "A": "短暫停市15分鐘後強制青山控股按市價即時平倉承擔全部虧損",
+          "B": "按當日最高成交價每噸101,365美元將全市場未平倉空單強制現金結算",
+          "C": "緊急暫停鎳期貨交易，並追溯取消3月8日英國時間零時起約120億美元全部成交",
+          "D": "永久下架LME三個月期鎳合約並將未平倉頭寸全數轉移至紐約COMEX"
+        },
+        "riskManagerHint": "唔係逼空頭斬倉，而係直接「拔網線兼倒轉時間」，把當日已經成交入袋嘅多頭暴利一筆勾銷！",
+        "xrayTip": "LME於3月8日08:15 GMT停牌並宣布當日00:00起所有成交無效，雖然挽救咗清算所同經紀商連環爆破，但激怒Elliott、Jane Street等機構入稟提告。",
+        "breachReason": "交易所規則風險盲點：高估市價強平忽略「回滾撤單」極端風險",
+        "explanation": "2022年3月8日倫鎳飆破10萬美元/噸、危及青山控股及多家清算會員存亡時，LME不僅於08:15 GMT緊急停牌，更罕見追溯取消當日英國時間00:00之後約120億美元全部成交，引發全球機構強烈抗議與訴訟。"
+      },
+      "zh-CN": {
+        "question": "2022年3月8日伦敦金属交易所（LME）爆发世纪“伦镍逼空”，三月期镍数小时内暴涨突破每吨10万美元令青山控股面临天量追保；LME最终采取了哪项引发华尔街机构起诉的罕见干预？",
+        "options": {
+          "A": "短暂熔断15分钟后强制青山控股按市价即刻平仓并自担全部亏损",
+          "B": "按当日最高成交价每吨101,365美元将全市场未平仓空单现金交割",
+          "C": "紧急暂停镍交易，并追溯作废3月8日英国时间0点起约120亿美元全部成交",
+          "D": "永久退市LME三月期镍合约并将所有未平仓头寸整体迁移至COMEX"
+        },
+        "riskManagerHint": "交易所没有按市场规则让空头穿仓破产，而是直接“拔网线+时光倒流”，把多头半天赚到手的利润全盘清零。",
+        "xrayTip": "LME在08:15 GMT叫停并回滚当日00:00起所有场内与场外成交，保住了LME Clear清算所，却招致Elliott与Jane Street诉讼。",
+        "breachReason": "交易所极端规则盲区：误以为LME遵循常规市价强平机制",
+        "explanation": "面对3月8日伦镍飙破10万美元/吨引发的清算所系统性崩溃风险，LME在08:15 GMT暂停交易并史无前例地追溯取消当日00:00英国时间起约120亿美元全部成交，虽救下清算会员却重创市场公信力。"
+      },
+      "en": {
+        "question": "After 3-month nickel spiked past $100,000/tonne on March 8, 2022—threatening Tsingshan Holding Group and clearing brokers with default—what unprecedented step did the London Metal Exchange take?",
+        "options": {
+          "A": "Halted trading 15 minutes and forced Tsingshan to liquidate at market prices",
+          "B": "Cash-settled all open short contracts at the $101,365/tonne intraday peak",
+          "C": "Suspended trading and retroactively cancelled ~$12B of March 8 trades back to 00:00 UK time",
+          "D": "Permanently delisted 3-month nickel futures and transferred open interest to COMEX"
+        },
+        "riskManagerHint": "Instead of letting the squeeze bankrupt short clearing members, the exchange literally rewound the clock and voided eight hours of executed trades.",
+        "xrayTip": "Halting at 08:15 GMT and busting every trade since midnight saved LME Clear from a death spiral, sparking lawsuits from Elliott and Jane Street.",
+        "breachReason": "Exchange Tail-Rule Miss: Assumed normal liquidation during LME nickel crisis",
+        "explanation": "On March 8, 2022, after nickel briefly topped $101,365/tonne, the LME suspended trading at 08:15 GMT and retroactively cancelled roughly $12 billion in executed trades back to 00:00 UK time to avert clearing-house collapse."
+      }
+    }
+  },
+  {
+    "id": "C05-063",
+    "tier": 14,
+    "category": "C05",
+    "correct": "B",
+    "fiftyFiftyKeep": ["B", "A"],
+    "retailPoll": { "A": 54, "B": 16, "C": 17, "D": 13 },
+    "keywords": ["LTCM", "On-the-Run", "Off-the-Run", "Flight to Liquidity"],
+    "i18n": {
+      "zh-HK": {
+        "question": "1998年俄羅斯違約引爆全球恐慌期間，LTCM經典嘅美國國債收斂套利（Fixed-Income Convergence）輸到見底；佢哋喺美債市場到底係點樣擺放多空兩條腿，先會喺「奔向流動性」潮入面被夾死？",
+        "options": {
+          "A": "做多流動性最強嘅新發行基準國債（On-the-Run），沽空流動性較差舊券（Off-the-Run）",
+          "B": "做多流動性較差嘅舊發行國債（Off-the-Run），沽空流動性最強新券（On-the-Run）",
+          "C": "單邊做多2年期短期美債同時沽空30年期長債，博收益率曲線變陡峭",
+          "D": "無對沖裸沽10年期美國國債期貨，賭美聯儲喺危機中大幅暴力加息"
+        },
+        "riskManagerHint": "套利者係靠「買平嘢、沽貴嘢」賺流動性溢價收窄！舊債平啲、新債貴啲，所以危機一爆、全球瘋搶最容易變現嘅新券時，新券越貴舊券越冇人要！",
+        "xrayTip": "新發行嘅On-the-Run美債因為成交最活躍、價貴息低；LTCM沽貴（新券）買平（舊券），結果「Flight to Liquidity」把兩者價差越拉越闊。",
+        "breachReason": "固收相對價值倒置：顛倒新舊美債流動性溢價多空方向",
+        "explanation": "由於最新發行的基準美債（On-the-Run）流動性極高、價格略貴於到期日相近的舊券（Off-the-Run），LTCM大舉「做多舊券、沽空新券」博價差收斂。1998年危機爆發後，全球資金恐慌搶購高流動性新券並拋棄舊券，令價差不縮反擴，重創LTCM。"
+      },
+      "zh-CN": {
+        "question": "1998年俄罗斯违约引爆全球恐慌时，LTCM招牌的美国国债收敛套利遭遇灭顶之灾；他们在美债市场究竟如何配置多空两条腿，才会在“奔向流动性”浪潮中惨遭夹杀？",
+        "options": {
+          "A": "做多流动性最强的新发基准国债（On-the-Run），做空较冷门旧券（Off-the-Run）",
+          "B": "做多流动性较差的旧发国债（Off-the-Run），做空流动性最强新券（On-the-Run）",
+          "C": "做多2年期短期美债同时做空30年期长债，押注收益率曲线大幅变陡",
+          "D": "无对冲裸空10年期美国国债期货，押注美联储在违约潮中激进加息"
+        },
+        "riskManagerHint": "相对价值套利的本质是“买便宜货、空昂贵货”：流通性差的老债便宜，流动性好的新债昂贵，危机一来所有人疯抢新债！",
+        "xrayTip": "LTCM卖空高溢价的On-the-Run新券、买入折价的Off-the-Run老券，结果避险资金只抢最容易变现的新券，价差爆裂扩大。",
+        "breachReason": "固收套利方向颠倒：错配新旧美债流动性溢价多空腿",
+        "explanation": "新发行的On-the-Run基准美债因流动性优异而存在溢价，LTCM重仓“做多廉价Off-the-Run旧券、做空昂贵On-the-Run新券”赌价差收窄。1998年恐慌爆发引发全球“奔向流动性”，资金疯抢新券导致价差剧烈扩大，直接击溃LTCM。"
+      },
+      "en": {
+        "question": "Which exact directional legs did LTCM hold in its famed U.S. Treasury convergence trade that bled catastrophically during the post-Russian default 'flight to liquidity' in 1998?",
+        "options": {
+          "A": "Long liquid on-the-run Treasuries and short illiquid off-the-run Treasuries",
+          "B": "Long illiquid off-the-run Treasuries and short liquid on-the-run Treasuries",
+          "C": "Long 2-year Treasury notes and short 30-year bonds on a curve steepener",
+          "D": "Naked short 10-year Treasury futures expecting aggressive Fed rate hikes"
+        },
+        "riskManagerHint": "Convergence arbitrage buys the cheap asset and shorts the rich asset—and liquid benchmark bonds always trade richer than older issues.",
+        "xrayTip": "In a panic, investors dump illiquid older bonds and pile into liquid benchmarks, violently widening the spread against LTCM's leveraged book.",
+        "breachReason": "Relative-Value Reversal: Flipped LTCM's Treasury liquidity legs",
+        "explanation": "Because newly issued 'on-the-run' Treasuries command a liquidity premium over nearly identical older 'off-the-run' bonds, LTCM went long illiquid off-the-run Treasuries and short liquid on-the-run benchmarks—getting crushed when 1998's flight to liquidity blew the spread wide open."
+      }
+    }
+  },
+  {
+    "id": "C05-064",
+    "tier": 14,
+    "category": "C05",
+    "correct": "D",
+    "fiftyFiftyKeep": ["D", "A"],
+    "retailPoll": { "A": 51, "B": 18, "C": 16, "D": 15 },
+    "keywords": ["Edward Thorp", "Claude Shannon", "Wearable Computer", "Roulette"],
+    "i18n": {
+      "zh-HK": {
+        "question": "早於1961年、喺將凱利公式同量化模型帶入華爾街認股權證套利之前，愛德華・索普（Edward Thorp）竟然聯同MIT「資訊論之父」克勞德・香農（Claude Shannon）秘密研製咗邊件劃時代硬體裝置，仲親身帶去拉斯維加斯實測？",
+        "options": {
+          "A": "首部用於紐交所大堂高速掃描報價紙帶嘅光學自動讀碼機",
+          "B": "偽裝成機械手錶、可即時追蹤洗牌順序嘅二十一點記牌器",
+          "C": "專門回測芝加哥小麥期貨歷史數據嘅類比打孔卡電腦機櫃",
+          "D": "全球首部藏於鞋底同煙盒內、靠腳趾開關計時預測輪盤落點嘅穿戴式電腦"
+        },
+        "riskManagerHint": "佢哋兩人睇中嘅唔係純機率遊戲，而係靠物理力學量度鋼珠同轉盤轉速，透過隱蔽耳機發出唔同音調提示買邊個區段！",
+        "xrayTip": "呢部被MIT同電腦史公認為「人類史上第一部穿戴式電腦」嘅黑科技，由香農同索普喺1961年成功喺賭城輪盤桌上跑出約44%正優勢。",
+        "breachReason": "量化科技史盲點：混淆索普與香農1961年秘密硬件發明",
+        "explanation": "1961年，數學教授愛德華・索普與資訊論之父克勞德・香農在MIT合作打造出人類史上第一部「穿戴式電腦」——將微型類比電路藏於鞋底與香煙盒內，透過腳趾開關測算輪盤鋼珠速度並用無線音調傳入耳機，成功在拉斯維加斯實測擊敗輪盤。"
+      },
+      "zh-CN": {
+        "question": "早在1961年、将凯利公式与量化模型引入华尔街认股权证对冲之前，爱德华·索普（Edward Thorp）竟与MIT“信息论之父”克劳德·香农（Claude Shannon）秘密制造了哪款划时代硬件，并亲赴拉斯维加斯实战测试？",
+        "options": {
+          "A": "首台用于纽交所场内高速识别报价纸带的光学自动扫描仪",
+          "B": "伪装成机械腕表、可实时追踪牌靴结构的二十一点算牌器",
+          "C": "专门用于回测芝加哥小麦期货行情的模拟穿孔卡片计算柜",
+          "D": "全球首台藏于鞋底与烟盒内、借脚趾计时预测轮盘落点的可穿戴电脑"
+        },
+        "riskManagerHint": "他们利用经典物理学测算钢珠与转盘角速度，再通过微弱无线电把不同音调传进隐藏耳塞来锁定落球区域。",
+        "xrayTip": "这台1961年诞生的微型模拟设备被公认为“世界第一台可穿戴计算机”，在拉斯维加斯实测斩获显著正期望优势。",
+        "breachReason": "量化科技史误判：未识别索普与香农联合发明的可穿戴电脑",
+        "explanation": "1961年，爱德华·索普与信息论之父克劳德·香农秘密发明了世界上第一台可穿戴计算机——隐藏在鞋底与香烟盒中，由脚趾按键测量轮盘转速并经隐形耳机报出落球区域，成功在拉斯维加斯验证了物理预测优势。"
+      },
+      "en": {
+        "question": "In 1961—before pioneering quantitative warrant hedging on Wall Street—what groundbreaking hardware device did Edward O. Thorp and 'father of information theory' Claude Shannon secretly build and test in Las Vegas?",
+        "options": {
+          "A": "The first optical ticker-tape scanner for NYSE floor arbitrage",
+          "B": "A wristwatch-sized blackjack card-shuffle tracker for casinos",
+          "C": "An analog punch-card backtesting engine for Chicago wheat futures",
+          "D": "The world's first wearable computer hidden in shoes to predict roulette"
+        },
+        "riskManagerHint": "Using physics rather than card counting, toe switches timed the spinning wheel and ball while musical tones piped predictions to a hidden earpiece.",
+        "xrayTip": "Recognized in computing history as the first wearable computer, this cigarette-pack-sized analog rig beat Las Vegas roulette wheels.",
+        "breachReason": "Quant Tech History Miss: Confused Thorp and Shannon's 1961 invention",
+        "explanation": "In 1961, Edward Thorp and MIT legend Claude Shannon built the world's first wearable computer—concealed in a shoe and cigarette pack with toe switches and a hidden earpiece—to time spinning roulette wheels and predict landing sectors in Las Vegas."
+      }
+    }
+  },
+  {
+    "id": "C05-065",
+    "tier": 14,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "B"],
+    "retailPoll": { "A": 16, "B": 53, "C": 17, "D": 14 },
+    "keywords": ["Barings Bank", "Nick Leeson", "Segregation of Duties", "Back Office"],
+    "i18n": {
+      "zh-HK": {
+        "question": "尼克・李森喺新加坡用「88888」錯誤帳戶足足瞞住倫敦總部長達近三年、滾出8.27億英鎊巨洞，金融風控教科書歸納霸菱銀行當年犯下最致命嘅內部管治死罪係乜嘢？",
+        "options": {
+          "A": "嚴重違反職責分離原則，竟然准許李森同時兼任前台首席交易員同後台結算對帳主管",
+          "B": "新加坡國際金融交易所（SIMEX）當時規定每日追繳保證金只於年底審計時才通報母行",
+          "C": "李森暗中入侵倫敦SWIFT伺服器，偽造英倫銀行對外部審計師嘅餘額確認函",
+          "D": "霸菱內部風險系統因舊香港法規豁免，完全唔會計算所有日圓計價期貨頭寸"
+        },
+        "riskManagerHint": "點解佢可以「球員兼球證」？因為自己落完單輸錢，轉個頭喺自己管轄嘅後台部門直接改報表同壓低對帳單就搞掂！",
+        "xrayTip": "現代投行與PropFirm鐵律「前中後台職責分離（Segregation of Duties）」正係霸菱用233年基業換返嚟嘅血淚教訓。",
+        "breachReason": "內控治理盲區：忽略「球員兼球證」職責分離致命漏洞",
+        "explanation": "霸菱銀行覆滅最核心的內控災難是徹底違反「職責分離（Segregation of Duties）」：倫敦總部竟允許尼克・李森同時出任新加坡交易大堂首席交易員（前台）兼結算對帳主管（後台），令他得以自行篡改報表、把虧損藏入88888帳戶近三年而不被發現。"
+      },
+      "zh-CN": {
+        "question": "尼克·李森在新加坡用“88888”错误账户瞒骗伦敦总部长达近三年、滚出8.27亿英镑亏空，金融风控教科书总结巴林银行当年犯下最致命的内部治理死罪是什么？",
+        "options": {
+          "A": "严重违背职责分离原则，竟允许李森同时兼任前台首席交易员与后台清算对账主管",
+          "B": "新加坡国际金融交易所（SIMEX）当时规定每日追保仅在年度审计时汇总上报母行",
+          "C": "李森私下入侵伦敦SWIFT报文系统，伪造英格兰银行对外部审计师的余额确认函",
+          "D": "巴林内部风控引擎因旧监管豁免条款，完全剔除了全部日元计价期货敞口统计"
+        },
+        "riskManagerHint": "现代风控最忌讳“既当运动员又当裁判员”——自己下单亏损，转身在自己管的后台部门直接把账目抹平！",
+        "xrayTip": "“前中后台职责分离（Segregation of Duties）”正是金融业用巴林银行233年基业买回来的铁血教训。",
+        "breachReason": "内部控制审计失误：未抓出巴林倒闭最核心的治理漏洞",
+        "explanation": "巴林银行最致命的内控死穴在于严重违反“职责分离”原则：新加坡分部竟让尼克·李森身兼前台期货交易主管与后台清算对账负责人，使其能一手掩盖88888账户长达近三年的巨额亏损。"
+      },
+      "en": {
+        "question": "What cardinal internal-control failure allowed Nick Leeson to conceal £827 million in losses inside error account '88888' for nearly three years without triggering alarms at Barings' London headquarters?",
+        "options": {
+          "A": "Allowing Leeson to serve as both head SIMEX floor trader and head of back-office settlement",
+          "B": "SIMEX rules deferring daily clearing-member margin call reports until annual audits",
+          "C": "Leeson hacking London SWIFT servers to forge external Bank of England audit letters",
+          "D": "Barings' risk engine excluding yen-denominated futures under a Hong Kong exemption"
+        },
+        "riskManagerHint": "He was allowed to act as both player and referee—entering unauthorized trades on the floor and then reconciling his own books afterward.",
+        "xrayTip": "Strict segregation of duties between front-office trading and back-office settlement became universal institutional law after Barings.",
+        "breachReason": "Governance Control Miss: Missed Barings' fatal dual-role oversight",
+        "explanation": "Barings committed the ultimate operational risk sin by violating segregation of duties: Nick Leeson was simultaneously head floor trader (front office) and head of settlement/reconciliation (back office) in Singapore, letting him settle and conceal his own losses."
+      }
+    }
+  },
+  {
+    "id": "C05-066",
+    "tier": 14,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "B"],
+    "retailPoll": { "A": 14, "B": 52, "C": 19, "D": 15 },
+    "keywords": ["London Whale", "Jamie Dimon", "Tempest in a Teapot", "2012"],
+    "i18n": {
+      "zh-HK": {
+        "question": "2012年4月，《華爾街日報》同彭博社率先踢爆摩根大通倫敦鯨（Bruno Iksil）信用衍生品倉位異常龐大嗰陣，摩根大通行政總裁戴蒙（Jamie Dimon）喺業績電話會上用邊句經典輕率名言一笑置之，結果一個月後慘遭打臉？",
+        "options": {
+          "A": "「純屬合乎巴塞爾協議嘅常規主權債對沖操作」",
+          "B": "「只係倫敦分部一宗完全受控嘅局部技術故障」",
+          "C": "「完全只係茶杯裡嘅一場風波，根本不足為懼」",
+          "D": "「我哋已就一個未授權帳戶啟動合規異常審查」"
+        },
+        "riskManagerHint": "戴蒙當時用咗一句著名英文成語，諷刺傳媒小題大做、無事生非——點知最後嗰隻「茶杯」裝住62億美元巨虧！",
+        "xrayTip": "一個月後嘅2012年5月，戴蒙被迫緊急召開電話會承認首報蝕20億美元（最終擴大至62億美元），並承認自己嗰句名言「dead wrong」。",
+        "breachReason": "高管風控警覺失誤：錯記戴蒙2012經典打臉名句",
+        "explanation": "2012年4月13日業績電話會上，摩根大通CEO戴蒙公開斥責媒體對「倫敦鯨」的質疑只是「茶杯裡的風波（a complete tempest in a teapot）」；僅數週後該倉位即爆出數十億虧損，最終累計巨虧約62億美元，成為華爾街管理層輕敵的經典教材。"
+      },
+      "zh-CN": {
+        "question": "2012年4月，《华尔街日报》与彭博社率先曝光摩根大通“伦敦鲸”信用衍生品头寸异常庞大时，摩根大通CEO戴蒙（Jamie Dimon）在财报电话会上用哪句轻率名言一笔带过，结果一个月后惨遭打脸？",
+        "options": {
+          "A": "“纯属符合巴塞尔协议标准的常规主权债对冲”",
+          "B": "“只是伦敦部门一起完全受控的局部技术故障”",
+          "C": "“完全只是茶杯里的一场风波，根本不足为惧”",
+          "D": "“我们已就个别未授权账户启动内部合规审计”"
+        },
+        "riskManagerHint": "戴蒙用了一句讽刺媒体“小题大做”的经典英语习语，殊不知这只杯子里装的却是62亿美元的滔天巨浪。",
+        "xrayTip": "短短一个月后的2012年5月，戴蒙被迫改口披露巨额亏损并公开承认自己先前的轻率判断“大错特错（dead wrong）”。",
+        "breachReason": "管理层危机史偏差：未识别戴蒙2012年著名轻敌言论",
+        "explanation": "2012年4月13日，摩根大通CEO杰米·戴蒙在财报电话会上将媒体关于“伦敦鲸”的风险警示轻蔑地称为“茶杯里的风波（a complete tempest in a teapot）”，但数周后即引爆最终高达约62亿美元的巨额亏损。"
+      },
+      "en": {
+        "question": "When the Wall Street Journal and Bloomberg first exposed Bruno Iksil's gargantuan credit book in April 2012, what famously dismissive phrase did JPMorgan CEO Jamie Dimon use on an earnings call before admitting weeks later he was 'dead wrong'?",
+        "options": {
+          "A": "'Routine Basel III sovereign hedging'",
+          "B": "'A contained London liquidity glitch'",
+          "C": "'A complete tempest in a teapot'",
+          "D": "'An isolated rogue desk under review'"
+        },
+        "riskManagerHint": "Dimon reached for a classic English idiom accusing journalists of making a huge fuss over nothing—right before $6.2 billion blew up.",
+        "xrayTip": "Barely four weeks after using that dismissive idiom on April 13, 2012, JPMorgan shocked markets with an initial $2B loss that snowballed to $6.2B.",
+        "breachReason": "Executive Lore Miss: Missed Dimon's infamous London Whale quote",
+        "explanation": "On JPMorgan's April 13, 2012 earnings call, Jamie Dimon brushed off media reports about the London Whale as 'a complete tempest in a teapot'—only to disclose massive synthetic credit losses weeks later that ultimately totaled ~$6.2 billion."
+      }
+    }
+  },
+  {
+    "id": "C05-067",
+    "tier": 15,
+    "category": "C05",
+    "correct": "D",
+    "fiftyFiftyKeep": ["D", "A"],
+    "retailPoll": { "A": 59, "B": 15, "C": 14, "D": 12 },
+    "keywords": ["Turtle Traders", "2N Stop", "2% Equity Risk", "Unit Size"],
+    "i18n": {
+      "zh-HK": {
+        "question": "【百萬實盤終極考題】喺原版《海龜交易法則》入面，若海龜持有100萬美元帳戶，並嚴格按公式將1個頭寸單位（1 Unit）設定為「價格每波動1N等於帳戶淨值1%（即1萬美元）」，咁當單一Unit觸發海龜強制硬止損（2N止損）時，唔計滑點嘅理論虧損係幾多？",
+        "options": {
+          "A": "10,000 美元（帳戶淨值 1%），因海龜嚴格限制每筆交易止損上限為 1%",
+          "B": "5,000 美元（帳戶淨值 0.5%），因首筆試探倉只開半注待加碼先補齊",
+          "C": "40,000 美元（帳戶淨值 4%），因2N止損必定綁定2倍初始保證金槓桿",
+          "D": "20,000 美元（帳戶淨值 2%），因1N對應1%淨值而硬止損設於入場價外2N"
+        },
+        "riskManagerHint": "好多人聽見海龜公式有個「1%」就條件反射答1萬美元！但仔細睇清楚：1%係1N波動嘅金額，硬止損放喺幾多個N之外？",
+        "xrayTip": "原版公式：1 Unit × 1N = 1% Equity（$10,000）；硬止損距離 = 2N ⇒ 1 Unit 單筆止損風險 = 2 × 1% = 2% Equity（$20,000）！",
+        "breachReason": "終極倉位數學爆倉：誤將1N波動基準當成2N硬止損實際風險",
+        "explanation": "原版海龜系統最容易被散戶誤讀的細節正是「1%是1N的波動值，而非單筆止損額」！因為1 Unit按1N波動等於1%淨值（$10,000）計算，而初始硬止損嚴格設於入場價外2N，故單一Unit觸發止損的實際風險為帳戶淨值的2%（$20,000）。"
+      },
+      "zh-CN": {
+        "question": "【百万实盘终极考题】在原版《海龟交易法则》中，若海龟操盘100万美元账户，并严格按公式将1个头寸单位（1 Unit）定为“每波动1N等于账户净值1%（即1万美元）”，那么单一Unit触及海龟强制2N硬止损时，不计滑点的理论亏损是多少？",
+        "options": {
+          "A": "10,000 美元（账户净值 1%），因海龟严格限制单笔止损不得超 1%",
+          "B": "5,000 美元（账户净值 0.5%），因首次建仓只下半单位待加仓补足",
+          "C": "40,000 美元（账户净值 4%），因2N止损默认叠加2倍初始保证金",
+          "D": "20,000 美元（账户净值 2%），因1N对应1%净值而硬止损设在2N之外"
+        },
+        "riskManagerHint": "绝大多数散户一听“海龟1%法则”就脱口而出1万美元！务必算清：1%只是1N的波动幅度，而硬止损摆在2N位置！",
+        "xrayTip": "核心算式：每1N变动 = 1%账户净值（$10,000）；初始硬止损距离 = 2N ⇒ 触及止损实际亏损 = 2 × 1% = 2%（$20,000）。",
+        "breachReason": "百万级仓位算术失误：混淆1N波动单位与2N止损真实风险",
+        "explanation": "原版海龟法则把1 Unit定义为“1N波动对应账户1%净值（$10,000）”，而强制初始硬止损放在入场价外2N处，因此单一Unit被打止损时的真实账户风险为2%（$20,000），而非多数人误以为的1%。"
+      },
+      "en": {
+        "question": "[MILLION-DOLLAR BOSS] Under the Original Turtle Trading Rules, if a Turtle managed a $1,000,000 account and sized 1 Unit so that a 1N price move equaled 1% of equity ($10,000), what exact dollar loss occurred (before slippage) when a single Unit hit its mandatory 2N hard stop?",
+        "options": {
+          "A": "$10,000 (1% of equity), since Turtles capped every initial stop at 1%",
+          "B": "$5,000 (0.5% of equity), since initial entries started at half a Unit",
+          "C": "$40,000 (4% of equity), since 2N stops automatically doubled leverage",
+          "D": "$20,000 (2% of equity), since 1N equaled 1% and stops sat 2N away"
+        },
+        "riskManagerHint": "Almost every retail trader hears '1% Turtle formula' and reflexively shouts $10,000—forgetting that 1% measures a 1N move while the stop is twice as far!",
+        "xrayTip": "Math check: 1 Unit × 1N = 1% equity ($10,000). Mandatory initial stop distance = 2N ⇒ Risk per stopped Unit = 2 × 1% = 2% ($20,000).",
+        "breachReason": "Elite Sizing Math Fail: Confused 1N volatility unit with 2N stop risk",
+        "explanation": "A classic quant-interview trap: Turtles sized 1 Unit so that a 1N move equaled 1% of account equity ($10,000), yet placed their mandatory hard stop-loss at 2N—meaning a stopped-out single Unit actually lost 2% of equity ($20,000)."
+      }
+    }
+  },
+  {
+    "id": "C05-068",
+    "tier": 15,
+    "category": "C05",
+    "correct": "A",
+    "fiftyFiftyKeep": ["A", "B"],
+    "retailPoll": { "A": 14, "B": 57, "C": 16, "D": 13 },
+    "keywords": ["Larry Williams", "1987", "2 Million Peak", "Drawdown"],
+    "i18n": {
+      "zh-HK": {
+        "question": "【百萬實盤終極考題】拉里・威廉姆斯（Larry Williams）喺1987年羅賓斯世界盃將1萬美元炒到約113.7萬美元（+11,376%）封神；但絕大多數散戶唔知道佢當年實盤資金曲線喺年中曾經發生過乜嘢極端劇烈波動？",
+        "options": {
+          "A": "帳戶年中一度衝破200萬美元大關，但激進凱利注碼引發巨幅回撤再跌返約113萬美元收官",
+          "B": "帳戶全年沿45度角穩步攀升，最大回撤全程嚴格控制在8%以內完成神話",
+          "C": "佢全年九成利潤全靠10月19日黑色星期一單日重倉沽空道指期貨一鋪定江山",
+          "D": "佢全程僅以固定1手微型標普500期貨無加倉操作，靠極高勝率複利達成百倍增長"
+        },
+        "riskManagerHint": "想一年由1萬炒過百萬，絕對唔係靠平穩低回撤「聖杯」做到！佢用嘅係極度進取嘅複利注碼，大上亦必然伴隨大落。",
+        "xrayTip": "歷史紀錄同威廉姆斯本人受訪均證實，1987年帳戶峰值曾突破210萬美元，其後經歷逾百萬美元級別震盪回撤（包括87股災風浪），最終以113.7萬奪冠。",
+        "breachReason": "收益曲線認知幻覺：把百倍實盤大賽誤當低回撤平滑聖杯",
+        "explanation": "拉里・威廉姆斯1987年實盤之所以創下11,376%紀錄，依靠的是極高風險偏好的激進凱利式倉位複利：帳戶年中一度飆破210萬美元，隨後承受巨大浮盈回撤（高點回落至約113.7萬美元結算），印證了超高暴利必然伴隨極端回撤，在現代PropFirm規則下反而早已觸發回撤爆倉。"
+      },
+      "zh-CN": {
+        "question": "【百万实盘终极考题】拉里·威廉姆斯（Larry Williams）在1987年罗宾斯世界杯将1万美元做到约113.7万美元（+11,376%）封神；但绝大多数散户不知道他当年实盘资金曲线曾在年中经历过何种惊心动魄的剧变？",
+        "options": {
+          "A": "账户年中一度冲破200万美元大关，随后因激进凯利式仓位遭遇剧烈回撤至约113万美元收官",
+          "B": "账户全年呈45度平滑直线攀升，最大回撤始终严格锁定在8%以内缔造圣杯曲线",
+          "C": "其全年九成盈利全靠10月19日黑色星期一单笔重仓做空道指期货一战定乾坤",
+          "D": "他全年仅以固定1手迷你标普500期货不加仓操作，凭超高胜率稳健滚出百倍收益"
+        },
+        "riskManagerHint": "一年翻113倍绝不可能靠“低回撤平稳曲线”实现！激进复利注码在年中曾把账面推高到更惊人的数字，也带来恐怖的过山车。",
+        "xrayTip": "赛史档案与威廉姆斯访谈证实，他1987年权益峰值曾突破210万美元，随后经历巨幅回撤才以113.7万美元锁定冠军（且E-mini标普直到1997年才上市）。",
+        "breachReason": "资金曲线认知幻象：忽视超高复利必然伴随的极端回撤",
+        "explanation": "拉里·威廉姆斯1987年的11,376%神话背后是极其狂野的资金管理：账户年中峰值一度突破210万美元，随后承受超过百万美元级别的剧烈波动与回撤，最终以113.76万美元收官。这也深刻说明高倍大赛打法与现代PropFirm严苛回撤规则截然不同。"
+      },
+      "en": {
+        "question": "[MILLION-DOLLAR BOSS] Although Larry Williams famously turned $10,000 into $1,137,607 (+11,376%) to win the 1987 Robbins World Cup, what brutal mid-year reality about his 1987 equity curve do most retail traders never realize?",
+        "options": {
+          "A": "His account peaked above $2.1 million mid-year before aggressive sizing caused a massive drawdown back to ~$1.14M",
+          "B": "His equity curve climbed smoothly at a 45-degree angle with a maximum drawdown strictly below 8%",
+          "C": "He earned 90% of his annual profit from one single Dow futures short during Black Monday",
+          "D": "He traded fixed 1-lot E-mini S&P 500 contracts all year without ever scaling position size"
+        },
+        "riskManagerHint": "You cannot multiply $10K by 114x in 12 months with a gentle, PropFirm-friendly drawdown curve—extreme Kelly-style compounding cuts violently both ways.",
+        "xrayTip": "Documented accounts confirm Williams's equity soared past $2.1M before swinging sharply down through 1987's chaos (and E-mini S&P futures didn't even launch until 1997).",
+        "breachReason": "Return-Risk Illusion: Assumed 11,376% came with low-drawdown smoothness",
+        "explanation": "Larry Williams's legendary 1987 run relied on ultra-aggressive dynamic sizing: his equity peaked above $2.1 million mid-year before plunging back toward $1,137,607 at year-end—a sobering reminder that extreme competition returns carry drawdowns that would instantly breach any modern PropFirm."
+      }
+    }
+  },
+  {
+    "id": "C05-069",
+    "tier": 15,
+    "category": "C05",
+    "correct": "B",
+    "fiftyFiftyKeep": ["B", "A"],
+    "retailPoll": { "A": 56, "B": 15, "C": 16, "D": 13 },
+    "keywords": ["George Soros", "Stanley Druckenmiller", "200%", "Black Wednesday"],
+    "i18n": {
+      "zh-HK": {
+        "question": "【百萬實盤終極考題】1992年「黑色星期三」前夕，朱肯米勒（Stanley Druckenmiller）向索羅斯匯報話沽空英鎊係「一世人只遇一次嘅單邊勝算」，並提議押上量子基金100%淨值；結果索羅斯聽完竟皺眉講出邊句震撼華爾街嘅倉位指令？",
+        "options": {
+          "A": "「萬萬不可！無論幾有把握，單一宏觀匯率交易絕對唔准押超過10%基金淨值」",
+          "B": "「太保守喇！既然係難得一遇嘅單邊勝算，直接鎖喉重擊押上200%基金淨值！」",
+          "C": "「先等英倫銀行正式宣布減息確認趨勢，再分批由25%慢慢加到50%淨值」",
+          "D": "「必須同步買入等值意大利里拉做對沖，確保組合喺ERM機制內保持中性」"
+        },
+        "riskManagerHint": "唔好以為華爾街宗師都會教條式講「只押1%至10%」！朱肯米勒後來喺Lost Tree Club演講親口憶述：索羅斯嫌佢押100%都唔夠狠！",
+        "xrayTip": "呢一課成為朱肯米勒一生最核心心法：「重點唔係你睇啱定睇錯，而係你睇啱嗰陣賺幾多、睇錯嗰陣輸幾多。」結果佢哋直接槓桿做空約100億美元英鎊。",
+        "breachReason": "頂級宏觀倉位認知盲點：錯用機械教條誤判索羅斯非對稱押注哲學",
+        "explanation": "朱肯米勒多次公開回憶，1992年當他向索羅斯提議押上量子基金100%資產沽空英鎊兌德國馬克時，索羅斯竟反駁這太荒謬——既然下行風險極有限、上行勝率極高，就應該「咬斷咽喉（go for the jugular）」直接押上200%資金，最終成就單日豪賺約10億美元的世紀之戰。"
+      },
+      "zh-CN": {
+        "question": "【百万实盘终极考题】1992年“黑色星期三”前夕，德鲁肯米勒（Stanley Druckenmiller）向索罗斯汇报做空英镑是“一生难遇的单向机会”，并提议投入量子基金100%净值；索罗斯听后竟皱眉给出了哪句震撼华尔街的指令？",
+        "options": {
+          "A": "“绝对不行！再确定的宏观汇率机会也不得投入超过10%基金净值”",
+          "B": "“太保守了！既然是千载难逢的单边胜算，直接锁喉重击投入200%资金！”",
+          "C": "“等英格兰银行正式降息确认趋势后，再由25%逐步加仓至50%净值”",
+          "D": "“必须配对做多等额意大利里拉，确保组合在ERM体系内保持绝对中性”"
+        },
+        "riskManagerHint": "别用教科书里的固定轻仓去套索罗斯！德鲁肯米勒在Lost Tree Club著名演讲中亲口透露，索罗斯嫌他只押100%实在太小气。",
+        "xrayTip": "索罗斯教给德鲁肯米勒的终极仓位观是：“对错不重要，重要的是对的时候赚多少、错的时候亏多少。”量子基金最终动用杠杆做空了约100亿美元英镑。",
+        "breachReason": "顶级仓位哲理误判：以常规轻仓教条曲解索罗斯不对称重注",
+        "explanation": "据德鲁肯米勒2015年演讲亲述，当他1992年提出用量子基金100%净值做空英镑时，索罗斯直斥仓位太小，主张面对这种风险极低、胜率极高的单边汇率失衡必须直击咽喉、押上200%资金，由此缔造约10亿美元经典大捷。"
+      },
+      "en": {
+        "question": "[MILLION-DOLLAR BOSS] Ahead of Black Wednesday (1992), Stanley Druckenmiller told George Soros that shorting GBP against the Deutsche Mark was a once-in-a-generation one-way bet and proposed committing 100% of Quantum Fund's equity. What legendary sizing order did Soros give in response?",
+        "options": {
+          "A": "'Never commit more than 10% of NAV to any single sovereign currency peg'",
+          "B": "'That's ridiculous—go for the jugular and put 200% of the fund into it'",
+          "C": "'Wait for the Bank of England to cut rates before scaling past 50%'",
+          "D": "'Offset half the pound short with long Italian lira to remain ERM-neutral'"
+        },
+        "riskManagerHint": "Textbook risk cliches fail here: Druckenmiller famously recounted in his Lost Tree Club speech that Soros thought 100% was way too timid!",
+        "xrayTip": "Soros taught Druckenmiller that 'it's not whether you're right or wrong, it's how much you make when you're right'—scaling the short to ~$10 billion.",
+        "breachReason": "Asymmetric Sizing Miss: Applied generic 10% cap to Soros's finest hour",
+        "explanation": "As Stanley Druckenmiller famously recounted, when he proposed betting 100% of Quantum Fund's capital shorting GBP in September 1992, George Soros dismissed 100% as ridiculously small for a one-way bet and insisted they commit 200%—netting ~$1 billion."
+      }
+    }
+  },
+  {
+    "id": "C05-070",
+    "tier": 15,
+    "category": "C05",
+    "correct": "C",
+    "fiftyFiftyKeep": ["C", "A"],
+    "retailPoll": { "A": 55, "B": 15, "C": 16, "D": 14 },
+    "keywords": ["Hunt Brothers", "Silver Thursday", "March 27 1980", "10.80"],
+    "i18n": {
+      "zh-HK": {
+        "question": "【百萬實盤終極考題】1980年3月27日「白銀星期四」（Silver Thursday），亨特兄弟無力應付經紀商Bache Halsey Stuart Shields嘅1億美元保證金追繳而慘遭斷頭斬倉，當日白銀收盤暴瀉至邊個震驚全球嘅價位（較1月近50美元頂峰累瀉近八成）？",
+        "options": {
+          "A": "單日急跌25%，收報每盎司 28.50 美元",
+          "B": "單日暴跌90%，收報每盎司 4.95 美元",
+          "C": "單日狂瀉逾50%，收報每盎司 10.80 美元",
+          "D": "遭COMEX行政凍結於每盎司 19.80 美元且全日零成交"
+        },
+        "riskManagerHint": "由1月高位近50美元計起，去到3月27日收盤累計蒸發咗大約八成，當日單日跌幅更直接斬半！",
+        "xrayTip": "50美元跌去約八成正正落喺每盎司10美元出頭（精準收盤10.80美元），連帶差啲拖垮華爾街老牌券商Bache並迫使銀行團緊急放貸11億美元兜底。",
+        "breachReason": "歷史極端崩盤精算失準：錯估白銀星期四真實收盤跌勢",
+        "explanation": "1980年3月27日「白銀星期四」，在COMEX「白銀規則7號」與巨額追保雙重擠壓下，白銀單日暴跌逾50%至每盎司10.80美元（較1980年1月近50美元峰值重挫約78%），徹底粉碎亨特兄弟逼倉夢並幾乎拖垮大型券商Bache。"
+      },
+      "zh-CN": {
+        "question": "【百万实盘终极考题】1980年3月27日“白银星期四”（Silver Thursday），亨特兄弟无力补足经纪商Bache Halsey Stuart Shields逾1亿美元保证金追缴而遭强平，当日白银最终暴跌至哪个载入史册的价位（较1月约50美元峰值跌近八成）？",
+        "options": {
+          "A": "单日重挫25%，收盘跌至每盎司 28.50 美元",
+          "B": "单日暴跌90%，收盘砸至每盎司 4.95 美元",
+          "C": "单日狂泻逾50%，收盘跌至每盎司 10.80 美元",
+          "D": "遭COMEX行政冻结在每盎司 19.80 美元且全日零成交"
+        },
+        "riskManagerHint": "从1980年1月近50美元历史高点算起，到3月27日收盘累计蒸发了将近八成，而当天单日就跌掉一半以上。",
+        "xrayTip": "50美元跌掉近八成正好落在10美元上方（精准价位10.80美元/盎司），差点引爆华尔街券商Bache连环违约并促成11亿美元紧急救助贷款。",
+        "breachReason": "大宗危机精度失误：错判1980年白银星期四真实收盘价",
+        "explanation": "1980年3月27日“白银星期四”，亨特兄弟因无法应对Bache等券商的巨额保证金追缴而引发恐慌踩踏，白银单日暴跌超50%至每盎司10.80美元，较1月近50美元高点暴跌近80%。"
+      },
+      "en": {
+        "question": "[MILLION-DOLLAR BOSS] On 'Silver Thursday' (March 27, 1980), after the Hunt Brothers missed a massive margin call from brokerage Bache Halsey Stuart Shields, what staggering single-day crash capped silver's plunge from its ~$50/oz January peak?",
+        "options": {
+          "A": "Silver plunged 25% in one day to close at $28.50 per troy ounce",
+          "B": "Silver plunged 90% in one day to close at $4.95 per troy ounce",
+          "C": "Silver plunged over 50% in one day to close at $10.80 per troy ounce",
+          "D": "COMEX froze silver at $19.80 per troy ounce with zero executed trades"
+        },
+        "riskManagerHint": "From January's ~$50/oz peak, Silver Thursday completed a nearly 80% collapse—with silver getting sliced in half in a single panicked session.",
+        "xrayTip": "An ~80% collapse off ~$50 lands right above $10 ($10.80/oz), nearly bankrupting Bache and forcing an emergency $1.1 billion bank bailout loan.",
+        "breachReason": "Crash Settlement Precision Fail: Misstated Silver Thursday's close",
+        "explanation": "On March 27, 1980 ('Silver Thursday'), silver crashed over 50% in a single day to close at $10.80 per troy ounce—down nearly 80% from its ~$50 January peak—triggering a massive Wall Street rescue loan to contain systemic brokerage fallout."
+      }
+    }
+  }
+]

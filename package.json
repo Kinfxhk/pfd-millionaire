@@ -1,0 +1,20 @@
+{
+  "name": "pfd-millionaire",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5178",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5178",
+    "validate:bank": "node scripts/validate_bank.mjs"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.172.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

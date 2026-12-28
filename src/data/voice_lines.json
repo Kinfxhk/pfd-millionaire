@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "voices": {
+      "zh-HK": {
+        "host": "Cantonese_ProfessionalHost (M)",
+        "risk": "Cantonese_PlayfulMan",
+        "language_boost": "Chinese,Yue"
+      },
+      "zh-CN": {
+        "host": "male-qn-jingying",
+        "risk": "male-qn-qingse",
+        "language_boost": "Chinese"
+      },
+      "en": {
+        "host": "English_Trustworthy_Man",
+        "risk": "English_captivating_storyteller",
+        "language_boost": "English"
+      }
+    }
+  },
+  "lines": [
+    { "id": "intro_welcome", "speaker": "host", "emotion": "happy",
+      "zh-HK": "歡迎返到《誰是通關百萬富翁》演播廳！坐穩張審判椅，十五條魔鬼交易題，過到就係百萬實盤傳奇，錯一題即刻硬回撤爆倉！",
+      "zh-CN": "欢迎来到《谁是通关百万富翁》演播厅！坐稳审判席，十五道魔鬼交易考题，全通就是百万实盘传奇，答错一步直接硬回撤爆仓！",
+      "en": "Welcome to Who Wants to Be a Funded Millionaire! Fifteen brutal trading questions stand between you and a one-million-dollar desk. One mistake, and your account is breached!"
+    },
+    { "id": "phase2_enter", "speaker": "host", "emotion": "neutral",
+      "zh-HK": "恭喜你拎到五萬美金安全點！正式進入出金審核深水區，由呢一關開始，每一個字眼都隨時收你皮！",
+      "zh-CN": "恭喜拿下五万美元安全点！现在正式进入出金审核深水区，从这一题开始，每一个字眼都可能让你直接爆仓！",
+      "en": "Fifty thousand dollars locked in! Welcome to the Payout Audit zone. From here on, every single word in the fine print can wipe you out."
+    },
+    { "id": "phase3_enter", "speaker": "host", "emotion": "neutral",
+      "zh-HK": "三十萬出金安全點到手！歡迎踏入風控委員會終極審判區，全場熄燈，呢五條題連華爾街老手都要抹冷汗！",
+      "zh-CN": "三十万出金安全点到手！欢迎踏入风控委员会终极审判区，全场暗灯，这五道题连华尔街老手都要捏把汗！",
+      "en": "Three hundred thousand locked! Step into the Risk Committee Chamber. Five institutional nightmares left between you and one million dollars."
+    },
+    { "id": "heckle_early_1", "speaker": "host", "emotion": "happy",
+      "zh-HK": "喂老細，仲諗緊呀？你再唔落單，支 K 線都收晒盤喇喎！",
+      "zh-CN": "还在犹豫吗？等你下单，这根 K 线早就收完盘啦！",
+      "en": "Still thinking, trader? That candle's already closed without you!"
+    },
+    { "id": "heckle_early_2", "speaker": "host", "emotion": "neutral",
+      "zh-HK": "望住四個選項發呆做咩？唔通想開 TradingView 畫條趨勢線先揀呀？",
+      "zh-CN": "盯着四个选项发什么呆？难道还要打开图表画根趋势线再选吗？",
+      "en": "Staring at four choices like a choppy range—are you waiting for a breakout confirmation?"
+    },
+    { "id": "heckle_early_3", "speaker": "host", "emotion": "happy",
+      "zh-HK": "睇你個樣好似唔多肯定喎，唔使怕醜，你手上仲有錦囊卡可以用架！",
+      "zh-CN": "看你表情不太确定啊，别硬扛，你手上还有风控锦囊可以用呢！",
+      "en": "You look uncertain on that hot seat. Don't be a hero—your lifelines are sitting right there."
+    },
+    { "id": "heckle_mid_1", "speaker": "host", "emotion": "neutral",
+      "zh-HK": "睇住個鐘呀！時間唔等人，點差越拉越闊，唔通等緊聯儲局出聲？",
+      "zh-CN": "盯紧计时器！点差越拉越宽了，难道你在等美联储主席给你打电话？",
+      "en": "Watch the clock! The spread is widening—are you waiting for Jerome Powell to phone in?"
+    },
+    { "id": "heckle_mid_2", "speaker": "host", "emotion": "neutral",
+      "zh-HK": "老細，諗咁耐好容易過度分析，平時做單你係咪都係咁錯過最佳入場點？",
+      "zh-CN": "想太久最容易分析瘫痪，平时实盘你是不是也总这样错过最佳入场点？",
+      "en": "Careful of analysis paralysis! Is this how you miss every clean entry on the live desk?"
+    },
+    { "id": "heckle_mid_3", "speaker": "host", "emotion": "happy",
+      "zh-HK": "風控部同事已經喺後台睇緊你嘅心跳，時間過咗一半有多喇喎！",
+      "zh-CN": "风控部已经在后台盯着你的倒计时了，时间已经过半啦！",
+      "en": "Compliance is watching your clock backstage—more than half your session is gone!"
+    },
+    { "id": "heckle_urgent_1", "speaker": "host", "emotion": "angry",
+      "zh-HK": "仲有幾秒！再唔撳掣就 Margin Call 幫你強制平倉架喇！",
+      "zh-CN": "最后几秒！再不动手，系统就要替你 Margin Call 强制平仓了！",
+      "en": "Final seconds! Click something now or the margin engine liquidates your seat!"
+    },
+    { "id": "heckle_urgent_2", "speaker": "host", "emotion": "angry",
+      "zh-HK": "快啲落單！倒數歸零就當你無條件爆倉，冇得補倉架！",
+      "zh-CN": "快点下单！倒计时归零直接判定硬回撤爆仓，没有补救机会！",
+      "en": "Lock an order NOW! Hit zero and it's an instant hard breach!"
+    },
+    { "id": "gaslight_1", "speaker": "host", "emotion": "neutral",
+      "zh-HK": "咁快手？呢條題目啱啱清過七成模擬帳戶……你有五秒反悔，確定唔改單？",
+      "zh-CN": "这么果断？这道题刚清算过七成模拟账户……给你五秒后悔窗，确定不改吗？",
+      "en": "Bold click. That exact trap just liquidated seventy percent of challengers. Five seconds—final order?"
+    },
+    { "id": "gaslight_2", "speaker": "host", "emotion": "happy",
+      "zh-HK": "嗯……好有趣嘅選擇。你肯定你唔係幫緊間 PropFirm 交 Reset Fee？",
+      "zh-CN": "嗯……很有意思的选择。你确定这不是在给 PropFirm 贡献重置费吗？",
+      "en": "Interesting choice… are you sure you're not just donating another reset fee?"
+    },
+    { "id": "gaslight_3", "speaker": "host", "emotion": "neutral",
+      "zh-HK": "真係鎖呢張單？合規部隻手指已經擺咗喺爆倉掣上面，確定？",
+      "zh-CN": "真的锁这张单？合规部的手指已经按在爆仓键上了，确认吗？",
+      "en": "Locking that in? Risk management has one finger hovering over the breach button. Final answer?"
+    },
+    { "id": "gaslight_4", "speaker": "host", "emotion": "neutral",
+      "zh-HK": "唔錯，好有自信喎……但通常最自信嗰單，都係輸得最甘嗰單，仲改唔改？",
+      "zh-CN": "不错，很有自信……但实盘里最自信的那一单，往往也是亏得最惨的，还要改吗？",
+      "en": "Very confident… though the trade you feel safest about is usually the one that blows the account. Change it?"
+    },
+    { "id": "correct_1", "speaker": "host", "emotion": "happy",
+      "zh-HK": "答啱！乾淨俐落，精準止盈食糊！",
+      "zh-CN": "回答正确！干净利落，精准止盈落袋！",
+      "en": "Correct! Clean execution—take profit filled right to the tick!"
+    },
+    { "id": "correct_2", "speaker": "host", "emotion": "happy",
+      "zh-HK": "靚呀！呢個魔鬼陷阱都呃你唔到，直接晉級下一關！",
+      "zh-CN": "漂亮！连这种魔鬼陷阱都骗不到你，直接晋级下一关！",
+      "en": "Brilliant! That trap didn't even scratch you—moving up the funding ladder!"
+    },
+    { "id": "correct_3", "speaker": "host", "emotion": "happy",
+      "zh-HK": "完全正確！真係有實盤功底，觀眾畀啲掌聲佢！",
+      "zh-CN": "完全正确！果然是真刀真枪做过实盘的高手，掌声送给他！",
+      "en": "Spot on! That is real desk experience right there—give it up for this trader!"
+    },
+    { "id": "correct_milestone", "speaker": "host", "emotion": "happy",
+      "zh-HK": "過關啦！你正式鎖定安全點資金，全場起身拍掌歡呼！",
+      "zh-CN": "通关啦！你正式锁定了安全点资金，全场起立鼓掌欢呼！",
+      "en": "Milestone unlocked! Your payout safety net is officially secured—listen to this crowd!"
+    },
+    { "id": "correct_million", "speaker": "host", "emotion": "happy",
+      "zh-HK": "一百萬美金！！你真係打爆咗成個風控委員會！全場起立致敬，新一代百萬實盤傳奇誕生啦！",
+      "zh-CN": "一百万美元！！你彻底打穿了风控委员会！全场起立致敬，新一代百万实盘传奇诞生了！",
+      "en": "ONE MILLION DOLLARS!! You beat the entire Risk Committee! Stand up everybody—a Funded Millionaire legend is born!"
+    },
+    { "id": "wrong_1", "speaker": "host", "emotion": "sad",
+      "zh-HK": "唉呀……錯咗！硬回撤爆倉，合規部即刻寄拒付電郵畀你！",
+      "zh-CN": "哎呀……答错了！硬回撤爆仓，合规部马上给你发拒付通知书！",
+      "en": "Oh no… WRONG! Account breached—compliance is drafting your violation email right now!"
+    },
+    { "id": "wrong_2", "speaker": "host", "emotion": "angry",
+      "zh-HK": "爆倉啦老細！一字之差就係天堂同地獄，今次要返去重買評估喇！",
+      "zh-CN": "爆仓啦！一字之差就是天堂和地狱，这次得回去重新买评估账号了！",
+      "en": "Liquidated! One tiny detail separates a funded payout from a reset fee!"
+    },
+    { "id": "wrong_timeout", "speaker": "host", "emotion": "angry",
+      "zh-HK": "時間到！逾時未落單，系統自動觸發 Margin Call 強制平倉出局！",
+      "zh-CN": "时间到！超时未下单，系统自动触发 Margin Call 强制平仓出局！",
+      "en": "Time's up! Automatic margin liquidation—you froze on the clock!"
+    },
+    { "id": "walkaway_confirm", "speaker": "host", "emotion": "neutral",
+      "zh-HK": "見好就收，提前申請出金！識得保住利潤先係真交易員，恭喜你安全帶走獎金！",
+      "zh-CN": "见好就收，提前申请出金！懂得保住利润才是真交易员，恭喜安全带走奖金！",
+      "en": "Smart risk management—locking in the payout and walking away green! Well played!"
+    },
+    { "id": "life_5050", "speaker": "host", "emotion": "neutral",
+      "zh-HK": "點差砍半啟動！幫你刪走兩個錯選項——但留低嗰兩個最似，自己小心啲！",
+      "zh-CN": "点差砍半启动！替你删掉两个错误选项——但剩下的两个最像，自己当心！",
+      "en": "Half Spread activated! Two wrong options eliminated—leaving only the nastiest trap against the truth."
+    },
+    { "id": "life_freeze", "speaker": "host", "emotion": "neutral",
+      "zh-HK": "延長盤時！加多四十五秒冷靜睇清楚題目每一個魔鬼關鍵字！",
+      "zh-CN": "延长盘时！增加四十五秒，冷静看清题干里的每一个魔鬼关键词！",
+      "en": "Session extended! Forty-five extra seconds on the clock—read every single word carefully."
+    },
+    { "id": "life_poll", "speaker": "host", "emotion": "happy",
+      "zh-HK": "散戶情緒投票出爐！溫馨提示，喺高難度關卡，跟住大多數散戶行隨時一齊跳樓架！",
+      "zh-CN": "散户情绪投票出炉！温馨提示，在高难关卡里，跟着多数散户冲往往是反指标哦！",
+      "en": "Retail sentiment poll is in! Friendly reminder: at high stakes, the retail herd is often a contrarian indicator."
+    },
+    { "id": "life_double", "speaker": "host", "emotion": "neutral",
+      "zh-HK": "對沖鎖單啟動！你有兩次落單機會，但今題唔准提早出金，兩槍全錯即刻爆倉！",
+      "zh-CN": "对冲锁单启动！你有两次作答机会，但本题禁止提前出金，两枪全错直接爆仓！",
+      "en": "Double Dip locked! You get two shots, no walking away—miss both and it's an instant breach!"
+    },
+    { "id": "life_double_miss1", "speaker": "host", "emotion": "sad",
+      "zh-HK": "第一槍打咗止損！仲有最後一次補倉機會，冷靜諗清楚先撳！",
+      "zh-CN": "第一枪打止损了！还有最后一次补救机会，冷静想清楚再点！",
+      "en": "First shot stopped out! One lifeline bullet left—take a breath and pick carefully!"
+    },
+    { "id": "life_switch", "speaker": "host", "emotion": "happy",
+      "zh-HK": "換品種！即刻幫你抽過一條同級數新題——順便畀你睇下頭先條題正解，唔好後悔呀！",
+      "zh-CN": "换品种！马上为你换一道同级别新题——顺便揭晓刚才那题的正解，别后悔哦！",
+      "en": "Switching symbol! Pulling a fresh question from the same tier—and yes, I'm showing you what the old answer was."
+    },
+    { "id": "life_risk", "speaker": "risk", "emotion": "happy",
+      "zh-HK": "喂，我係風控官！睇清楚螢幕下面我畀你嘅暗號，點到即止，爆唔爆倉靠你自己造化！",
+      "zh-CN": "喂，我是风控官！看清屏幕下面我给你的行业暗号，点到为止，能不能过全看你造化！",
+      "en": "Risk Manager on the line! Read my desk note carefully—I won't spell the letter, don't blow this."
+    },
+    { "id": "life_xray", "speaker": "risk", "emotion": "neutral",
+      "zh-HK": "條款顯微鏡掃描完成！魔鬼就藏喺我幫你標亮嘅條文同公式入面！",
+      "zh-CN": "条款显微镜扫描完成！魔鬼就藏在我为你高亮的条文和公式里！",
+      "en": "Fine-Print X-Ray complete! Look straight at the highlighted clause and formula."
+    },
+    { "id": "news_alert", "speaker": "host", "emotion": "angry",
+      "zh-HK": "緊急警報！美國紅字高波數據突襲！點差瞬間拉闊，選項出現滑點重排，穩住心態！",
+      "zh-CN": "紧急警报！美国红字高波数据突袭！点差瞬间拉宽，选项发生滑点重排，稳住心态！",
+      "en": "Breaking Red-Folder News Alert! Spreads blowing out—watch for option slippage shuffle!"
+    },
+    { "id": "risk_mode_gambler", "speaker": "host", "emotion": "happy",
+      "zh-HK": "夠膽色！你竟然放棄三十萬安全點揀 Intraday 賭徒模式，送多你兩張神卡，搏一鋪大嘅！",
+      "zh-CN": "够胆色！你竟然放弃三十万安全点选择日内赌徒模式，多送你两张神卡，干票大的！",
+      "en": "Nerves of steel! Ditching the three-hundred-K safety net for Intraday Gambler Mode—take two extra lifelines!"
+    },
+    { "id": "hft_flag", "speaker": "risk", "emotion": "surprised",
+      "zh-HK": "等陣！你唔夠一點五秒就秒揀答啱？合規部已標記你涉嫌 HFT 延遲套利！",
+      "zh-CN": "等一下！你不到一点五秒就秒选答对？合规部已标记你涉嫌 HFT 延迟套利！",
+      "en": "Hold on! Sub-second fill? Compliance just flagged your seat for suspected HFT latency arbitrage!"
+    }
+  ]
+}
