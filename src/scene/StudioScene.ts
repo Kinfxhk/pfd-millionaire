@@ -402,6 +402,8 @@ export class StudioScene {
       box.getSize(size);
       if (size.y > 0.01) root.scale.multiplyScalar(targetHeight / size.y);
       const box2 = new THREE.Box3().setFromObject(root);
+      // Keep the floor-contact offset on the inner mesh. Callers place the wrapper,
+      // so a later position.set(...) cannot sink centered GLB pivots through the floor.
       root.position.y -= box2.min.y;
       root.traverse((o) => {
         if ((o as THREE.Mesh).isMesh) {
@@ -409,7 +411,9 @@ export class StudioScene {
           o.receiveShadow = true;
         }
       });
-      return root;
+      const wrapper = new THREE.Group();
+      wrapper.add(root);
+      return wrapper;
     } catch {
       return null;
     }
@@ -427,8 +431,8 @@ export class StudioScene {
     ]);
 
     if (chairObj) {
-      // Chairs stay fixed in seat groups at exact Blender-verified offset z=-0.06;
-      // actors sit squarely at z=0 (centered Hips 0, 0.61, -0.02) and step smoothly to z=+0.54 for standing clips!
+      // Chairs stay fixed in seat groups at z=-0.06 with feet on the podium.
+      // Actors sit at z=0 (Hips ~0.61) on the cushion and step to z=+0.54 for standing clips.
       const hostChair = chairObj.clone();
       hostChair.position.set(0, 0, -0.06);
       this.hostSeat.add(hostChair);
