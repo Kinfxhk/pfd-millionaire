@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-OUT="assets_raw"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJ="${PFD_MILLIONAIRE_ROOT:-$(cd "$SCRIPT_DIR/.." && pwd)}"
+OUT="$PROJ/assets_raw"
 mkdir -p "$OUT/concepts" "$OUT/sfx" "$OUT/music" "$OUT/logs"
 
 gen_img() {

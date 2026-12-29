@@ -5,7 +5,8 @@ scene = bpy.context.scene
 scene.render.engine = 'BLENDER_EEVEE_NEXT' if 'BLENDER_EEVEE_NEXT' in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items else 'BLENDER_EEVEE'
 scene.render.resolution_x = 1280
 scene.render.resolution_y = 720
-scene.render.filepath = 'assets_raw/3d/qc_aligned.png'
+_PROJ = os.environ.get("PFD_MILLIONAIRE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+scene.render.filepath = os.path.join(_PROJ, "assets_raw/3d/qc_aligned.png")
 
 w = bpy.data.worlds.new("Studio")
 w.use_nodes = True
@@ -60,7 +61,7 @@ def load_rigged(path, loc, rot_z_deg):
     root.rotation_euler = (0, 0, math.radians(rot_z_deg))
     return root
 
-M = "public/models"
+M = os.path.join(_PROJ, "public/models")
 # Host on left (-1.75), facing inward-right (+35 deg); Contestant on right (+1.75), facing inward-left (-35 deg)
 load_static_prop(f"{M}/chair.glb", 1.12, (-1.80, 0.14, 0.0), 35)
 load_rigged(f"{M}/host.glb", (-1.70, -0.02, 0.0), 35)

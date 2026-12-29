@@ -5,7 +5,8 @@ scene = bpy.context.scene
 scene.render.engine = 'BLENDER_EEVEE_NEXT' if 'BLENDER_EEVEE_NEXT' in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items else 'BLENDER_EEVEE'
 scene.render.resolution_x = 1280
 scene.render.resolution_y = 720
-scene.render.filepath = 'assets_raw/3d/qc_stage.png'
+_PROJ = os.environ.get("PFD_MILLIONAIRE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+scene.render.filepath = os.path.join(_PROJ, "assets_raw/3d/qc_stage.png")
 
 # World dark studio
 w = bpy.data.worlds.new("Studio")
@@ -72,7 +73,7 @@ def load_norm(path, target_h, loc, rot_z_deg, frame=20):
     print(f"LOADED {os.path.basename(path)}: orig_h={h:.3f}, placed={tuple(round(x,2) for x in root.location)}")
     return root
 
-M = "public/models"
+M = os.path.join(_PROJ, "public/models")
 # Note: in Blender, +Y is into screen (away from camera at -Y), +Z is up!
 # glTF +Z (forward) imports to Blender -Y (facing camera at -Y)!
 load_norm(f"{M}/host.glb", 1.82, (-1.65, 0.0, 0.0), 40)

@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
-PROJ="."
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJ="${PFD_MILLIONAIRE_ROOT:-$(cd "$SCRIPT_DIR/.." && pwd)}"
 OUT="$PROJ/assets_raw/3d"
-SCRIPTS="HIGGSFIELD_SCRIPTS"
+SCRIPTS="${HIGGSFIELD_SCRIPTS:?Set HIGGSFIELD_SCRIPTS to the higgsfield scripts directory}"
 mkdir -p "$OUT/png" "$OUT/raw" "$OUT/clips" "$OUT/logs"
 
 # Convert webp-bytes to true PNG first

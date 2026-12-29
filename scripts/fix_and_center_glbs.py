@@ -1,9 +1,11 @@
 import os, json, glob, struct, subprocess, urllib.request
 
-PROJ = "."
+PROJ = os.environ.get("PFD_MILLIONAIRE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(PROJ, "assets_raw/3d/raw")
 CLIPS = os.path.join(PROJ, "assets_raw/3d/clips_real")
-SCRIPTS = "HIGGSFIELD_SCRIPTS"
+SCRIPTS = os.environ.get("HIGGSFIELD_SCRIPTS", "")
+if not SCRIPTS:
+    raise SystemExit("Set HIGGSFIELD_SCRIPTS to the higgsfield scripts directory")
 os.makedirs(CLIPS, exist_ok=True)
 
 def get_result_url(json_path):
