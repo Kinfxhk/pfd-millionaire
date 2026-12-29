@@ -1,6 +1,6 @@
 import os, sys, glob, json, struct, shutil, tempfile, subprocess
 
-PROJ = "."
+PROJ = os.environ.get("PFD_MILLIONAIRE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC_DIR = os.path.join(PROJ, "public/models")
 BAK_DIR = os.path.join(PROJ, "assets_raw/3d/uncompressed")
 os.makedirs(BAK_DIR, exist_ok=True)

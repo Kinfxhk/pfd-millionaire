@@ -1,6 +1,7 @@
 import bpy
+import os
 
-M = "public/models"
+M = os.path.join(os.environ.get("PFD_MILLIONAIRE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "public/models")
 for name in ("host.glb", "contestant.glb", "audience.glb"):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=f"{M}/{name}")

@@ -1,6 +1,6 @@
 import bpy, mathutils, os
 
-M = "public/models"
+M = os.path.join(os.environ.get("PFD_MILLIONAIRE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "public/models")
 
 def inspect_glb(name, target_h=None, clip_hint=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)

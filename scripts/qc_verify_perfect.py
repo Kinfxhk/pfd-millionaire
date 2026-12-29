@@ -5,7 +5,8 @@ scene = bpy.context.scene
 scene.render.engine = 'BLENDER_EEVEE_NEXT' if 'BLENDER_EEVEE_NEXT' in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items else 'BLENDER_EEVEE'
 scene.render.resolution_x = 1280
 scene.render.resolution_y = 720
-scene.render.filepath = 'assets_raw/3d/qc_perfect_seat.png'
+_PROJ = os.environ.get("PFD_MILLIONAIRE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+scene.render.filepath = os.path.join(_PROJ, "assets_raw/3d/qc_perfect_seat.png")
 
 w = bpy.data.worlds.new("Studio"); w.use_nodes = True
 bg = w.node_tree.nodes.get("Background")
@@ -60,7 +61,7 @@ def load_char(path, clip_name):
                     break
     return root
 
-M = "public/models"
+M = os.path.join(_PROJ, "public/models")
 
 # Host seat group on left (-1.62)
 host_grp = bpy.data.objects.new("HostSeat", None); scene.collection.objects.link(host_grp)
