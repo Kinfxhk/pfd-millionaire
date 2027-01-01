@@ -157,7 +157,7 @@ export function generateParametricQuestions(): QuestionItem[] {
       [
         { val: `${rec}%`, isCorrect: true },
         { val: `${trap1}%`, isCorrect: false, isTrap: true },
-        { val: `${trap2}%`, isCorrect: false },
+        { val: `${trap2 === trap1 ? +(rec * 0.8).toFixed(1) : trap2}%`, isCorrect: false },
         { val: `${trap3}%`, isCorrect: false },
       ],
       seq * 47
@@ -587,7 +587,7 @@ export function generateParametricQuestions(): QuestionItem[] {
         { val: `${pct}%`, isCorrect: true },
         { val: `${trapVal}%`, isCorrect: false, isTrap: true },
         { val: `${o1}%`, isCorrect: false },
-        { val: `${o2}%`, isCorrect: false },
+        { val: `${o2 === trapVal ? +(pct + 15).toFixed(1) : o2}%`, isCorrect: false },
       ],
       seq * 83
     );
@@ -935,7 +935,7 @@ export function generateParametricQuestions(): QuestionItem[] {
         { val: fmtUsd(fee), isCorrect: true },
         { val: fmtUsd(trap10x), isCorrect: false, isTrap: true },
         { val: fmtUsd(trap1), isCorrect: false },
-        { val: fmtUsd(trapHalf), isCorrect: false },
+        { val: fmtUsd(trapHalf === trap1 ? fee * 2 : trapHalf), isCorrect: false },
       ],
       seq * 113
     );

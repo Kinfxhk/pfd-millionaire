@@ -16,6 +16,8 @@ import { AudioBroadcast } from './engine/AudioBroadcast';
 import { QuestionDeck } from './engine/QuestionDeck';
 import { downloadResultCardPNG } from './ui/BreachCardCanvas';
 
+const DISPLAY_LABELS: ChoiceKey[] = ['A', 'B', 'C', 'D'];
+const CONFIRM_SECONDS = 5;
 const ALL_LIFELINES: LifelineId[] = [
   'fifty_fifty',
   'freeze_time',
@@ -52,13 +54,14 @@ class MillionaireApp {
 
   private currentTier = 1; // 1..15
   private currentQ: QuestionItem | null = null;
-  private displayOrder: ChoiceKey[] = ['A', 'B', 'C', 'D']; // supports Red-Folder News slippage shuffle!
+  private displayOrder = [...DISPLAY_LABELS]; // supports Red-Folder News slippage shuffle!
   private riskMode: RiskMode = 'eod_safe';
 
   private timeLimit = 30;
   private timeLeft = 30;
   private questionStartTs = 0;
-  private timerInterval: number | null = null;
+  private questionDeadline = 0;
+  private countdownTimer: number | null = null;
   private heckleFlags = { early: false, mid: false, urgent: false };
 
   private eliminated = new Set<ChoiceKey>();
@@ -68,7 +71,7 @@ class MillionaireApp {
   private keywordHighlight = false;
   private doubleDipActive = false;
   private doubleDipAttemptsLeft = 0;
-  private skippedQuestion: QuestionItem | null = null;
+  private skippedQuestion: { question: QuestionItem; label: ChoiceKey } | null = null;
 
   private newsEventActive = false;
   private newsBlurActive = false;
@@ -76,8 +79,8 @@ class MillionaireApp {
 
   private pendingChoice: ChoiceKey | null = null;
   private firstPickedChoice: ChoiceKey | null = null;
-  private confirmCountdown = 5;
-  private confirmInterval: number | null = null;
+  private confirmCountdown = CONFIRM_SECONDS;
+  private confirmStartedAt = 0;
   private shakenOutCount = 0;
 
   private badges = new Set<string>();
@@ -138,6 +141,7 @@ class MillionaireApp {
   }
 
   private onKeyDown(e: KeyboardEvent): void {
+    if (e.repeat || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
     if (this.phase === 'playing' && !this.newsBlurActive) {
       const map: Record<string, number> = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
       const idx = map[e.key.toLowerCase()];
@@ -178,6 +182,7 @@ class MillionaireApp {
   }
 
   private getMissedReasonText(): string {
+    if (this.lastOutcome !== 'breach') return '';
     if (this.missedIsTimeout) {
       if (this.lang === 'en') return 'Failed to execute before clock expiry — Auto Margin Call Liquidation.';
       if (this.lang === 'zh-CN') return this.tc('超时未下单，触发系统自动 Margin Call 强制平仓。');
@@ -243,11 +248,14 @@ class MillionaireApp {
   }
 
   private pushFlag(text: string, tone: 'warn' | 'red' | 'green'): void {
-    this.complianceFlags.unshift({ text, tone });
+    const flag = { text, tone };
+    this.complianceFlags.unshift(flag);
     this.complianceFlags = this.complianceFlags.slice(0, 3);
     this.render();
     window.setTimeout(() => {
-      this.complianceFlags.pop();
+      const index = this.complianceFlags.indexOf(flag);
+      if (index === -1) return;
+      this.complianceFlags.splice(index, 1);
       this.render();
     }, 6500);
   }
@@ -284,11 +292,14 @@ class MillionaireApp {
     }, 1800);
   }
 
-  private loadTier(tier: number): void {
+  private loadTier(tier: number, skipped?: QuestionItem): void {
     this.clearTimers();
+    this.skippedQuestion = skipped
+      ? { question: skipped, label: DISPLAY_LABELS[this.displayOrder.indexOf(skipped.correct)] }
+      : null;
     this.currentTier = tier;
     this.currentQ = this.deck.drawForTier(tier);
-    this.displayOrder = ['A', 'B', 'C', 'D'];
+    this.displayOrder = [...DISPLAY_LABELS];
     this.eliminated.clear();
     this.pollVisible = false;
     this.riskHintVisible = false;
@@ -296,7 +307,6 @@ class MillionaireApp {
     this.keywordHighlight = false;
     this.doubleDipActive = false;
     this.doubleDipAttemptsLeft = 0;
-    this.skippedQuestion = null;
     this.pendingChoice = null;
     this.firstPickedChoice = null;
     this.lastPickedForDisplay = null;
@@ -306,6 +316,7 @@ class MillionaireApp {
     this.timeLimit = step.timeLimitSec;
     this.timeLeft = step.timeLimitSec;
     this.questionStartTs = performance.now();
+    this.questionDeadline = this.questionStartTs + this.timeLimit * 1000;
     this.phase = 'playing';
 
     // Adaptive studio mood + music bed
@@ -325,8 +336,9 @@ class MillionaireApp {
     this.studio.actHost('TalkPassionately');
     this.studio.actContestant('ChairSitIdle');
 
+    const question = this.currentQ;
     window.setTimeout(() => {
-      if (this.phase === 'playing') {
+      if (this.phase === 'playing' && this.currentQ === question) {
         this.studio.setCamera('TWO_SHOT');
         this.studio.actHost('ChairSitIdle');
       }
@@ -335,9 +347,10 @@ class MillionaireApp {
     // Random Red-Folder High-Impact News Blackout Event (once per run between Q6-Q13)!
     this.newsEventActive = false;
     this.newsBlurActive = false;
-    if (!this.newsUsedThisRun && tier >= 6 && tier <= 13 && (tier === 7 || Math.random() < 0.35)) {
+    if (!skipped && !this.newsUsedThisRun && tier >= 6 && tier <= 13 && (tier === 7 || Math.random() < 0.35)) {
       this.triggerRedFolderNews();
     } else {
+      if (skipped) this.showBanner('life_switch', 'host');
       const qTxt = this.currentQ.i18n[this.lang].question;
       this.audio.speakQuestion(qTxt, this.lang, this.currentQ.i18n['zh-CN'].question);
     }
@@ -359,7 +372,7 @@ class MillionaireApp {
     // After 1.8s spread-widening blur, slippage shuffles visual slot positions!
     window.setTimeout(() => {
       if (this.phase !== 'playing') return;
-      const arr: ChoiceKey[] = ['A', 'B', 'C', 'D'];
+      const arr = [...DISPLAY_LABELS];
       for (let i = arr.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [arr[i], arr[j]] = [arr[j], arr[i]];
@@ -372,11 +385,25 @@ class MillionaireApp {
     }, 1800);
   }
 
-  private startQuestionTimer(): void {
+  // Recompute from the deadline when a background tab or a busy frame delays a tick.
+  private startCountdown(deadline: () => number, onTick: (seconds: number) => void): void {
     this.clearTimers();
-    this.timerInterval = window.setInterval(() => {
-      if (this.phase !== 'playing') return;
-      this.timeLeft = Math.max(0, this.timeLeft - 1);
+    const tick = () => {
+      const remaining = Math.max(0, deadline() - performance.now());
+      const seconds = Math.ceil(remaining / 1000);
+      if (seconds > 0) {
+        const nextTick = remaining - (seconds - 1) * 1000;
+        this.countdownTimer = window.setTimeout(tick, Math.ceil(nextTick));
+      }
+      onTick(seconds);
+    };
+    tick();
+  }
+
+  private startQuestionTimer(): void {
+    this.startCountdown(() => this.questionDeadline, (seconds) => {
+      if (this.phase !== 'playing' || this.timeLeft === seconds) return;
+      this.timeLeft = seconds;
       const ratio = this.timeLeft / this.timeLimit;
 
       // Millisecond-synced countdown ticks & Lub-Dub heartbeat
@@ -409,22 +436,27 @@ class MillionaireApp {
       } else {
         this.patchTimerPill();
       }
-    }, 1000);
+    });
   }
 
   private clearTimers(): void {
-    if (this.timerInterval) {
-      window.clearInterval(this.timerInterval);
-      this.timerInterval = null;
-    }
-    if (this.confirmInterval) {
-      window.clearInterval(this.confirmInterval);
-      this.confirmInterval = null;
+    if (this.countdownTimer !== null) {
+      window.clearTimeout(this.countdownTimer);
+      this.countdownTimer = null;
     }
   }
 
+  private canPlay(): boolean {
+    if (this.phase !== 'playing') return false;
+    // An input event can run before an overdue timer callback.
+    this.timeLeft = Math.max(0, Math.ceil((this.questionDeadline - performance.now()) / 1000));
+    if (this.timeLeft > 0) return true;
+    this.handleTimeoutBreach();
+    return false;
+  }
+
   private onPickOption(choice: ChoiceKey): void {
-    if (this.phase !== 'playing' || !this.currentQ || this.eliminated.has(choice)) return;
+    if (!this.canPlay() || !this.currentQ || this.newsBlurActive || this.eliminated.has(choice)) return;
 
     // If Double Dip is active, resolve immediately without the 5s regret window!
     if (this.doubleDipActive) {
@@ -440,8 +472,8 @@ class MillionaireApp {
 
     this.pendingChoice = choice;
     this.phase = 'confirm_window';
-    this.confirmCountdown = 5;
-    this.clearTimers();
+    this.confirmCountdown = CONFIRM_SECONDS;
+    this.confirmStartedAt = performance.now();
 
     this.audio.playSfx('final_lock', 0.72);
     this.studio.setMood('final_lock');
@@ -452,22 +484,25 @@ class MillionaireApp {
     const gPick = ['gaslight_1', 'gaslight_2', 'gaslight_3', 'gaslight_4'][Math.floor(Math.random() * 4)];
     this.showBanner(gPick, 'host');
 
-    this.confirmInterval = window.setInterval(() => {
-      this.confirmCountdown--;
+    this.startCountdown(() => this.confirmStartedAt + CONFIRM_SECONDS * 1000, (seconds) => {
+      if (this.confirmCountdown === seconds) return;
+      this.confirmCountdown = seconds;
       this.audio.playCountdownTick(this.confirmCountdown);
       if (this.confirmCountdown <= 0) {
         this.lockFinalAnswer();
       } else {
         this.patchConfirmCountdown();
       }
-    }, 1000);
+    });
 
     this.render();
   }
 
   private cancelConfirmWindow(): void {
     if (this.phase !== 'confirm_window') return;
-    this.clearTimers();
+    const pausedMs = performance.now() - this.confirmStartedAt;
+    if (pausedMs >= CONFIRM_SECONDS * 1000) return this.lockFinalAnswer();
+    this.questionDeadline += pausedMs;
     this.pendingChoice = null;
     this.phase = 'playing';
     this.studio.setMood(this.currentTier <= 5 ? 'phase1' : this.currentTier <= 10 ? 'phase2' : 'phase3');
@@ -484,11 +519,6 @@ class MillionaireApp {
     const elapsedSec = (performance.now() - this.questionStartTs) / 1000;
     const isCorrect = chosen === this.currentQ.correct;
 
-    // Track "Shaken-Out Counter": player originally had right answer, got scared by host & changed to wrong!
-    if (!isCorrect && this.firstPickedChoice === this.currentQ.correct && chosen !== this.firstPickedChoice) {
-      this.shakenOutCount++;
-    }
-
     // Handle Double Dip miss #1
     if (!isCorrect && this.doubleDipActive && this.doubleDipAttemptsLeft > 1) {
       this.doubleDipAttemptsLeft = 1;
@@ -502,6 +532,11 @@ class MillionaireApp {
       this.startQuestionTimer();
       this.render();
       return;
+    }
+
+    // Only a final miss counts, even if Double Dip allowed a retry.
+    if (!isCorrect && this.firstPickedChoice === this.currentQ.correct) {
+      this.shakenOutCount++;
     }
 
     this.phase = 'resolving';
@@ -535,6 +570,7 @@ class MillionaireApp {
         }
 
         if (this.currentTier === 15) {
+          this.audio.setMusic(null);
           this.audio.playSfx('crowd_cheer_big', 0.9);
           this.studio.setCamera('CRANE_ORBIT');
           this.studio.actContestant('VictoryCheer');
@@ -544,7 +580,7 @@ class MillionaireApp {
           this.lastOutcome = 'legend';
           if (this.riskMode === 'intraday_gambler') this.badges.add('🔥 NO-SAFETY GAMBLER LEGEND');
           this.phase = 'gameover';
-        } else if (step.milestone) {
+        } else if (step.milestone === 'SAFE_1' || (step.milestone === 'SAFE_2' && this.riskMode === 'eod_safe')) {
           this.audio.playSfx('crowd_cheer_big', 0.85);
           this.studio.setCamera('CROWD_SWEEP');
           this.studio.actContestant('SitCheer');
@@ -579,7 +615,9 @@ class MillionaireApp {
   private triggerBreach(isTimeout: boolean): void {
     this.audio.setMusic(null);
     this.audio.playSfx('breach_slam', 0.9);
-    window.setTimeout(() => this.audio.playSfx('crowd_gasp_boo', 0.8), 260);
+    window.setTimeout(() => {
+      if (this.phase === 'gameover') this.audio.playSfx('crowd_gasp_boo', 0.8);
+    }, 260);
     this.studio.setMood('breach');
     this.studio.director.triggerShake(0.32);
     this.studio.setCamera('CROWD_SWEEP');
@@ -605,7 +643,7 @@ class MillionaireApp {
   }
 
   private walkAway(): void {
-    if (this.phase !== 'playing' || this.doubleDipActive || this.tiersCleared === 0) return;
+    if (!this.canPlay() || this.doubleDipActive || this.tiersCleared === 0) return;
     this.clearTimers();
     this.audio.setMusic(null);
     this.audio.playSfx('crowd_walkaway', 0.8);
@@ -630,7 +668,7 @@ class MillionaireApp {
       this.render();
       return;
     }
-    if (this.currentTier === 10) {
+    if (this.currentTier === 10 && this.riskMode === 'eod_safe') {
       this.showBanner('phase3_enter', 'host');
     }
     this.loadTier(this.currentTier + 1);
@@ -655,7 +693,7 @@ class MillionaireApp {
   }
 
   private useLifeline(id: LifelineId): void {
-    if (this.phase !== 'playing' || !this.currentQ || !this.activeLifelines.get(id)) return;
+    if (!this.canPlay() || !this.currentQ || this.newsBlurActive || !this.activeLifelines.get(id)) return;
     if (this.doubleDipActive) return; // Double Dip locks all other lifelines!
 
     this.activeLifelines.set(id, false);
@@ -665,7 +703,7 @@ class MillionaireApp {
       case 'fifty_fifty': {
         this.audio.playSfx('fifty_fifty', 0.8);
         const keep = new Set<ChoiceKey>(q.fiftyFiftyKeep);
-        for (const k of ['A', 'B', 'C', 'D'] as ChoiceKey[]) {
+        for (const k of DISPLAY_LABELS) {
           if (!keep.has(k)) this.eliminated.add(k);
         }
         this.showBanner('life_5050', 'host');
@@ -675,6 +713,7 @@ class MillionaireApp {
         this.audio.playSfx('lifeline_chime', 0.78);
         this.timeLeft += 45;
         this.timeLimit += 45;
+        this.questionDeadline += 45000;
         this.keywordHighlight = true;
         this.studio.setCamera('TWO_SHOT');
         this.showBanner('life_freeze', 'host');
@@ -695,20 +734,9 @@ class MillionaireApp {
         break;
       }
       case 'switch_q': {
-        this.skippedQuestion = q;
         this.audio.playSfx('fifty_fifty', 0.75);
-        const nextQ = this.deck.drawForTier(this.currentTier);
-        this.currentQ = nextQ;
-        this.displayOrder = ['A', 'B', 'C', 'D'];
-        this.eliminated.clear();
-        this.pollVisible = false;
-        this.riskHintVisible = false;
-        this.xrayVisible = false;
-        this.keywordHighlight = false;
-        this.timeLeft = LADDER[this.currentTier - 1].timeLimitSec;
-        this.showBanner('life_switch', 'host');
-        this.audio.speakQuestion(nextQ.i18n[this.lang].question, this.lang, nextQ.i18n['zh-CN'].question);
-        break;
+        this.loadTier(this.currentTier, q);
+        return;
       }
       case 'risk_manager': {
         this.audio.playSfx('lifeline_chime', 0.78);
@@ -735,18 +763,20 @@ class MillionaireApp {
 
   private highlightKeywords(text: string, keywords?: string[]): string {
     const converted = this.tc(text);
-    let html = this.escapeHtml(converted);
-    if (!this.keywordHighlight || !keywords || keywords.length === 0) return html;
-    for (const kw of keywords) {
-      if (!kw || kw.length < 2) continue;
-      const convertedKw = this.tc(kw);
-      const variants = convertedKw === kw ? [kw] : [convertedKw, kw];
-      for (const v of variants) {
-        const safe = v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        html = html.replace(new RegExp(safe, 'gi'), (m) => `<span class="kw-hl">${m}</span>`);
-      }
-    }
-    return html;
+    if (!this.keywordHighlight || !keywords?.length) return this.escapeHtml(converted);
+
+    // Match once on plain text so later keywords (e.g. CL) cannot alter the span markup.
+    const pattern = keywords
+      .filter((kw) => kw && kw.length >= 2)
+      .flatMap((kw) => [this.tc(kw), kw])
+      .sort((a, b) => b.length - a.length)
+      .map((v) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .join('|');
+    if (!pattern) return this.escapeHtml(converted);
+    return converted
+      .split(new RegExp('(' + pattern + ')', 'gi'))
+      .map((part, i) => i % 2 ? `<span class="kw-hl">${this.escapeHtml(part)}</span>` : this.escapeHtml(part))
+      .join('');
   }
 
   private render(): void {
@@ -754,7 +784,6 @@ class MillionaireApp {
     const tc = (s: string) => this.tc(s);
     const currentStep = LADDER[this.currentTier - 1];
     const qLoc = this.currentQ ? this.currentQ.i18n[this.lang] : null;
-    const displayLabels: ChoiceKey[] = ['A', 'B', 'C', 'D'];
     const cantoneseLabel = this.script === 'hans' ? '广东话' : '廣東話';
     const mandarinLabel = this.script === 'hans' ? '普通话' : '普通話';
 
@@ -859,8 +888,8 @@ class MillionaireApp {
         drawers.push(`<div><strong>${tc(ui.doubleDipActive)}</strong></div>`);
       }
       if (this.skippedQuestion) {
-        const sq = this.skippedQuestion;
-        const skippedAns = `${sq.correct}: ${sq.i18n[this.lang].options[sq.correct]}`;
+        const { question: sq, label } = this.skippedQuestion;
+        const skippedAns = `${label}: ${sq.i18n[this.lang].options[sq.correct]}`;
         drawers.push(`<div style="color:var(--warn)">${this.escapeHtml(tc(ui.switchedReveal(skippedAns)))}</div>`);
       }
       if (this.riskHintVisible) {
@@ -877,7 +906,7 @@ class MillionaireApp {
               ${this.displayOrder
                 .map((origKey, idx) => {
                   const pct = this.currentQ!.retailPoll[origKey];
-                  const visLabel = displayLabels[idx];
+                  const visLabel = DISPLAY_LABELS[idx];
                   return `
                     <div class="poll-bar-wrap">
                       <div style="display:flex;justify-content:space-between"><span>${visLabel}</span><span>${pct}%</span></div>
@@ -961,7 +990,7 @@ class MillionaireApp {
           <div class="options-grid ${this.newsBlurActive ? 'news-blur' : ''}">
             ${this.displayOrder
               .map((origKey, idx) => {
-                const visLabel = displayLabels[idx];
+                const visLabel = DISPLAY_LABELS[idx];
                 const isElim = this.eliminated.has(origKey);
                 const isSel = this.pendingChoice === origKey || this.lastPickedForDisplay === origKey;
                 const showReveal = this.phase === 'explained';
@@ -1048,7 +1077,7 @@ class MillionaireApp {
         isBreach && this.currentQ && qLoc
           ? `<div class="expl-box">
                <div style="color:var(--neg);font-weight:700;margin-bottom:6px">${tc(ui.breachClauseLabel)}: ${this.escapeHtml(missedReasonText)}</div>
-               <div style="color:var(--ok);font-weight:700;margin-bottom:6px">✓ ${this.currentQ.correct}. ${this.escapeHtml(tc(qLoc.options[this.currentQ.correct]))}</div>
+               <div style="color:var(--ok);font-weight:700;margin-bottom:6px">✓ ${DISPLAY_LABELS[this.displayOrder.indexOf(this.currentQ.correct)]}. ${this.escapeHtml(tc(qLoc.options[this.currentQ.correct]))}</div>
                <div>${this.escapeHtml(tc(qLoc.explanation))}</div>
              </div>`
           : '';
@@ -1235,6 +1264,9 @@ class MillionaireApp {
     if (restartBtn) {
       restartBtn.onclick = () => {
         this.phase = 'title';
+        this.audio.stopVoice();
+        this.hostBanner.visible = false;
+        this.complianceFlags = [];
         this.studio.setMood('idle');
         this.studio.setCamera('CRANE_ORBIT', true);
         this.render();

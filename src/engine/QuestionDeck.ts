@@ -38,7 +38,10 @@ export class QuestionDeck {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) parsed.forEach((id) => this.seenIds.add(String(id)));
+        if (Array.isArray(parsed)) {
+          const validIds = new Set(this.allQuestions.map((q) => q.id));
+          this.seenIds = new Set(parsed.filter((id) => validIds.has(id)));
+        }
       }
     } catch {
       // ignore private-mode storage errors
@@ -47,9 +50,8 @@ export class QuestionDeck {
 
   private saveSeen(): void {
     try {
-      // Keep rolling history up to 900 ids
-      const arr = Array.from(this.seenIds).slice(-900);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+      // The bank bounds this set. Drop IDs only when their tier resets.
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(this.seenIds)));
     } catch {
       // ignore
     }
