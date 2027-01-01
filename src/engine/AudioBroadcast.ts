@@ -37,6 +37,7 @@ export class AudioBroadcast {
   private currentMusicEl: HTMLAudioElement | null = null;
   private currentMusicKey: MusicPhase = null;
   private sfxCache = new Map<SfxName, HTMLAudioElement>();
+  private playingSfx = new Set<HTMLAudioElement>();
 
   public muted = false;
   public readQuestionAloud = true;
@@ -72,10 +73,10 @@ export class AudioBroadcast {
   public setMuted(m: boolean): void {
     this.muted = m;
     if (this.currentMusicEl) this.currentMusicEl.muted = m;
-    if (this.currentVoiceEl) this.currentVoiceEl.muted = m;
-    if (m && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      this.speakingFallback = false;
+    if (m) {
+      this.stopVoice();
+      for (const el of this.playingSfx) el.pause();
+      this.playingSfx.clear();
     }
   }
 
@@ -91,10 +92,15 @@ export class AudioBroadcast {
     }
     const clone = el.cloneNode(true) as HTMLAudioElement;
     clone.volume = volume;
-    clone.play().catch(() => {
+    this.playingSfx.add(clone);
+    clone.onended = () => this.playingSfx.delete(clone);
+    const onFailure = () => {
+      if (!this.playingSfx.delete(clone)) return;
       // Subtle Web Audio fallback tone if mp3 missing
       this.playSynthTone(name === 'breach_slam' ? 95 : 520, 0.14, 0.12);
-    });
+    };
+    clone.onerror = onFailure;
+    clone.play().catch(onFailure);
   }
 
   public setMusic(phase: MusicPhase): void {
@@ -209,7 +215,8 @@ export class AudioBroadcast {
     }
 
     el.play().catch(() => {
-      if (text) this.speakTextFallback(text, lang);
+      // Pausing a pending play() can reject after a new voice has taken over.
+      if (this.currentVoiceEl === el && text) this.speakTextFallback(text, lang);
     });
 
     return text;
@@ -223,8 +230,11 @@ export class AudioBroadcast {
       this.speakTextFallback(text, lang, 1.03, mandarinFallbackText);
     };
     // Wait briefly so host voice line isn't cut off immediately if already playing
-    if (this.currentVoiceEl && !this.currentVoiceEl.paused && !this.currentVoiceEl.ended) {
-      this.currentVoiceEl.addEventListener('ended', doSpeak, { once: true });
+    const voice = this.currentVoiceEl;
+    if (voice && !voice.paused && !voice.ended) {
+      voice.addEventListener('ended', () => {
+        if (this.currentVoiceEl === voice) doSpeak();
+      }, { once: true });
       return;
     }
     doSpeak();
