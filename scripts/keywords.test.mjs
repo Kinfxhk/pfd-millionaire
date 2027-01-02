@@ -8,6 +8,20 @@ const hl = (s) => `<span class="kw-hl">${s}</span>`;
 test('keywords do not match inside other words or numbers', () => {
   assert.equal(highlightPrompt('Price moves on ES from 24% to 4%', ['ES', '4%']), `Price moves on ${hl('ES')} from 24% to ${hl('4%')}`);
   assert.equal(highlightPrompt('MCL and CL', ['MCL', 'CL']), `${hl('MCL')} and ${hl('CL')}`);
+  assert.equal(highlightPrompt('quantitative quant model', ['quant']), `quantitative ${hl('quant')} model`);
+  assert.equal(highlightPrompt('Manage $1M with 50K and 1.5D', ['$1', '50', '1.5']), `Manage ${hl('$1M')} with ${hl('50K')} and ${hl('1.5D')}`);
+});
+
+test('uppercase acronyms do not match lowercase words or plurals', () => {
+  assert.match(highlightPrompt('mess pros 「靜態回撤」', ['MES', 'PRO']), /kw-hl">靜態回撤/);
+  assert.ok(!highlightPrompt('mess pros 「靜態回撤」', ['MES', 'PRO']).includes(`${hl('mess')}`));
+  assert.equal(highlightPrompt('Trade MESs and ETFs', ['MES', 'ETF']), `Trade ${hl('MESs')} and ${hl('ETFs')}`);
+});
+
+test('fallback cues are not starved by earlier rejected fragments', () => {
+  const out = highlightPrompt('甲a11 乙b12 丙c13 丁d14 戊e15 己f16 庚g17 辛h18 必須 ES', []);
+  assert.ok(out.includes(hl('ES')));
+  assert.ok(out.includes(hl('必須')));
 });
 
 test('falls back when no keyword appears in the prompt', () => {

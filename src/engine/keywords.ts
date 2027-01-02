@@ -3,7 +3,7 @@ const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 interface Span { start: number; end: number }
 
-/** Finds whole-term matches, so "ES" skips "moves" and "4%" skips "24%". */
+/** Finds whole-term matches, so "ES" skips "moves", "4%" skips "24%", and "$1" skips "$1M". */
 function findSpans(text: string, keywords: string[]): Span[] {
   const spans: Span[] = [];
   const list = [...new Set(keywords.map((k) => k?.trim() ?? '').filter((k) => k.length >= 2))];
@@ -17,14 +17,19 @@ function findSpans(text: string, keywords: string[]): Span[] {
       const start = m.index;
       let end = start + m[0].length;
       const before = text.slice(Math.max(0, start - 2), start);
-      const after = text.slice(end, end + 3);
+      const after = text.slice(end, end + 6);
       let ok = true;
+      if (acronym && m[0] !== kw) ok = false;
       if (/^[A-Za-z0-9]/.test(kw) && /[A-Za-z0-9]$/.test(before)) ok = false;
       if (/^[0-9]/.test(kw) && /[0-9][.,]$/.test(before)) ok = false;
-      if (/[0-9]$/.test(kw) && /^(?:[0-9]|[.,][0-9])/.test(after)) ok = false;
+      if (/[0-9]$/.test(kw) && /^(?:[0-9]|[.,][0-9]|[A-Za-z])/.test(after)) ok = false;
       if (acronym && /^[A-Za-z]/.test(after)) {
         const plural = /^e?s(?![A-Za-z])/.exec(after);
         if (plural) end += plural[0].length;
+        else ok = false;
+      } else if (!acronym && /[A-Za-z]$/.test(kw) && /^[A-Za-z]/.test(after)) {
+        const inflection = /^(?:e?s|e?d|ing|ers?|ly)(?![A-Za-z])/i.exec(after);
+        if (inflection) end += inflection[0].length;
         else ok = false;
       }
       if (ok && !spans.some((s) => start < s.end && end > s.start)) spans.push({ start, end });
@@ -56,12 +61,12 @@ function fallbackSpans(text: string, keywords: string[]): Span[] {
 
   const cues = [
     ...grab(text, /「([^「」]{2,30})」|“([^“”]{2,30})”|"([^"]{2,40})"|‘([^‘’]{2,40})’|`([^`]{2,30})`/g),
-    ...grab(text, /[-+−]?\$?\d(?:[\d,]*\d)?(?:\.\d+)?(?:\s?(?:%|×|bps|倍|點|点|手|口|日|天|個月|个月|年|分鐘|分钟)|[xR](?![A-Za-z]))?/g),
+    ...grab(text, /[-+−]?\$?\d(?:[\d,]*\d)?(?:\.\d+)?(?:[KMBkmb](?![A-Za-z])|\s?(?:%|×|bps|倍|點|点|手|口|日|天|個月|个月|年|分鐘|分钟)|[xRD](?![A-Za-z]))?/g),
     ...grab(text, /\b[A-Z][A-Z0-9&]+\b|\b[A-Z][a-z]+[A-Z][A-Za-z]*\b/g),
     ...grab(text, /（([A-Za-z][^（）]{1,30})）/g),
     ...grab(text, /唔係|不是|並非|并非|不屬於|不属于|除外|必須|必须|只有|最多|最少|最高|最低|最大|最小/g),
   ];
-  const fromCues = findSpans(text, [...new Set(cues)].filter((c) => c.length >= 2).slice(0, 8));
+  const fromCues = findSpans(text, [...new Set(cues)].filter((c) => c.length >= 2)).slice(0, 8);
   if (fromCues.length) return fromCues;
 
   const longWords = grab(text, /\b[A-Za-z][A-Za-z-]{7,}\b/g).filter((w) => !STOP.has(w.toLowerCase()));
