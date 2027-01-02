@@ -24,6 +24,7 @@ A Three.js 3D interactive broadcast game show testing traders on **PropFirm rule
 ```bash
 npm install
 npm run validate:bank
+npm test
 npm run dev
 ```
 
