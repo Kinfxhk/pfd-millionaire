@@ -1,10 +1,24 @@
 import type { QuestionItem } from '../types';
 import { generateParametricQuestions } from '../data/parametric/generator';
+import { stripMarkdown } from './keywords';
 
 // Eagerly import all curated domain JSON banks under src/data/questions/*.json
 const modules = import.meta.glob<{ default: QuestionItem[] }>('../data/questions/*.json', { eager: true });
 
 const STORAGE_KEY = 'pfd_millionaire_seen_v1';
+
+function cleanCopy(q: QuestionItem): QuestionItem {
+  for (const copy of Object.values(q.i18n ?? {})) {
+    const fields = copy as unknown as Record<string, unknown>;
+    for (const [key, value] of Object.entries(fields)) {
+      if (typeof value === 'string') fields[key] = stripMarkdown(value);
+    }
+    for (const key of Object.keys(copy.options ?? {}) as (keyof typeof copy.options)[]) {
+      copy.options[key] = stripMarkdown(copy.options[key]);
+    }
+  }
+  return q;
+}
 
 export class QuestionDeck {
   private allQuestions: QuestionItem[] = [];
@@ -17,7 +31,7 @@ export class QuestionDeck {
       const arr = Array.isArray(mod.default) ? mod.default : [];
       for (const q of arr) {
         if (q && q.id && q.tier >= 1 && q.tier <= 15) {
-          this.allQuestions.push(q);
+          this.allQuestions.push(cleanCopy(q));
         }
       }
     }

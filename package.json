@@ -7,7 +7,8 @@
     "dev": "vite --port 5178",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 5178",
-    "validate:bank": "node scripts/validate_bank.mjs"
+    "validate:bank": "node scripts/validate_bank.mjs",
+    "test": "node --test scripts/keywords.test.mjs"
   },
   "dependencies": {
     "opencc-js": "^1.4.2",

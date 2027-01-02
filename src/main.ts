@@ -14,6 +14,7 @@ import { formatChinese } from './i18n/chineseScript';
 import { StudioScene } from './scene/StudioScene';
 import { AudioBroadcast } from './engine/AudioBroadcast';
 import { QuestionDeck } from './engine/QuestionDeck';
+import { highlightPrompt } from './engine/keywords';
 import { downloadResultCardPNG } from './ui/BreachCardCanvas';
 
 const DISPLAY_LABELS: ChoiceKey[] = ['A', 'B', 'C', 'D'];
@@ -763,20 +764,8 @@ class MillionaireApp {
 
   private highlightKeywords(text: string, keywords?: string[]): string {
     const converted = this.tc(text);
-    if (!this.keywordHighlight || !keywords?.length) return this.escapeHtml(converted);
-
-    // Match once on plain text so later keywords (e.g. CL) cannot alter the span markup.
-    const pattern = keywords
-      .filter((kw) => kw && kw.length >= 2)
-      .flatMap((kw) => [this.tc(kw), kw])
-      .sort((a, b) => b.length - a.length)
-      .map((v) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-      .join('|');
-    if (!pattern) return this.escapeHtml(converted);
-    return converted
-      .split(new RegExp('(' + pattern + ')', 'gi'))
-      .map((part, i) => i % 2 ? `<span class="kw-hl">${this.escapeHtml(part)}</span>` : this.escapeHtml(part))
-      .join('');
+    if (!this.keywordHighlight) return this.escapeHtml(converted);
+    return highlightPrompt(converted, (keywords ?? []).filter(Boolean).flatMap((kw) => [this.tc(kw), kw]));
   }
 
   private render(): void {
